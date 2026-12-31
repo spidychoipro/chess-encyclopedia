@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdcih5e6m6CQx0GlbtE+hZndJdz/xNvJyr/s/o0Zcss='; style-src 'sha256-Vck6p8ihUyrL0nxggfSOy9TLvAxga9T0WXbGd78Uc1M='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdcih5e6m6CQx0GlbtE+hZndJdz/xNvJyr/s/o0Zcss='; style-src 'sha256-L39QMC42PVUMIow6D30hmi/IRCng03k3WY50/4Qy4dU='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <title>체스 백과사전</title>
@@ -345,7 +345,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
    knight watermark. Everything else stays quiet. */
 :root{
   --square-light:#eeeed2; --square-dark:#769656; --square-deep:#4a6b3a;
-  --paper:#f3f5ef; --panel:#fdfefb; --ink:#1a241c; --muted:#55604f; --faint:#85907c;
+  --paper:#f3f5ef; --panel:#fdfefb; --ink:#1a241c; --muted:#55604f; --faint:#63705a;
   --line:#dde3d2; --line-strong:#b7c2a4;
   --green:#4a6b3a; --green-deep:#33502a; --green-soft:#e6ecd9;
   --gold:#8a6d1f; --focus:#33502a;
@@ -436,6 +436,56 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
   .iconbtn{width:32px;height:32px;font-size:14px}
   .front h1{font-size:30px}
   .front .lede{display:block;-webkit-line-clamp:none;overflow:visible}
+}
+
+/* ===== v14 PC designer pass (min-width:1024 only; mobile untouched) =====
+   Findings fixed: sticky header (~102px) overlapped sidebar top:92px;
+   English masthead could wrap at 1024; main column narrowed 900->880px
+   when crossing 1280; display type hit max size already at 1024;
+   faint text contrast 3.05:1; several controls had no hover state
+   (iconbtn hover set a border that v9 removed); index links were
+   23px-tall colour-only targets; coords strip was unevenly spaced. */
+@media(min-width:1024px){
+  :root{--mast-h:92px}
+  .mast{flex-wrap:nowrap;padding-top:12px;padding-bottom:10px;gap:20px}
+  .brand .t1{white-space:nowrap}
+  .brand:hover .t1{color:var(--green-deep)}
+  .searchbox{flex:1 1 auto;min-width:280px;max-width:500px}
+  .searchbox input:hover{border-color:var(--green-deep)}
+  .coords{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;line-height:1;padding-bottom:6px;font-size:11.5px}
+  aside{top:calc(var(--mast-h) + 14px);max-height:calc(100dvh - var(--mast-h) - 14px);padding-top:30px}
+  main{scroll-margin-top:calc(var(--mast-h) + 14px)}
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-pressed="true"]:hover{color:var(--paper)}
+  html[data-theme="dark"] .seg button[aria-pressed="true"]:hover{color:#131512}
+  .iconbtn:hover{background:var(--line)}
+  .savebtn:hover{background:var(--line)}
+  .recentrow button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .navlist a,.letters a,.toc a,.entrylist a,.seealso a,.index-group a,.recentrow a,.suggest a{transition:background-color .15s ease,color .15s ease}
+  .front h1{font-size:clamp(40px,5vw,56px)}
+  .article h1{font-size:clamp(44px,5.2vw,64px)}
+  .article .def{max-width:62ch}
+  .featured{padding:34px 36px}
+  .featured p{max-width:60ch}
+  .featured h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .index-group{margin-bottom:26px}
+  .index-group h3{font-size:18px;margin-bottom:8px}
+  .index-group a{padding:4px 6px;margin-inline:-6px;border-radius:6px}
+  .index-group a:hover{background:var(--green-soft);text-decoration:none}
+  .toc a{padding:14px 6px}
+  .entrylist a{padding:16px 6px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .layout{grid-template-columns:224px minmax(0,1fr);gap:40px}
+}
+@media(min-width:1280px){
+  .mast,.layout,.foot,.coords{max-width:1280px}
+  .layout{grid-template-columns:252px minmax(0,1fr);gap:48px}
+  .index-cols{columns:3;column-gap:36px}
+}
+@media(min-width:1600px){
+  .mast,.layout,.foot,.coords{max-width:1320px}
+  .layout{grid-template-columns:264px minmax(0,1fr);gap:56px}
 }
 </style>
 </head>
