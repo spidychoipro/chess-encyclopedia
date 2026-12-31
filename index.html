@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx4qc6Q/xTewDoph8qqsJeoHiZfqzyOsUCQqpqY7eV4='; style-src 'sha256-6B86t/xkP25siLID6NvZjQbCBzg3Vbu1Sg78FDy3++g='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx4qc6Q/xTewDoph8qqsJeoHiZfqzyOsUCQqpqY7eV4='; style-src 'sha256-5mTfxyt5kXu8d2vqDvwzT2nS6N7jWqB0Qrnb/0iF4fY='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -364,8 +364,7 @@ html[data-theme="dark"]{
   --green:#a9c48f; --green-deep:#cfe0b8; --green-soft:#27351f;
   --gold:#d8bc72; --focus:#cfe0b8;
 }
-header{border-bottom:0;background:var(--paper)}
-.coords{display:flex;justify-content:space-between;max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 6px max(20px,env(safe-area-inset-left));color:var(--faint);font-size:11px;letter-spacing:.14em;border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
 .mark{width:38px;height:38px;display:grid;place-items:center;background:var(--square-dark);color:var(--square-light);font-size:26px;line-height:1;border-radius:4px}
 .brand .t1{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .searchbox input{height:52px;border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--square-dark);font-size:16.5px;padding-left:16px;background:var(--panel)}
@@ -413,7 +412,6 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
 .prevnext{border-top:1px solid var(--line)}
 .savebtn{border:0;background:var(--green-soft)}
 @media(max-width:767px){
-  .coords{display:none}
   .mast{gap:8px;padding-top:12px}
   .mark{width:32px;height:32px;font-size:22px}
   .brand .t1{font-size:17px}
@@ -451,15 +449,14 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
    when crossing 1280; display type hit max size already at 1024;
    faint text contrast 3.05:1; several controls had no hover state
    (iconbtn hover set a border that v9 removed); index links were
-   23px-tall colour-only targets; coords strip was unevenly spaced. */
+   23px-tall colour-only targets; */
 @media(min-width:1024px){
-  :root{--mast-h:92px}
+  :root{--mast-h:75px}
   .mast{flex-wrap:nowrap;padding-top:12px;padding-bottom:10px;gap:20px}
   .brand .t1{white-space:nowrap}
   .brand:hover .t1{color:var(--green-deep)}
   .searchbox{flex:1 1 auto;min-width:280px;max-width:500px}
   .searchbox input:hover{border-color:var(--green-deep)}
-  .coords{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;line-height:1;padding-bottom:6px;font-size:11.5px}
   aside{top:calc(var(--mast-h) + 14px);max-height:calc(100dvh - var(--mast-h) - 14px);padding-top:30px}
   main{scroll-margin-top:calc(var(--mast-h) + 14px)}
   .seg button:hover{color:var(--ink)}
@@ -486,12 +483,12 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
   .layout{grid-template-columns:224px minmax(0,1fr);gap:40px}
 }
 @media(min-width:1280px){
-  .mast,.layout,.foot,.coords{max-width:1280px}
+  .mast,.layout,.foot{max-width:1280px}
   .layout{grid-template-columns:252px minmax(0,1fr);gap:48px}
   .index-cols{columns:3;column-gap:36px}
 }
 @media(min-width:1600px){
-  .mast,.layout,.foot,.coords{max-width:1320px}
+  .mast,.layout,.foot{max-width:1320px}
   .layout{grid-template-columns:264px minmax(0,1fr);gap:56px}
 }
 
@@ -583,12 +580,10 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
    Findings: article/list capped at 70ch so right half of PC main column
    sat empty (fork screenshot); diagram stacked under text; masthead
    search floated unrelated to sidebar/main grid; category lists one
-   narrow column; see-also single column; coords strip spanned full
-   width instead of the main column it labels. */
+   narrow column; see-also single column. */
 @media(min-width:1024px){
   .mast{display:grid;grid-template-columns:224px minmax(0,1fr) auto;gap:40px;align-items:center}
   .searchbox{margin-left:0;max-width:560px;width:100%}
-  .coords{padding-left:calc(20px + 224px + 40px)}
   main{padding-top:38px}
   aside{scrollbar-width:thin}
   .front.reading,.listhead.reading{max-width:1000px}
@@ -607,11 +602,9 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
 }
 @media(min-width:1280px){
   .mast{grid-template-columns:252px minmax(0,1fr) auto;gap:48px}
-  .coords{padding-left:calc(20px + 252px + 48px)}
 }
 @media(min-width:1600px){
   .mast{grid-template-columns:264px minmax(0,1fr) auto;gap:56px}
-  .coords{padding-left:calc(20px + 264px + 56px)}
 }
 
 /* ===== v34 PC readability pass (min-width:1024 only; mobile untouched) =====
@@ -656,11 +649,10 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
    With a board diagram at >=1400px the article becomes a two-column
    editorial grid: definition + practice on the left, board on the right. */
 @media(min-width:1024px){
-  .mast,.layout,.foot,.coords{max-width:1440px}
+  .mast,.layout,.foot{max-width:1440px}
   .mast{grid-template-columns:232px minmax(0,1fr) auto;gap:44px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
   .layout{grid-template-columns:232px minmax(0,1fr);gap:44px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
   .foot{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
-  .coords{padding-left:calc(32px + 232px + 44px);padding-right:max(32px,env(safe-area-inset-right))}
   .searchbox{max-width:640px}
   aside{padding-right:20px}
   main{padding-top:40px}
@@ -688,14 +680,12 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .mast,.layout{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
   .mast{grid-template-columns:208px minmax(0,1fr) auto;gap:36px}
   .layout{grid-template-columns:208px minmax(0,1fr);gap:36px}
-  .coords{padding-left:calc(24px + 208px + 36px);padding-right:max(24px,env(safe-area-inset-right))}
   .foot{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
   .article .sense,.article .def,.article .tip,.article .nick{max-width:760px}
 }
 @media(min-width:1280px){
   .mast{grid-template-columns:240px minmax(0,1fr) auto;gap:48px}
   .layout{grid-template-columns:240px minmax(0,1fr);gap:48px}
-  .coords{padding-left:calc(32px + 240px + 48px)}
   .article .seealso{grid-template-columns:repeat(3,minmax(0,1fr))}
   .index-cols{columns:3}
 }
@@ -708,10 +698,9 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .article:has(>.diagram)>.diagram{grid-column:2;grid-row:span 3;width:372px;max-width:372px;margin:28px 0 0}
 }
 @media(min-width:1600px){
-  .mast,.layout,.foot,.coords{max-width:1520px}
+  .mast,.layout,.foot{max-width:1520px}
   .mast{grid-template-columns:248px minmax(0,1fr) auto;gap:56px}
   .layout{grid-template-columns:248px minmax(0,1fr);gap:56px}
-  .coords{padding-left:calc(32px + 248px + 56px)}
   .article .sense,.article .def,.article .tip,.article .nick{max-width:880px}
   .article:has(>.diagram)>.sense,.article:has(>.diagram)>.tip{max-width:none}
   .index-cols{columns:4}
@@ -775,7 +764,6 @@ html[data-theme="dark"]{--faint:#8d9a82}
       <button type="button" class="iconbtn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
     </div>
   </div>
-<div class="coords" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
 </header>
 <div class="layout">
   <aside id="sidebar" aria-label="목차"></aside>
