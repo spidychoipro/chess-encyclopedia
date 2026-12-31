@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OZiF0k/y5Ax0g0VFBhtKZoGRr1bHY+YblR3vbrrwW9Q='; style-src 'sha256-ws+mupUzz77lgS4hH/GP0UCe8+8wW7FqXDN01bXfiV4='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sX8dbpB81sR8rzKtYeV5YOe3LHMxvM3BoThJHYm5er0='; style-src 'sha256-zZXtZIxi7zAe/CRP73pLWfK1FbLOiYo7wPFcYvPqH4o='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -765,6 +765,20 @@ main:focus{outline:none}
   .mast{grid-template-columns:208px minmax(0,1fr) auto;gap:36px}
   .layout{grid-template-columns:208px minmax(0,1fr);gap:36px}
 }
+.symbols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 10px;max-width:640px}
+.symbols button{min-height:76px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px}
+.symbols button:hover{border-color:var(--green);background:var(--green-soft)}
+.symbols .glyph{font-size:36px;line-height:1.1}
+.symbols .sname{font-size:12.5px;color:var(--muted);line-height:1.25}
+.symbols .scode{font-size:11px;color:var(--faint);line-height:1.25;font-variant-numeric:tabular-nums}
+.copyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.copyrow button{border:1px solid var(--line-strong);border-radius:999px;background:var(--panel);color:var(--ink);padding:8px 14px;font-size:14px}
+.copyrow button:hover{border-color:var(--green);background:var(--green-soft)}
+.copystatus{font-size:14px;color:var(--green-deep);font-weight:700;min-height:1.4em}
+.ecohint{margin:10px 0 24px;color:var(--muted);font-size:15px;line-height:1.65}
+.ecohint button{border:1px solid var(--line-strong);border-radius:999px;background:var(--panel);color:var(--green-deep);padding:2px 10px;margin:0 2px;font-size:14px;font-weight:700}
+.ecohint button:hover{background:var(--green-soft)}
+@media(max-width:640px){.symbols{grid-template-columns:repeat(3,minmax(0,1fr))}.symbols button{min-height:72px}}
 </style>
 </head>
 <body>
@@ -803,20 +817,20 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let lang=["ko","en"].includes(lsGet("chess-enc-lang"))?lsGet("chess-enc-lang"):(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").startsWith("ko")?"ko":"en");
 let theme=["dark","light"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 const UI={
- ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링, 그랜드마스터",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
+ ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어·ECO 코드 검색… 예: 포크, B90, 그랜드마스터",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
-   results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",blocked:"검색할 수 없는 단어입니다.",blockedSub:"체스 용어로 다시 검색해 보세요.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
+   results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",ecoHint:"오프닝은 ECO 코드나 수순으로도 찾을 수 있어요. 눌러서 바로 검색해 보세요:",copy:"복사",copied:"복사했어요",copyWhite:"백 기물 전체 복사",copyBlack:"흑 기물 전체 복사",copyAll:"전부 복사",symbolNames:["킹","퀸","룩","비숍","나이트","폰"],white:"백",black:"흑",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",blocked:"검색할 수 없는 단어입니다.",blockedSub:"체스 용어로 다시 검색해 보세요.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
    cat:"분류",nick:"별명",diff:"난이도",eco:"ECO 코드",tip:"실전에서",legacy:"왜 중요한가",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수",people:"세계 챔피언과 체스 역사의 큰 사건"},
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
- en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling, grandmaster",skip:"Skip to content",theme:"Toggle dark mode",
+ en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms or ECO codes… e.g. fork, B90, grandmaster",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
-   results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",blocked:"This word can't be searched.",blockedSub:"Try a chess term instead.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
+   results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",ecoHint:"Openings can also be found by ECO code or moves. Tap to try:",copy:"Copy",copied:"Copied",copyWhite:"Copy all white pieces",copyBlack:"Copy all black pieces",copyAll:"Copy all",symbolNames:["King","Queen","Rook","Bishop","Knight","Pawn"],white:"White",black:"Black",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",blocked:"This word can't be searched.",blockedSub:"Try a chess term instead.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
    cat:"Category",nick:"Also known as",diff:"Level",eco:"ECO",tip:"In practice",legacy:"Why it matters",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
    catDesc:{terms:"The basic concepts used to talk about chess",tactics:"Calculation that wins material or mates",mates:"Mating shapes worth memorising",openings:"Names for the fight from move one",endgames:"Principles when few pieces remain",strategy:"Pawn structures and piece placement",rules:"Rules and special moves under the FIDE Laws",people:"World champions and landmark events in chess history"},
@@ -4778,6 +4792,7 @@ function renderHome(){
     <h1>${esc(u.title)}</h1>
     <p class="lede">${esc(u.lede)}</p>
     <p class="stats"><span><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)}</span><span aria-hidden="true">·</span><span><b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</span><span aria-hidden="true">·</span><span><b>${ECO_LIST.length.toLocaleString(lang==="ko"?"ko-KR":"en-US")}</b>${lang==="ko"?"":" "}${esc(u.ecoOpenings)}</span></p>
+    <p class="ecohint">${esc(u.ecoHint)} <button type="button" data-search="B90">B90</button><button type="button" data-search="C23">C23</button><button type="button" data-search="e4 c5">e4 c5</button></p>
     ${(()=>{const rec=store.get("chess-enc-recent").slice(0,6),sav=store.get("chess-enc-saved").slice(0,6);
       const row=(label,ids,clear)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${id}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${clear?`<button type="button" id="clearRecent">${esc(u.clear)}</button>`:""}</div>`:"";
       return row(u.recent,rec,true)+row(u.saved,sav,false);})()}
@@ -4821,6 +4836,20 @@ function boardHtml(e){
   const cap=d[lang==="ko"?2:3];
   return `<figure class="diagram"><div class="board" role="img" aria-label="${esc(cap)}">${cells}</div><figcaption>${esc(cap)}</figcaption></figure>`;
 }
+function symbolCopyHtml(u){
+  const white="♔♕♖♗♘♙",black="♚♛♜♝♞♟";
+  const btn=(sym,i,color)=>`<button type="button" data-copy="${sym}" aria-label="${esc(color)} ${esc(u.symbolNames[i])} ${sym} ${esc(u.copy)}"><span class="glyph" aria-hidden="true">${sym}</span><span class="sname">${esc(color)} ${esc(u.symbolNames[i])}</span><span class="scode">U+${sym.codePointAt(0).toString(16).toUpperCase()}</span></button>`;
+  return `<div class="symbols">${[...white].map((s,i)=>btn(s,i,u.white)).join("")}${[...black].map((s,i)=>btn(s,i,u.black)).join("")}</div>
+  <div class="copyrow"><button type="button" data-copy="${white}">${esc(u.copyWhite)}</button><button type="button" data-copy="${black}">${esc(u.copyBlack)}</button><button type="button" data-copy="${white}${black}">${esc(u.copyAll)}</button><span class="copystatus" id="copyStatus" role="status" aria-live="polite"></span></div>`;
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){
+    const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+    ta.remove();return ok;
+  }
+}
 function renderArticle(e){
   const u=UI[lang];
   const sibs=DATA.entries.filter(x=>x.cat===e.cat);
@@ -4833,6 +4862,7 @@ function renderArticle(e){
     ${NICK[e.id]?`<p class="nick"><b>${esc(u.nick)}</b>${esc(NICK[e.id][lang])}</p>`:""}
     <div class="sense"><span class="no">1.</span><p class="def">${esc(def(e))}</p></div>
     ${boardHtml(e)}
+    ${e.id==="unicode-chess-symbols"?symbolCopyHtml(u):""}
     ${tip(e)?`<h2>${esc(LEGACY.has(e.id)?u.legacy:u.tip)}</h2><p class="tip">${esc(tip(e))}</p>`:""}
     ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span><span class="hw">${esc(hw(r))}</span><span class="rdef">${esc(def(r))}</span></span></a></li>`).join("")}</ul>`:""}
     <nav class="prevnext" aria-label="${esc(u.prev)} / ${esc(u.next)}">
@@ -5031,6 +5061,12 @@ $("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";lsSet("chess-enc-
 document.addEventListener("keydown",ev=>{
   if(ev.key==="/"&&document.activeElement!==$("q")){ev.preventDefault();$("q").focus();}
   if(ev.key==="Escape"){if($("q").value||blockedFlash){$("q").value="";blockedFlash=false;route();}else if(location.hash){location.hash="";}}
+});
+$("main").addEventListener("click",async ev=>{
+  const cb=ev.target.closest("[data-copy]");
+  if(cb){const ok=await copyText(cb.dataset.copy);const st=$("copyStatus");if(st)st.textContent=ok?UI[lang].copied+" "+cb.dataset.copy:"";return;}
+  const sb=ev.target.closest("[data-search]");
+  if(sb){$("q").value=sb.dataset.search;$("q").dispatchEvent(new Event("input",{bubbles:true}));$("q").focus();}
 });
 $("sidebar").addEventListener("click",ev=>{
   if(ev.target.closest(".navtoggle")){
