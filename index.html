@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fC2box3zGGFK7opvLlKy1mnKjIFEc9+17BOp6bPN0gQ='; style-src 'sha256-zUuqnNswS2GMQ/BitUwo0PiMSkQB2RFXAWMrrndZnXU='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fC2box3zGGFK7opvLlKy1mnKjIFEc9+17BOp6bPN0gQ='; style-src 'sha256-5Bo3/UcVX/T0JjOnKBOn63eePJiXtnPNQEjdtlPNLmk='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -643,6 +643,78 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .article.reading{max-width:960px}
   .article .meta{max-width:960px}
   .article .diagram{float:right;width:352px;max-width:352px;margin:34px 0 24px 48px}
+}
+
+/* ===== v36 PC layout redesign (min-width:1024 only; mobile untouched) =====
+   Root cause of the narrow-left / empty-right article: text measures were
+   set in ch (60-64ch). ch is the width of "0", so a Korean glyph (~2ch)
+   halved the intended measure to ~540px / ~29 chars per line, while the
+   article column itself was ~960px. Measures are now in px, the page
+   container widens with the viewport, the sidebar slims down, headings
+   and related items span the full main column, and related entries are
+   equal-height cards with clamped definitions so rows stay balanced.
+   With a board diagram at >=1400px the article becomes a two-column
+   editorial grid: definition + practice on the left, board on the right. */
+@media(min-width:1024px){
+  .mast,.layout,.foot,.coords{max-width:1440px}
+  .mast{grid-template-columns:232px minmax(0,1fr) auto;gap:44px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  .layout{grid-template-columns:232px minmax(0,1fr);gap:44px;padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  .foot{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  .coords{padding-left:calc(32px + 232px + 44px);padding-right:max(32px,env(safe-area-inset-right))}
+  .searchbox{max-width:640px}
+  aside{padding-right:20px}
+  main{padding-top:40px}
+  .front.reading,.listhead.reading,.article.reading{max-width:none}
+  .front .lede,.featured p{max-width:780px}
+  .toc .desc{max-width:none}
+  .entrylist.search .def{max-width:860px}
+  .article h1{font-size:clamp(44px,4.2vw,58px)}
+  .article .meta{max-width:none}
+  .article .sense{max-width:840px}
+  .article .def{font-size:19px;line-height:1.8;max-width:840px}
+  .article .sense .def{max-width:none}
+  .article .nick{max-width:840px}
+  .article h2{margin-top:44px}
+  .article .tip{font-size:17.5px;line-height:1.8;max-width:840px}
+  .article .diagram{float:none;width:380px;max-width:380px;margin:32px 0 8px}
+  .article .seealso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  .seealso li{border-bottom:0;min-width:0}
+  .seealso a{display:block;height:100%;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .seealso a:hover{background:var(--green-soft);border-color:var(--line-strong);text-decoration:none}
+  .seealso .hw{font-size:17.5px}
+  .seealso .rdef{max-width:none;margin-top:5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .mast,.layout{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .mast{grid-template-columns:208px minmax(0,1fr) auto;gap:36px}
+  .layout{grid-template-columns:208px minmax(0,1fr);gap:36px}
+  .coords{padding-left:calc(24px + 208px + 36px);padding-right:max(24px,env(safe-area-inset-right))}
+  .foot{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .article .sense,.article .def,.article .tip,.article .nick{max-width:760px}
+}
+@media(min-width:1280px){
+  .mast{grid-template-columns:240px minmax(0,1fr) auto;gap:48px}
+  .layout{grid-template-columns:240px minmax(0,1fr);gap:48px}
+  .coords{padding-left:calc(32px + 240px + 48px)}
+  .article .seealso{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .index-cols{columns:3}
+}
+@media(min-width:1400px){
+  .article:has(>.diagram){display:grid;grid-template-columns:minmax(0,1fr) 372px;column-gap:52px;align-items:start}
+  .article:has(>.diagram)>*{grid-column:1/-1;min-width:0}
+  .article:has(>.diagram)>.sense{grid-column:1;max-width:none}
+  .article:has(>.diagram)>h2:first-of-type{grid-column:1}
+  .article:has(>.diagram)>.tip{grid-column:1;max-width:none}
+  .article:has(>.diagram)>.diagram{grid-column:2;grid-row:span 3;width:372px;max-width:372px;margin:28px 0 0}
+}
+@media(min-width:1600px){
+  .mast,.layout,.foot,.coords{max-width:1520px}
+  .mast{grid-template-columns:248px minmax(0,1fr) auto;gap:56px}
+  .layout{grid-template-columns:248px minmax(0,1fr);gap:56px}
+  .coords{padding-left:calc(32px + 248px + 56px)}
+  .article .sense,.article .def,.article .tip,.article .nick{max-width:880px}
+  .article:has(>.diagram)>.sense,.article:has(>.diagram)>.tip{max-width:none}
+  .index-cols{columns:4}
 }
 </style>
 </head>
