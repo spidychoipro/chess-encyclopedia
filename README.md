@@ -21,3 +21,4 @@ python3 -m http.server 8000
 ## 사이트 · Site
 
 https://spidychoipro.github.io/chess-encyclopedia/
+- ECO 오프닝 목록(코드·이름·수순)은 Lichess chess-openings 데이터(CC0)를 사용합니다. ECO opening list (codes, names, moves) from the Lichess chess-openings dataset (CC0).
