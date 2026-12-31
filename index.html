@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2p/6PnqCPQzxn6iLvovmEfLip/ghzCMoYfBChPIdXJk='; style-src 'sha256-ws+mupUzz77lgS4hH/GP0UCe8+8wW7FqXDN01bXfiV4='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/SnpBDle6+sc+fu90kYpKXLKcDuyoJTgjPMAL+Ezm2E='; style-src 'sha256-ws+mupUzz77lgS4hH/GP0UCe8+8wW7FqXDN01bXfiV4='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -777,7 +777,7 @@ main:focus{outline:none}
     </a>
     <div class="searchbox">
       <label for="q" id="searchLabel">항목 검색</label>
-      <input id="q" name="q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 루세나" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <input id="q" name="q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 캐슬링, 그랜드마스터" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
       <span class="kbd" aria-hidden="true">/</span><p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p><div class="suggest" id="suggest" role="listbox" hidden></div>
     </div>
     <div class="tools">
@@ -803,7 +803,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let lang=["ko","en"].includes(lsGet("chess-enc-lang"))?lsGet("chess-enc-lang"):(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").startsWith("ko")?"ko":"en");
 let theme=["dark","light"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 const UI={
- ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
+ ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링, 그랜드마스터",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
@@ -812,7 +812,7 @@ const UI={
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수",people:"세계 챔피언과 체스 역사의 큰 사건"},
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
- en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search… e.g. fork, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
+ en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling, grandmaster",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
