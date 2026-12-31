@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fC2box3zGGFK7opvLlKy1mnKjIFEc9+17BOp6bPN0gQ='; style-src 'sha256-5Bo3/UcVX/T0JjOnKBOn63eePJiXtnPNQEjdtlPNLmk='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx4qc6Q/xTewDoph8qqsJeoHiZfqzyOsUCQqpqY7eV4='; style-src 'sha256-6B86t/xkP25siLID6NvZjQbCBzg3Vbu1Sg78FDy3++g='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -716,6 +716,42 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .article:has(>.diagram)>.sense,.article:has(>.diagram)>.tip{max-width:none}
   .index-cols{columns:4}
 }
+
+/* ===== v37 UI design review (ui_design_review skill) =====
+   Score before: 3/4. Findings: (1) search status/blocked notice never
+   announced, combobox options had no ids/aria-selected/activedescendant
+   (WCAG 4.1.3, 4.1.2); (2) route change dropped keyboard focus to body
+   when the clicked link was re-rendered away (WCAG 2.4.3);
+   (3) mobile targets 32-40px: seg/icon 36, letters 40, chips 38,
+   recent/save ~32-36 (WCAG 2.5.8 AA floor is 24, AAA/platform 44);
+   (4) dark faint on panel 4.41:1 and light gold 4.46:1, board coords
+   2.84:1 (WCAG 1.4.3); (5) PC home/search rows stretched to the full
+   1440px container so scan lines ran too long (Nielsen #8). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:root{--gold:#7d621c}
+html[data-theme="dark"]{--faint:#8d9a82}
+.featured .flabel,.featured .falt{opacity:.92}
+.sq.l .coord{color:#33502a}
+.sq.d .coord{color:#ffffff}
+.suggest a{min-height:48px}
+.savebtn{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:767px){
+  .seg button{height:40px}
+  .iconbtn{width:40px;height:40px}
+  .navlist a{height:44px}
+  .letters a{width:44px;min-width:44px;height:44px}
+  .recentrow a,.recentrow button{min-height:44px}
+  .savebtn{min-height:44px}
+  .index-group a{padding:10px 0}
+  .crumb a{padding:10px 2px}
+}
+@media(min-width:1024px){
+  .front.reading,.listhead.reading{max-width:1080px}
+  .entrylist.search{max-width:960px}
+  .letters a{min-width:36px;height:36px}
+  .navlist a{padding:10px 8px}
+  .index-group a{padding:6px}
+}
 </style>
 </head>
 <body>
@@ -729,7 +765,7 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
     <div class="searchbox">
       <label for="q" id="searchLabel">항목 검색</label>
       <input id="q" name="q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 루세나" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
-      <span class="kbd" aria-hidden="true">/</span><div class="suggest" id="suggest" role="listbox" hidden></div>
+      <span class="kbd" aria-hidden="true">/</span><p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p><div class="suggest" id="suggest" role="listbox" hidden></div>
     </div>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language">
@@ -4910,7 +4946,7 @@ function route(){
   applyChrome(); renderSidebar(r);
   if(blockedFlash&&!q.trim()){
     document.body.classList.add("searching");
-    renderList(UI[lang].results,"",[],true,"",{search:true,empty:emptyHtml("sex")});
+    renderList(UI[lang].results,"",[],true,"",{search:true,empty:emptyHtml("sex")});$("liveStatus").textContent=UI[lang].blocked;
     return;
   }
   const hits=search(q);
@@ -4919,7 +4955,7 @@ function route(){
     const blocked=isBlocked(q);
     renderList(UI[lang].results,blocked?"":"“"+q.trim()+"” — "+hits.length+(lang==="ko"?"":" ")+UI[lang].entries+(hits.length>80?" ("+80+(lang==="ko"?"":" ")+UI[lang].moreResults+")":""),hits.slice(0,80),true,
       hits.length?`<p class="searchhint">${esc(UI[lang].enterHint)}</p>`:"",
-      {search:true,q:q.trim(),exactFirst:hits.length>0&&isExact(hits[0],q),empty:hits.length?"":emptyHtml(q)});
+      {search:true,q:q.trim(),exactFirst:hits.length>0&&isExact(hits[0],q),empty:hits.length?"":emptyHtml(q)});$("liveStatus").textContent=hits.length?hits.length+(lang==="ko"?"":" ")+UI[lang].entries:UI[lang].noResult;
     return;
   }
   if(r.view==="article"){(byId[r.arg]?renderArticle:renderStub)(byId[r.arg]||ecoById[r.arg]);pushRecent(r.arg);const sb=$("saveBtn");if(sb)sb.onclick=()=>{const on=toggleSaved(r.arg);sb.setAttribute("aria-pressed",on);sb.textContent=(on?"★ ":"☆ ")+(on?UI[lang].savedBtn:UI[lang].save);};}
@@ -4936,11 +4972,11 @@ let wasSearching=false,suggestIdx=-1,suggestHits=[],blockedFlash=false;
 function renderSuggest(){
   const box=$("suggest"),q=$("q").value.trim();
   suggestHits=q?(search(q)||[]).slice(0,6):[];
-  if(!suggestHits.length||document.activeElement!==$("q")){box.hidden=true;$("q").setAttribute("aria-expanded","false");suggestIdx=-1;return;}
-  box.innerHTML=suggestHits.map((e,i)=>`<a href="#${e.id}" role="option" data-i="${i}" class="${i===suggestIdx?"active":""}"><span class="shw">${markHw(e,q)}</span><span class="scat">${esc(catName(e.cat))}${e.eco?" · "+esc(ecoLabel(e)):""}</span><span class="sdef">${esc(def(e))}</span></a>`).join("");
-  box.hidden=false;$("q").setAttribute("aria-expanded","true");
+  if(!suggestHits.length||document.activeElement!==$("q")){box.hidden=true;$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant");suggestIdx=-1;return;}
+  box.innerHTML=suggestHits.map((e,i)=>`<a href="#${e.id}" role="option" id="sg-${i}" aria-selected="${i===suggestIdx}" data-i="${i}" class="${i===suggestIdx?"active":""}"><span class="shw">${markHw(e,q)}</span><span class="scat">${esc(catName(e.cat))}${e.eco?" · "+esc(ecoLabel(e)):""}</span><span class="sdef">${esc(def(e))}</span></a>`).join("");
+  box.hidden=false;$("q").setAttribute("aria-expanded","true");if(suggestIdx>=0)$("q").setAttribute("aria-activedescendant","sg-"+suggestIdx);else $("q").removeAttribute("aria-activedescendant");
 }
-function hideSuggest(){$("suggest").hidden=true;$("q").setAttribute("aria-expanded","false");suggestIdx=-1;}
+function hideSuggest(){$("suggest").hidden=true;$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant");suggestIdx=-1;}
 $("q").addEventListener("input",()=>{
   if(isBlocked($("q").value)){
     $("q").value="";blockedFlash=true;suggestIdx=-1;hideSuggest();route();wasSearching=false;return;
@@ -4979,7 +5015,7 @@ $("sidebar").addEventListener("click",ev=>{
     if(b){b.setAttribute("aria-expanded",navOpen);b.lastElementChild.textContent=navOpen?"▴":"▾";}
   }else if(ev.target.closest("a")){navOpen=false;}
 });
-addEventListener("hashchange",()=>{$("q").value="";blockedFlash=false;route();});
+addEventListener("hashchange",()=>{$("q").value="";blockedFlash=false;route();$("main").focus({preventScroll:true});});
 route();
 </script>
 </body>
