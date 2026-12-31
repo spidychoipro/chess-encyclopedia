@@ -49,6 +49,25 @@ header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2p
 .searchbox label{position:absolute;left:-999px}
 .searchbox input{width:100%;height:46px;min-height:0;padding:0 40px 0 14px;line-height:1.25;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:3px}
 .searchbox input::placeholder{color:var(--faint)}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.28);overflow:hidden}
+.suggest[hidden]{display:none}
+.suggest a{display:block;padding:10px 14px;color:var(--ink);border-bottom:1px solid var(--line)}
+.suggest a:last-child{border-bottom:0}
+.suggest a.active,.suggest a:hover{background:var(--green-soft);text-decoration:none}
+.suggest .shw{font-weight:700}
+.suggest .scat{color:var(--faint);font-size:12.5px;margin-left:8px}
+.suggest .sdef{display:block;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.recentrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 22px}
+.recentrow .rlabel{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+.recentrow a{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;color:var(--ink);font-size:14px;background:var(--panel)}
+.recentrow a:hover{background:var(--green-soft);text-decoration:none}
+.recentrow button{border:0;background:none;color:var(--faint);font:inherit;font-size:13px;cursor:pointer;padding:5px 4px}
+.savebtn{border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;line-height:1.25}
+.savebtn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green-deep);color:var(--green-deep);font-weight:700}
+.article .sense{display:flex;gap:12px;margin-top:24px;max-width:66ch}
+.article .sense .no{font-family:var(--serif);font-weight:700;color:var(--green-deep);font-size:19px;line-height:1.8}
+.article .sense .def{margin:0}
+.seealso .rdef{color:var(--muted);font-size:14px;display:block;margin-top:2px;max-width:58ch}
 .searchbox .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--faint);border:1px solid var(--line);border-radius:3px;padding:0 6px;background:var(--paper);pointer-events:none}
 .tools{display:flex;align-items:center;gap:8px;flex:none}
 .seg{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
@@ -194,7 +213,26 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .iconbtn{width:40px;height:40px}
   .searchbox{order:3;flex:1 1 100%;max-width:none;margin-left:0}
   .searchbox input{height:46px;min-height:0;padding:0 14px;border-radius:6px}
-  .searchbox .kbd{display:none}
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.28);overflow:hidden}
+.suggest[hidden]{display:none}
+.suggest a{display:block;padding:10px 14px;color:var(--ink);border-bottom:1px solid var(--line)}
+.suggest a:last-child{border-bottom:0}
+.suggest a.active,.suggest a:hover{background:var(--green-soft);text-decoration:none}
+.suggest .shw{font-weight:700}
+.suggest .scat{color:var(--faint);font-size:12.5px;margin-left:8px}
+.suggest .sdef{display:block;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.recentrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 22px}
+.recentrow .rlabel{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+.recentrow a{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;color:var(--ink);font-size:14px;background:var(--panel)}
+.recentrow a:hover{background:var(--green-soft);text-decoration:none}
+.recentrow button{border:0;background:none;color:var(--faint);font:inherit;font-size:13px;cursor:pointer;padding:5px 4px}
+.savebtn{border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;line-height:1.25}
+.savebtn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green-deep);color:var(--green-deep);font-weight:700}
+.article .sense{display:flex;gap:12px;margin-top:24px;max-width:66ch}
+.article .sense .no{font-family:var(--serif);font-weight:700;color:var(--green-deep);font-size:19px;line-height:1.8}
+.article .sense .def{margin:0}
+.seealso .rdef{color:var(--muted);font-size:14px;display:block;margin-top:2px;max-width:58ch}
+.searchbox .kbd{display:none}
   .layout{padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
   aside{padding:12px 0 10px}
   .navlist{margin-inline:-16px;padding-inline:16px}
@@ -279,8 +317,8 @@ footer{border-top:1px solid var(--line);margin-top:20px}
     </a>
     <div class="searchbox">
       <label for="q" id="searchLabel">항목 검색</label>
-      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 루세나">
-      <span class="kbd" aria-hidden="true">/</span>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 루세나" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <span class="kbd" aria-hidden="true">/</span><div class="suggest" id="suggest" role="listbox" hidden></div>
     </div>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language">
@@ -306,7 +344,7 @@ const UI={
  ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
    lede:"모르는 체스 용어가 나왔을 때 찾아보는 사전입니다. 오프닝 이름이 궁금하거나 엔드게임 원칙을 확인하고 싶을 때 펼쳐 보세요.",
-   entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
+   entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",
    cat:"분류",diff:"난이도",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
@@ -315,7 +353,7 @@ const UI={
  en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search… e.g. fork, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
    lede:"A dictionary of chess terms and ideas. Look up an unfamiliar word, an opening's name, or an endgame principle.",
-   entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",indexH:"Full index",indexSub:"Every entry, grouped by category.",
+   entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",
    cat:"Category",diff:"Level",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
@@ -324,6 +362,12 @@ const UI={
 };
 const catKeys=Object.keys(DATA.cats);
 const byId={}; DATA.entries.forEach(e=>byId[e.id]=e);
+const store={
+  get(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v.filter(id=>byId[id]):[];}catch(e){return[];}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,30)));}catch(e){}}
+};
+function pushRecent(id){const r=store.get("chess-enc-recent").filter(x=>x!==id);r.unshift(id);store.set("chess-enc-recent",r);}
+function toggleSaved(id){let v=store.get("chess-enc-saved");v=v.includes(id)?v.filter(x=>x!==id):[id,...v];store.set("chess-enc-saved",v);return v.includes(id);}
 const catName=c=>DATA.cats[c][lang==="ko"?0:1];
 const hw=e=>lang==="ko"?e.ko:e.en;
 const def=e=>lang==="ko"?e.kd:e.ed, tip=e=>lang==="ko"?e.kt:e.et;
@@ -374,6 +418,9 @@ function renderHome(){
     <h1>${esc(u.title)}</h1>
     <p class="lede">${esc(u.lede)}</p>
     <p class="stats"><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)} · <b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</p>
+    ${(()=>{const rec=store.get("chess-enc-recent").slice(0,8),sav=store.get("chess-enc-saved").slice(0,8);
+      const row=(label,ids,clear)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${id}">${esc(hw(byId[id]))}</a>`).join("")}${clear?`<button type="button" id="clearRecent">${esc(u.clear)}</button>`:""}</div>`:"";
+      return row(u.recent,rec,true)+row(u.saved,sav,false);})()}
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
       <h3><a href="#${feat.id}">${esc(hw(feat))}</a></h3><p class="falt">${esc(catName(feat.cat))}</p>
       <p>${esc(def(feat))}</p></div>
@@ -399,10 +446,10 @@ function renderArticle(e){
   $("main").innerHTML=`<article class="article reading">
     <p class="crumb"><a href="#">${esc(u.home)}</a> / <a href="#cat/${e.cat}">${esc(catName(e.cat))}</a></p>
     <h1>${esc(hw(e))}</h1>
-    <div class="meta"><span>${esc(u.cat)} <b>${esc(catName(e.cat))}</b></span><span>${esc(u.diff)} <b>${esc(u.diffs[e.diff]||e.diff)}</b></span></div>
-    <p class="def">${esc(def(e))}</p>
+    <div class="meta"><span><b>${esc(catName(e.cat))}</b></span><span>${esc(u.diff)} <b>${esc(u.diffs[e.diff]||e.diff)}</b></span><span style="margin-left:auto"><button type="button" class="savebtn" id="saveBtn" aria-pressed="${store.get("chess-enc-saved").includes(e.id)}">${store.get("chess-enc-saved").includes(e.id)?"★ "+esc(u.savedBtn):"☆ "+esc(u.save)}</button></span></div>
+    <div class="sense"><span class="no">1.</span><p class="def">${esc(def(e))}</p></div>
     <h2>${esc(u.tip)}</h2><p class="tip">${esc(tip(e))}</p>
-    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span class="hw">${esc(hw(r))}</span></a></li>`).join("")}</ul>`:""}
+    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span><span class="hw">${esc(hw(r))}</span><span class="rdef">${esc(def(r))}</span></span></a></li>`).join("")}</ul>`:""}
     <nav class="prevnext" aria-label="${esc(u.prev)} / ${esc(u.next)}">
       <span>${prev?`<a href="#${prev.id}"><span class="dir">← ${esc(u.prev)}</span><span class="hw">${esc(hw(prev))}</span></a>`:""}</span>
       <span class="next">${next?`<a href="#${next.id}"><span class="dir">${esc(u.next)} →</span><span class="hw">${esc(hw(next))}</span></a>`:""}</span>
@@ -446,31 +493,43 @@ function route(){
       {search:true,q:q.trim(),exactFirst:hits.length>0&&isExact(hits[0],q)});
     return;
   }
-  if(r.view==="article")renderArticle(byId[r.arg]);
+  if(r.view==="article"){renderArticle(byId[r.arg]);pushRecent(r.arg);const sb=$("saveBtn");if(sb)sb.onclick=()=>{const on=toggleSaved(r.arg);sb.setAttribute("aria-pressed",on);sb.textContent=(on?"★ ":"☆ ")+(on?UI[lang].savedBtn:UI[lang].save);};}
   else if(r.view==="cat"){
     const list=sorted(DATA.entries.filter(e=>e.cat===r.arg));
     renderList(catName(r.arg),UI[lang].catDesc[r.arg]+" — "+list.length+(lang==="ko"?"":" ")+UI[lang].entries,list,false,r.arg==="rules"?`<p class="meta"><a href="https://handbook.fide.com/chapter/E012023" target="_blank" rel="noopener noreferrer">${esc(UI[lang].fide)}</a></p>`:"");
   }else if(r.view==="index"){
     const list=sorted(DATA.entries.filter(e=>initialOf(e)===r.arg));
     renderList(r.arg,list.length+(lang==="ko"?"":" ")+UI[lang].entries,list,true);
-  }else renderHome();
+  }else{renderHome();const cb=$("clearRecent");if(cb)cb.onclick=()=>{store.set("chess-enc-recent",[]);route();};}
   window.scrollTo(0,0);
 }
-let wasSearching=false;
+let wasSearching=false,suggestIdx=-1,suggestHits=[];
+function renderSuggest(){
+  const box=$("suggest"),q=$("q").value.trim();
+  suggestHits=q?(search(q)||[]).slice(0,6):[];
+  if(!suggestHits.length||document.activeElement!==$("q")){box.hidden=true;$("q").setAttribute("aria-expanded","false");suggestIdx=-1;return;}
+  box.innerHTML=suggestHits.map((e,i)=>`<a href="#${e.id}" role="option" data-i="${i}" class="${i===suggestIdx?"active":""}"><span class="shw">${markHw(e,q)}</span><span class="scat">${esc(catName(e.cat))}</span><span class="sdef">${esc(def(e))}</span></a>`).join("");
+  box.hidden=false;$("q").setAttribute("aria-expanded","true");
+}
+function hideSuggest(){$("suggest").hidden=true;$("q").setAttribute("aria-expanded","false");suggestIdx=-1;}
 $("q").addEventListener("input",()=>{
   const now=!!$("q").value.trim();
-  route();
+  suggestIdx=-1;route();renderSuggest();
   if(now&&!wasSearching)window.scrollTo(0,0);
   wasSearching=now;
 });
+$("q").addEventListener("focus",renderSuggest);
+$("q").addEventListener("blur",()=>setTimeout(hideSuggest,150));
 $("q").addEventListener("keydown",ev=>{
   if(ev.key==="Enter"){
     const hits=search($("q").value);
-    if(hits&&hits.length){ev.preventDefault();location.hash=hits[0].id;}
-  }else if(ev.key==="ArrowDown"){
-    const first=document.querySelector(".entrylist a");
-    if(first){ev.preventDefault();first.focus();}
-  }
+    const target=suggestIdx>=0?suggestHits[suggestIdx]:(hits&&hits[0]);
+    if(target){ev.preventDefault();hideSuggest();location.hash=target.id;}
+  }else if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+    if(suggestHits.length){ev.preventDefault();
+      suggestIdx=ev.key==="ArrowDown"?Math.min(suggestIdx+1,suggestHits.length-1):Math.max(suggestIdx-1,-1);
+      renderSuggest();}
+  }else if(ev.key==="Escape"&&!$("suggest").hidden){ev.stopPropagation();hideSuggest();}
 });
 $("btn-ko").onclick=()=>{lang="ko";localStorage.setItem("chess-enc-lang",lang);route();};
 $("btn-en").onclick=()=>{lang="en";localStorage.setItem("chess-enc-lang",lang);route();};
