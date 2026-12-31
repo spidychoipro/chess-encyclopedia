@@ -422,6 +422,19 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
   .article h1{font-size:38px}
   .article .def{font-size:18px}
 }
+/* ===== v10 mobile header/intro fixes ===== */
+@media(max-width:767px){
+  .mast{gap:8px}
+  .brand{flex:1 1 auto;min-width:0;gap:7px;min-height:32px}
+  .mark{width:26px;height:26px;font-size:18px;border-radius:3px}
+  .brand .t1{font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tools{flex:none;gap:5px}
+  .seg{padding:2px}
+  .seg button{height:32px;padding:0 7px;font-size:12px}
+  .iconbtn{width:32px;height:32px;font-size:14px}
+  .front h1{font-size:30px}
+  .front .lede{display:block;-webkit-line-clamp:none;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -461,7 +474,7 @@ let theme=["dark","light"].includes(localStorage.getItem("chess-enc-theme"))?loc
 const UI={
  ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
-   lede:"모르는 체스 용어가 나왔을 때 찾아보는 사전입니다. 오프닝 이름이 궁금하거나 엔드게임 원칙을 확인하고 싶을 때 펼쳐 보세요.",
+   lede:"모르는 체스 용어를 찾아보는 사전입니다. 오프닝과 엔드게임 원칙도 확인하세요.",
    entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",
    cat:"분류",diff:"난이도",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
@@ -470,7 +483,7 @@ const UI={
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
  en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search… e.g. fork, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
-   lede:"A dictionary of chess terms and ideas. Look up an unfamiliar word, an opening's name, or an endgame principle.",
+   lede:"Look up chess terms, openings, tactics, and endgame principles.",
    entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",
    cat:"Category",diff:"Level",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
