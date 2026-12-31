@@ -167,8 +167,9 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   aside{position:static;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:18px 0 14px}
   aside h2{display:none}
   aside .note{display:none}
-  .navlist{display:flex;overflow-x:auto;max-width:100%;min-width:0;gap:6px;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-padding-inline:16px;
+  .navlist{display:flex;overflow-x:auto;max-width:100%;min-width:0;gap:6px;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:16px;
     mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .navlist::-webkit-scrollbar{display:none}
   .navlist li{flex:none}
   .navlist a{display:flex;align-items:center;min-height:44px;border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;margin:0;background:var(--panel);white-space:nowrap}
   .navlist .n{margin-left:7px}
@@ -180,16 +181,14 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 }
 /* ---------- mobile ---------- */
 @media(max-width:767px){
-  .mast{padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));gap:10px 12px}
-  .brand{gap:9px;min-height:44px;min-width:0}
-  .brand .t1{white-space:nowrap}
-  .tools{flex:none}
-  .mark{width:28px;height:28px}
-  .brand .t1{font-size:19px}
+  .mast{padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));gap:10px;flex-wrap:wrap}
+  .brand{gap:8px;min-height:44px;min-width:0;flex:0 1 auto}
+  .brand .t1{white-space:nowrap;font-size:16px}
+  .mark{width:24px;height:24px}
   .brand .t2{display:none}
-  .tools{margin-left:auto;gap:6px}
-  .seg button{min-height:44px;padding:8px 11px;font-size:13.5px}
-  .iconbtn{width:44px;height:44px}
+  .tools{flex:none;margin-left:auto;gap:6px}
+  .seg button{min-height:44px;padding:8px 9px;font-size:13px}
+  .iconbtn{width:40px;height:44px}
   .searchbox{order:3;flex:1 1 100%;max-width:none;margin-left:0}
   .searchbox input{min-height:48px;padding:11px 14px;border-radius:6px}
   .searchbox .kbd{display:none}
@@ -201,14 +200,15 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .letters::-webkit-scrollbar{display:none}
   .letters a{flex:none;min-width:44px;min-height:44px;font-size:15px}
   main{padding:24px 0 64px;scroll-margin-top:128px}
-  .front h1{font-size:36px}
+  .front h1{font-size:30px;line-height:1.18}
   .front .alt-title{font-size:18px;margin-bottom:16px}
   .front .lede{font-size:16.5px;line-height:1.75}
   .front .stats{margin-bottom:26px}
   section.block{margin-top:34px}
   section.block>h2{font-size:22px}
-  .featured{padding:18px}
-  .featured h3{font-size:26px}
+  .featured{padding:18px;margin-bottom:8px}
+  .featured h3{font-size:24px}
+  .featured p{line-height:1.7}
   .toc a{flex-wrap:wrap;gap:2px 12px;padding:12px 4px;min-height:56px}
   .toc .name{font-size:16.5px}
   .toc .desc{order:3;flex:1 1 100%;padding-left:38px;font-size:13.5px}
@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .entrylist .def{font-size:15px}
   .crumb{margin-bottom:14px}
   .crumb a{display:inline-block;padding:6px 2px}
-  .article h1{font-size:38px}
+  .article h1{font-size:34px}
   .article .alt-head{font-size:20px}
   .article .def{font-size:18px;line-height:1.78;margin-top:22px}
   .article h2{font-size:20px;margin-top:32px}
@@ -235,10 +235,11 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 }
 /* ---------- small phones ---------- */
 @media(max-width:380px){
-  .brand .t1{font-size:17.5px}
-  .seg button{padding:8px;font-size:13px}
-  .front h1{font-size:32px}
-  .article h1{font-size:34px}
+  .brand .t1{font-size:15px}
+  .seg button{padding:8px 7px;font-size:12.5px}
+  .iconbtn{width:38px}
+  .front h1{font-size:28px}
+  .article h1{font-size:32px}
 }
 /* ---------- touch devices: bigger targets everywhere ---------- */
 @media(pointer:coarse){
@@ -284,17 +285,17 @@ let lang=["ko","en"].includes(localStorage.getItem("chess-enc-lang"))?localStora
 let theme=["dark","light"].includes(localStorage.getItem("chess-enc-theme"))?localStorage.getItem("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 const UI={
  ko:{title:"체스 백과사전",sub:"Chess Encyclopedia",search:"항목 검색",ph:"용어 검색… 예: 포크, fork, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
-   toc:"목차",index:"색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 항목 주소는 그대로 공유할 수 있습니다.",
-   lede:"체스의 용어와 개념을 찾아보는 사전입니다. 모르는 말이 나왔을 때, 오프닝 이름이 궁금할 때, 엔드게임 원칙을 확인할 때 여세요.",
-   entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
+   toc:"목차",index:"색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
+   lede:"모르는 체스 용어가 나왔을 때 찾아보는 사전입니다. 오프닝 이름이 궁금하거나 엔드게임 원칙을 확인하고 싶을 때 펼쳐 보세요.",
+   entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
    results:"검색 결과",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",
    cat:"분류",diff:"난이도",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
-   catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 끝나는 메이트 모양",openings:"첫 수부터 정해지는 싸움의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 자리 잡기의 생각법",rules:"규칙과 특수한 수"},
+   catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"규칙과 특수한 수"},
    footL:"체스 백과사전 — 한국어·영어 체스 사전",footR:"항목 정의는 직접 작성했습니다."},
  en:{title:"Chess Encyclopedia",sub:"체스 백과사전",search:"Search entries",ph:"Search… e.g. fork, 포크, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
-   lede:"A dictionary for the language of chess. Open it when a term is unfamiliar, an opening has a name you don't know, or an endgame principle needs checking.",
+   lede:"A dictionary of chess terms and ideas. Look up an unfamiliar word, an opening's name, or an endgame principle.",
    entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",
    cat:"Category",diff:"Level",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
@@ -346,7 +347,7 @@ function renderHome(){
   $("main").innerHTML=`<div class="front reading">
     <h1>${esc(u.title)}</h1><p class="alt-title">${esc(u.sub)}</p>
     <p class="lede">${esc(u.lede)}</p>
-    <p class="stats"><b>${DATA.entries.length}</b> ${esc(u.entries)} · <b>${catKeys.length}</b> ${esc(u.cats)}</p>
+    <p class="stats"><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)} · <b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</p>
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
       <h3><a href="#${feat.id}">${esc(hw(feat))}</a></h3><p class="falt">${esc(altHw(feat))} — ${esc(catName(feat.cat))}</p>
       <p>${esc(def(feat))}</p></div>
@@ -396,16 +397,16 @@ function route(){
   applyChrome(); renderSidebar(r);
   const hits=search(q);
   if(hits){
-    renderList(UI[lang].results,"“"+q.trim()+"” — "+hits.length+" "+UI[lang].entries,hits,true);
+    renderList(UI[lang].results,"“"+q.trim()+"” — "+hits.length+(lang==="ko"?"":" ")+UI[lang].entries,hits,true);
     return;
   }
   if(r.view==="article")renderArticle(byId[r.arg]);
   else if(r.view==="cat"){
     const list=sorted(DATA.entries.filter(e=>e.cat===r.arg));
-    renderList(catName(r.arg),UI[lang].catDesc[r.arg]+" — "+list.length+" "+UI[lang].entries,list,false);
+    renderList(catName(r.arg),UI[lang].catDesc[r.arg]+" — "+list.length+(lang==="ko"?"":" ")+UI[lang].entries,list,false);
   }else if(r.view==="index"){
     const list=sorted(DATA.entries.filter(e=>initialOf(e)===r.arg));
-    renderList(r.arg,list.length+" "+UI[lang].entries,list,true);
+    renderList(r.arg,list.length+(lang==="ko"?"":" ")+UI[lang].entries,list,true);
   }else renderHome();
   window.scrollTo(0,0);
 }
