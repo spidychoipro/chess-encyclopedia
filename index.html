@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UvQZDfg1nRqOthT52mt1BW2PdEXU/DKwWzpeYQm9cbk='; style-src 'sha256-GkeFtVux28bGs9jJTfxk8ux/wmLwcoyaiH/udXRv2fc='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rjC6V/5D0ARe7MfqzRUM+9+K976lt+GJfh6W9wh1uPU='; style-src 'sha256-gjZ9zlPqMefK7seikjaQi/vv70UeU0PULaxYUXOumcE='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <title>체스 백과사전</title>
@@ -296,6 +296,8 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .article h2{font-size:19px}
 }
 /* ---------- small phones ---------- */
+@media(min-width:768px) and (max-width:1023px){aside{padding-top:6px}}
+@media(min-width:1024px){.index-group summary{pointer-events:none}}
 @media(max-width:380px){
   .brand .t1{font-size:15px}
   .seg button{padding:8px 7px;font-size:12.5px}
@@ -488,6 +490,53 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
   .mast,.layout,.foot,.coords{max-width:1320px}
   .layout{grid-template-columns:264px minmax(0,1fr);gap:56px}
 }
+
+/* ===== v19 main page pass (235 entries) =====
+   Findings: stats hid the 3,865 ECO openings; featured definition could
+   run ~650 chars and only its title was clickable (h1->h3 heading skip);
+   full index is now 235 links (terms alone 108) so mobile/tablet groups
+   collapse by category while PC keeps the 3-column index open; tablet
+   sidebar chips+letters pushed home content down; recent/saved chips
+   and clear button were under-size touch targets. */
+.front .stats{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;line-height:1.5}
+.featured h2{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0;position:relative;z-index:1}
+.featured h2 a{color:inherit}
+.featured h2 a::after{content:"";position:absolute;inset:0;z-index:2}
+.featured:hover h2 a{text-decoration:underline;text-underline-offset:4px}
+.featured h2 a:focus-visible{outline:none}
+.featured h2 a:focus-visible::after{outline:2px solid currentColor;outline-offset:-6px;border-radius:6px}
+.featured .fdef{position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.recentrow a{display:inline-flex;align-items:center;min-height:36px}
+.recentrow button{min-height:36px;padding:6px 8px}
+.index-group summary{list-style:none;cursor:default}
+.index-group summary::-webkit-details-marker{display:none}
+.index-group summary h3{display:flex;align-items:baseline;gap:8px}
+.index-group .icnt{color:var(--faint);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:1023px){
+  .navtoggle{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;padding:0 2px;font-size:14px;font-weight:600;color:var(--muted)}
+  aside .navbody{display:none}
+  aside.open .navbody{display:block;padding:2px 0 12px}
+  .index-cols{columns:1}
+  .index-group{margin-bottom:0;border-bottom:1px solid var(--line)}
+  .index-group summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px}
+  .index-group summary::after{content:"+";color:var(--faint);font-size:20px;line-height:1;flex:none}
+  .index-group[open] summary::after{content:"−"}
+  .index-group summary h3{margin:0;font-size:16.5px}
+  .index-group ul{columns:2;column-gap:28px;padding:2px 0 14px}
+  .index-group li{break-inside:avoid}
+  .index-group a{padding:7px 0;font-size:15px}
+}
+@media(max-width:767px){
+  .seg button{height:36px}
+  .iconbtn{width:36px;height:36px}
+  .front .stats{font-size:13px;margin-bottom:16px}
+  .featured h2{font-size:27px}
+  .featured .fdef{-webkit-line-clamp:3}
+  .recentrow a{min-height:36px}
+}
+@media(max-width:380px){
+  .index-group ul{columns:1}
+}
 </style>
 </head>
 <body>
@@ -529,8 +578,8 @@ let theme=["dark","light"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-t
 const UI={
  ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
-   lede:"모르는 체스 용어를 찾아보는 사전입니다. 오프닝과 엔드게임 원칙도 확인하세요.",
-   entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
+   lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
+   entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",blocked:"검색할 수 없는 단어입니다.",blockedSub:"체스 용어로 다시 검색해 보세요.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
    cat:"분류",diff:"난이도",eco:"ECO 코드",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
@@ -538,8 +587,8 @@ const UI={
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
  en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search… e.g. fork, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
-   lede:"Look up chess terms, openings, tactics, and endgame principles.",
-   entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
+   lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
+   entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",blocked:"This word can't be searched.",blockedSub:"Try a chess term instead.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
    cat:"Category",diff:"Level",eco:"ECO",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
@@ -4478,19 +4527,20 @@ function renderHome(){
   $("main").innerHTML=`<div class="front reading">
     <h1>${esc(u.title)}</h1>
     <p class="lede">${esc(u.lede)}</p>
-    <p class="stats"><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)} · <b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</p>
-    ${(()=>{const rec=store.get("chess-enc-recent").slice(0,8),sav=store.get("chess-enc-saved").slice(0,8);
+    <p class="stats"><span><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)}</span><span aria-hidden="true">·</span><span><b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</span><span aria-hidden="true">·</span><span><b>${ECO_LIST.length.toLocaleString(lang==="ko"?"ko-KR":"en-US")}</b>${lang==="ko"?"":" "}${esc(u.ecoOpenings)}</span></p>
+    ${(()=>{const rec=store.get("chess-enc-recent").slice(0,6),sav=store.get("chess-enc-saved").slice(0,6);
       const row=(label,ids,clear)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${id}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${clear?`<button type="button" id="clearRecent">${esc(u.clear)}</button>`:""}</div>`:"";
       return row(u.recent,rec,true)+row(u.saved,sav,false);})()}
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
-      <h3><a href="#${feat.id}">${esc(hw(feat))}</a></h3><p class="falt">${esc(catName(feat.cat))}${feat.eco?" · "+esc(ecoLabel(feat)):""}</p>
-      <p>${esc(def(feat))}</p></div>
+      <h2><a href="#${feat.id}">${esc(hw(feat))}</a></h2><p class="falt">${esc(catName(feat.cat))}${feat.eco?" · "+esc(ecoLabel(feat)):""}</p>
+      <p class="fdef">${esc(def(feat))}</p></div>
     <section class="block"><h2>${esc(u.tocH)}</h2><p class="sub">${esc(u.tocSub)}</p>
       <table class="toc"><tbody>${catKeys.map((c,i)=>`<tr><td><a href="#cat/${c}"><span class="no">${i+1}</span><span class="name">${esc(catName(c))}</span><span class="desc">${esc(u.catDesc[c]||"")}</span><span class="cnt">${counts[c]}</span></a></td></tr>`).join("")}</tbody></table>
     </section>
     <section class="block"><h2>${esc(u.indexH)}</h2><p class="sub">${esc(u.indexSub)}</p>
-      <div class="index-cols">${catKeys.map(c=>`<div class="index-group"><h3>${esc(catName(c))}</h3><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${e.id}">${esc(hw(e))}</a></li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="index-cols">${catKeys.map(c=>`<details class="index-group" open><summary><h3>${esc(catName(c))}<span class="icnt">${counts[c]}</span></h3></summary><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${e.id}">${esc(hw(e))}</a></li>`).join("")}</ul></details>`).join("")}</div>
     </section></div>`;
+  if(matchMedia("(max-width:1023px)").matches)document.querySelectorAll(".index-group").forEach(g=>g.removeAttribute("open"));
 }
 function renderList(title,meta,list,showCat,extra,opts){
   const u=UI[lang]; opts=opts||{};
