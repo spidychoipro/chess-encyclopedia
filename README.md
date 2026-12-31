@@ -22,3 +22,4 @@ python3 -m http.server 8000
 
 https://spidychoipro.github.io/chess-encyclopedia/
 - ECO 오프닝 목록(코드·이름·수순)은 Lichess chess-openings 데이터(CC0)를 사용합니다. ECO opening list (codes, names, moves) from the Lichess chess-openings dataset (CC0).
+- 보안: CSP는 인라인 스크립트·스타일의 SHA-256 해시만 허용합니다(`unsafe-inline` 없음). `index.html`의 스크립트나 스타일을 수정하면 CSP 해시도 다시 계산해야 합니다. Security: CSP allows only the SHA-256 hashes of the inline script/style (no `unsafe-inline`); recompute the hashes after editing them.
