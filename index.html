@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fC2box3zGGFK7opvLlKy1mnKjIFEc9+17BOp6bPN0gQ='; style-src 'sha256-Wc94sGEfVXvLIpVLjqsocKjW0o1z0RXJtBwg2DM9lzI='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fC2box3zGGFK7opvLlKy1mnKjIFEc9+17BOp6bPN0gQ='; style-src 'sha256-494YQ6YjtBENc4LGmmvMydqRo++j1UXpLbRfdtcLfEQ='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -609,6 +609,37 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
 @media(min-width:1600px){
   .mast{grid-template-columns:264px minmax(0,1fr) auto;gap:56px}
   .coords{padding-left:calc(20px + 264px + 56px)}
+}
+
+/* ===== v34 PC readability pass (min-width:1024 only; mobile untouched) =====
+   Evaluation (frontend-design + web-design-guidelines):
+   structure 8/10, visual 7/10, PC readability 5.5/10, a11y 8/10.
+   Findings: at 1024-1279 the floated 392px board squeezed tip text to
+   ~380px (~22 Korean chars/line); at 1280+ board was taller than the
+   tip, leaving a void before see-also; definition 19px/1.75 with h1
+   up to 64px made the article top-heavy; no text-wrap:pretty.
+   Fix: float only where the column can afford it, smaller board,
+   calmer type scale, measures under 65ch. */
+@media(min-width:1024px){
+  .article.reading{max-width:920px}
+  .article h1{font-size:clamp(42px,4.6vw,56px);line-height:1.14}
+  .article .meta{max-width:920px}
+  .article .sense{max-width:64ch;margin-top:28px}
+  .article .def{font-size:18.5px;line-height:1.78;max-width:60ch;text-wrap:pretty}
+  .article .sense .no{font-size:18.5px;line-height:1.78}
+  .article .nick{max-width:64ch}
+  .article h2{font-size:21px;margin-top:40px;text-wrap:balance}
+  .article .tip{font-size:17px;line-height:1.8;max-width:62ch;text-wrap:pretty}
+  .article .diagram{float:none;width:360px;max-width:360px;margin:30px 0 8px}
+  .diagram figcaption{font-size:14px;line-height:1.6}
+  .seealso .rdef{font-size:14.5px;line-height:1.6}
+  .front .lede{text-wrap:pretty}
+  .entrylist .def{text-wrap:pretty}
+}
+@media(min-width:1280px){
+  .article.reading{max-width:960px}
+  .article .meta{max-width:960px}
+  .article .diagram{float:right;width:352px;max-width:352px;margin:34px 0 24px 48px}
 }
 </style>
 </head>
