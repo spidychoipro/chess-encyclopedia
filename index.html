@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XupQNHfFz25Qw7dThRJ3+u1MV2jDBBt/kJDn+2z4ubw='; style-src 'sha256-zZXtZIxi7zAe/CRP73pLWfK1FbLOiYo7wPFcYvPqH4o='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FAf2HJOt8mTg1QYZSFqjLLocgFDSC86vpJ9V3IvBkgE='; style-src 'sha256-zZXtZIxi7zAe/CRP73pLWfK1FbLOiYo7wPFcYvPqH4o='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -4923,18 +4923,105 @@ const EGGS={
   "chessbrain":{ko:"체스브레인은 사전 밖에서 열심히 일하는 중이에요.",en:"Chess-brain is busy working outside this dictionary."},
   "아이비":{ko:"아이비는 여기 없어요. 대신 나이트가 인사해요.",en:"Ivy isn't in here. The knight says hello instead."},
   "ivy":{ko:"아이비는 여기 없어요. 대신 나이트가 인사해요.",en:"Ivy isn't in here. The knight says hello instead."},
-  "고향만두":{ko:"고향만두는 체스판이 아니라 3DS에서 기다리고 있어요.",en:"That dumpling game is waiting on a 3DS, not on the chessboard."}
+  "고향만두":{ko:"고향만두는 체스판이 아니라 3DS에서 기다리고 있어요.",en:"That dumpling game is waiting on a 3DS, not on the chessboard."},
+  "404":{ko:"404 — 그 칸은 보드에 없어요. 보드는 64칸뿐이에요.",en:"404 — that square isn't on the board. There are only 64."},
+  "2027":{ko:"2027년, 붉은 양의 해예요. 새해 첫 승은 아직 사전에 없어요.",en:"2027, the year of the red sheep. Your first win of the year isn't in the dictionary yet."},
+  "2026":{ko:"2026년 챔피언들은 인물·사건 분류에서 찾을 수 있어요.",en:"The 2026 champions are under People & Events."},
+  "20":{ko:"20대 세계 챔피언은 아직 없어요. 현재는 19대 신다로프예요.",en:"There is no 20th World Champion yet. The 19th, Sindarov, is current."},
+  "19":{ko:"19대 챔피언은 자보히르 신다로프예요. '19대'로 검색해 보세요.",en:"The 19th champion is Javokhir Sindarov. Try searching '19th'."},
+  "64":{ko:"64칸 전부 뒤졌는데 그런 용어는 없어요.",en:"Searched all 64 squares. No such term."},
+  "100":{ko:"100수 규칙은 없어요. 50수 규칙과 75수 규칙만 있어요.",en:"There's no 100-move rule. Only the fifty-move and seventy-five-move rules."},
+  "1000":{ko:"레이팅 1000은 용어가 아니라 목표예요. 응원해요.",en:"A 1000 rating isn't a term, it's a goal. Rooting for you."},
+  "9999":{ko:"레이팅 9999는 엔진도 못 찍어요.",en:"Even engines can't reach a 9999 rating."},
+  "42":{ko:"인생의 답은 42, 체스의 답은 보통 계산이에요.",en:"The answer to life is 42. In chess it's usually calculation."},
+  "777":{ko:"777, 잭팟이에요. 그런데 체스 용어는 아니에요.",en:"777 — jackpot. Still not a chess term, though."},
+  "1234":{ko:"비밀번호는 사전에 적어두면 안 돼요.",en:"Passwords don't belong in a dictionary."},
+  "3.14":{ko:"3.14… 원주율이지 체스 용어는 아니에요.",en:"3.14… that's pi, not a chess term."},
+  "파이":{ko:"파이는 맛있지만 체스 용어는 아니에요.",en:"Pie is tasty, but it isn't a chess term."},
+  "8x8":{ko:"8x8, 체스판 크기예요. 용어는 아니지만 정답 같은 검색이에요.",en:"8x8 — the size of the board. Not a term, but a fine search."},
+  "이스터에그":{ko:"찾았네요. 이게 이스터에그예요.",en:"You found it. This is the easter egg."},
+  "easteregg":{ko:"찾았네요. 이게 이스터에그예요.",en:"You found it. This is the easter egg."},
+  "비밀":{ko:"비밀은… 없다고 해둘게요.",en:"Secrets? Let's say there are none."},
+  "안녕":{ko:"안녕하세요. 나이트가 인사해요. ♞",en:"Hello. The knight says hi. ♞"},
+  "hello":{ko:"안녕하세요. 나이트가 인사해요. ♞",en:"Hello. The knight says hi. ♞"},
+  "감사합니다":{ko:"천만에요. 좋은 대국 되세요.",en:"You're welcome. Have a good game."},
+  "고마워":{ko:"천만에요. 좋은 대국 되세요.",en:"You're welcome. Have a good game."},
+  "thankyou":{ko:"천만에요. 좋은 대국 되세요.",en:"You're welcome. Have a good game."},
+  "thanks":{ko:"천만에요. 좋은 대국 되세요.",en:"You're welcome. Have a good game."},
+  "미안":{ko:"괜찮아요. 블런더는 누구나 해요.",en:"It's fine. Everyone blunders."},
+  "sorry":{ko:"괜찮아요. 블런더는 누구나 해요.",en:"It's fine. Everyone blunders."},
+  "새해복많이받으세요":{ko:"새해 복 많이 받으세요. 올해는 행잉피스 없는 한 해 되세요.",en:"Happy New Year. May your pieces never hang this year."},
+  "해피뉴이어":{ko:"새해 복 많이 받으세요. 올해는 행잉피스 없는 한 해 되세요.",en:"Happy New Year. May your pieces never hang this year."},
+  "happynewyear":{ko:"새해 복 많이 받으세요. 올해는 행잉피스 없는 한 해 되세요.",en:"Happy New Year. May your pieces never hang this year."},
+  "새해":{ko:"새해 첫 승, 응원해요.",en:"Rooting for your first win of the year."},
+  "크리스마스":{ko:"메리 크리스마스. 폰에게도 선물을 주세요. 프로모션이요.",en:"Merry Christmas. Give a pawn a present: promotion."},
+  "메리크리스마스":{ko:"메리 크리스마스. 폰에게도 선물을 주세요. 프로모션이요.",en:"Merry Christmas. Give a pawn a present: promotion."},
+  "생일":{ko:"생일 축하해요. 오늘은 퀸을 공짜로 받는 날이면 좋겠네요.",en:"Happy birthday. May someone hang a queen for you today."},
+  "잘자":{ko:"잘 자요. 내일 첫 승은 10분 대국으로 가볍게요.",en:"Sleep well. Start tomorrow with a relaxed 10-minute game."},
+  "굿나잇":{ko:"잘 자요. 내일 첫 승은 10분 대국으로 가볍게요.",en:"Sleep well. Start tomorrow with a relaxed 10-minute game."},
+  "배고파":{ko:"밥부터 드세요. 체스는 그다음이에요.",en:"Eat first. Chess can wait."},
+  "졸려":{ko:"졸릴 때 두면 블런더가 와요. 쉬세요.",en:"Playing sleepy invites blunders. Rest up."},
+  "피곤해":{ko:"피곤할 땐 복기보다 휴식이에요.",en:"When tired, rest beats review."},
+  "심심해":{ko:"심심하면 퍼즐 한 판 어때요?",en:"Bored? How about a puzzle?"},
+  "로또":{ko:"로또 번호는 나이트도 몰라요.",en:"Even the knight doesn't know the lottery numbers."},
+  "사랑":{ko:"사랑은 체스판 밖에 있어요.",en:"Love lives off the chessboard."},
+  "사랑해":{ko:"고마워요. 나이트도 좋아한대요.",en:"Thank you. The knight likes you too."},
+  "고양이":{ko:"나이트는 말이지, 고양이가 아니에요.",en:"The knight is a horse, not a cat."},
+  "강아지":{ko:"나이트는 말이지, 강아지가 아니에요.",en:"The knight is a horse, not a dog."},
+  "치킨":{ko:"치킨은 대국 끝나고 드세요.",en:"Chicken after the game."},
+  "피자":{ko:"피자는 대국 끝나고 드세요.",en:"Pizza after the game."},
+  "드래곤":{ko:"드래곤은 시실리안 드래곤 변형으로 검색해 보세요.",en:"Try searching the Sicilian Dragon variation."},
+  "뉴비":{ko:"뉴비는 용어가 아니라 우리 모두의 시작이에요. 스콜라 메이트부터 조심하세요.",en:"Newbie isn't a term, it's where everyone starts. Beware Scholar's Mate."},
+  "고수":{ko:"고수는 사전에 없어요. 대국에서 만나요.",en:"Masters aren't in the dictionary. Meet them over the board."},
+  "봐줘":{ko:"봐주는 수는 블런더 항목에 있어요.",en:"Taking it easy is filed under blunder."},
+  "바둑":{ko:"바둑은 19줄, 여기는 8x8이에요.",en:"Go is 19x19. Here it's 8x8."},
+  "오목":{ko:"오목은 다섯 개, 여기는 메이트 하나면 끝나요.",en:"Gomoku needs five in a row. Here one mate ends it."},
+  "알까기":{ko:"알까기는 바둑알, 여기는 기물이에요.",en:"That's played with Go stones. Here we use pieces."},
+  "차포마상":{ko:"차포마상은 장기예요. 여기는 룩과 나이트예요.",en:"That's janggi. Here it's rooks and knights."},
+  "고스톱":{ko:"고스톱은 화투, 여기는 체스판이에요.",en:"That's hwatu cards. This is a chessboard."},
+  "포커":{ko:"포커는 카드, 여기는 기물이에요.",en:"Poker uses cards. Here we use pieces."},
+  "알파고":{ko:"알파고는 바둑, 체스는 알파제로예요.",en:"AlphaGo plays Go. For chess, it's AlphaZero."},
+  "우주":{ko:"체스판은 8x8, 우주는 조금 더 커요.",en:"The board is 8x8. The universe is slightly bigger."},
+  "지구":{ko:"지구는 둥글고, 체스판은 네모예요.",en:"Earth is round. The board is square."},
+  "학살":{ko:"학살은 용어가 아니에요. 메이트 패턴을 보세요.",en:"That's not a term. Try the mate patterns."},
+  "악마":{ko:"악마는 없어요. 대신 상대 킹이 있어요.",en:"No demons here. Just the opposing king."},
+  "유령":{ko:"유령 기물은 없어요. 잡힌 기물은 진짜로 사라져요.",en:"No ghost pieces. Captured pieces really vanish."},
+  "좀비":{ko:"잡힌 기물은 되살아나지 않아요. 프로모션은 예외예요.",en:"Captured pieces don't come back. Promotion is the exception."},
+  "테스트":{ko:"테스트 통과예요. 사전은 잘 작동해요.",en:"Test passed. The dictionary works."},
+  "asdf":{ko:"키보드를 두드렸군요. 나이트도 가끔 그래요.",en:"Keyboard mash detected. The knight does that too."},
+  "qwerty":{ko:"키보드를 두드렸군요. 나이트도 가끔 그래요.",en:"Keyboard mash detected. The knight does that too."},
+  "ㅋㅋㅋ":{ko:"웃기죠? 블런더 복기할 때 웃으면 실력이 늘어요.",en:"Funny, right? Laughing at your blunders makes you stronger."},
+  "노잼":{ko:"노잼이면 퍼즐 난이도를 올려보세요.",en:"Boring? Raise the puzzle difficulty."},
+  "꿀잼":{ko:"꿀잼 인정이에요.",en:"Certified fun."},
+  "가즈아":{ko:"가즈아! 그런데 두기 전에 상대 체크부터 확인하세요.",en:"Let's go! But check your opponent's checks first."},
+  "화이팅":{ko:"화이팅! 두기 전에 상대 위협부터 확인하세요.",en:"You got this! Check the opponent's threats first."},
+  "힘내":{ko:"힘내세요. 한 판 지는 건 흔한 일이에요.",en:"Hang in there. Losing a game is normal."},
+  "wp":{ko:"wp! 좋은 대국이었어요.",en:"wp! Well played."}
 };
+const EGG_LINES=[
+  {ko:"그런 용어는 체스판에 없어요.",en:"That term isn't on the chessboard."},
+  {ko:"폰이 고개를 갸웃해요. 처음 듣는 말이래요.",en:"The pawn tilts its head. Never heard of it."},
+  {ko:"룩이 직선으로 다 찾아봤는데 없어요.",en:"The rook searched every straight line. Nothing."},
+  {ko:"비숍이 대각선으로 뒤졌는데 없어요.",en:"The bishop checked every diagonal. Nothing."},
+  {ko:"퀸이 여덟 방향 다 봤는데 없어요.",en:"The queen looked in all eight directions. Nothing."},
+  {ko:"킹은 한 칸씩이라 아직 찾는 중이에요.",en:"The king moves one square at a time, so it's still looking."},
+  {ko:"캐슬링해서 도망간 용어인가 봐요.",en:"That term must have castled away."},
+  {ko:"앙파상처럼 지나가 버렸어요.",en:"It slipped past, en passant style."},
+  {ko:"프로모션하면 나올지도 몰라요. 아니, 안 나와요.",en:"Maybe it appears after promotion. No, it doesn't."},
+  {ko:"나이트가 L자로 뛰어다니며 찾았는데 없어요.",en:"The knight hopped in every L-shape. Nothing."}
+];
 function emptyHtml(q){
   const u=UI[lang];
   if(isBlocked(q))return `<div class="empty"><b>${esc(u.blocked)}</b><br>${esc(u.blockedSub)}</div>`;
-  const egg=EGGS[filterNorm(q)];
-  const main=egg?egg[lang]:u.egg;
-  return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(main)}</b><br>${esc(u.eggSub)}</div>`;
+  const egg=EGGS[norm(q)]||EGGS[filterNorm(q)];
+  if(egg)return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(egg[lang])}</b><br>${esc(u.eggSub)}</div>`;
+  let h=0;for(const c of norm(q))h=(h*31+c.codePointAt(0))>>>0;
+  const line=EGG_LINES[h%EGG_LINES.length];
+  return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(line[lang])}</b><br>${esc(u.noResultSub)}</div>`;
 }
 function search(q){
   const needle=q.slice(0,100).trim().toLowerCase(); if(!needle)return null; if(isBlocked(needle))return [];
-  const n=norm(needle), isCho=/^[ㄱ-ㅎ]+$/.test(needle), short=n.length<=3;
+  const n=norm(needle), isCho=/^[ㄱ-ㅎ]+$/.test(needle), short=n.length<=3, numeric=/^\d+$/.test(n);
   const words=s=>String(s).toLowerCase().split(/[^a-z0-9\u3131-\u318e\uac00-\ud7a3]+/).filter(Boolean).map(norm);
   const wordStart=(ko,en)=>words(ko).concat(words(en)).some(w=>w.startsWith(n));
   // Ranking tiers: exact headword > abbreviation/ECO code > headword
@@ -4945,6 +5032,14 @@ function search(q){
   const headScore=(ko,en)=>{
     const hw=words(ko).concat(words(en));
     if(norm(ko)===n||norm(en)===n)return -2;
+    if(numeric){
+      // Whole-number match only: "20" must not open AlphaZero 2017 and
+      // "19" must not open Deep Blue 1997 via a longer headword year.
+      const nums=w=>w.match(/\d+/g)||[];
+      if(nums(hw[0]||"").includes(n))return 1;
+      if(hw.some(w=>nums(w).includes(n)))return 1.5;
+      return -1;
+    }
     if(hw[0]===n||words(en)[0]===n)return 1;
     if(norm(ko).startsWith(n)||norm(en).startsWith(n))return 1.25;
     if(hw.some(w=>w.startsWith(n)))return 1.5;
@@ -4969,9 +5064,12 @@ function search(q){
       const kwAbbr=(e.kw||"").split(/\s+/).some(t=>norm(t)===n&&/^[A-Z][A-Z0-9]*$/.test(t)&&t.length<=8);
       if(kwAbbr)score=0;
       else if(kwt.includes(n))score=4;
-      else if(kwt.some(w=>w.startsWith(n)))score=5;
-      else if(kwt.some(w=>w.includes(n)))score=6;
-      else if((e.kd+" "+e.ed).toLowerCase().includes(needle))score=8;
+      // Pure numbers match whole registered tokens only (1851, 2700):
+      // a partial number like "202" must not match the year 2026 inside
+      // a keyword or definition and open an arbitrary entry on Enter.
+      else if(!numeric&&kwt.some(w=>w.startsWith(n)))score=5;
+      else if(!numeric&&kwt.some(w=>w.includes(n)))score=6;
+      else if(!numeric&&(e.kd+" "+e.ed).toLowerCase().includes(needle))score=8;
     }
     if(score>=0||score===-2)scored.push({e,score});
   }
@@ -4980,8 +5078,8 @@ function search(q){
   for(const e of ECO_LIST){
     let score=headScore(e.ko,e.en);
     if(e.eco.toLowerCase()===n&&score===-1)score=0;
-    else if(score===-1&&moveQ.length>=3&&e.moves.toLowerCase().replace(/\s/g,"").startsWith(moveQ))score=6.5;
-    else if(score===-1&&moveQ.length>=4&&e.moves.toLowerCase().replace(/\s/g,"").includes(moveQ))score=7;
+    else if(score===-1&&!numeric&&moveQ.length>=3&&e.moves.toLowerCase().replace(/\s/g,"").startsWith(moveQ))score=6.5;
+    else if(score===-1&&!numeric&&moveQ.length>=4&&e.moves.toLowerCase().replace(/\s/g,"").includes(moveQ))score=7;
     if(score>=0||score===-2)full.push({e,score,full:0});
   }
   // Full opening articles get a small tie-break bonus only; it is smaller
