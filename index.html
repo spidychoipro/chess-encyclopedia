@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
-<title>체스 백과사전 · Chess Encyclopedia</title>
+<title>체스 백과사전</title>
 <style>
 :root{
   --paper:#f7f8f6; --panel:#ffffff; --ink:#191c19; --muted:#5c625c; --faint:#8a908a;
@@ -45,7 +45,6 @@ header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2p
 .brand:hover{text-decoration:none}
 .mark{flex:none;display:block}
 .brand .t1{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-.brand .t2{font-size:12px;color:var(--muted);letter-spacing:.04em}
 .searchbox{flex:1 1 260px;max-width:520px;margin-left:auto;position:relative}
 .searchbox label{position:absolute;left:-999px}
 .searchbox input{width:100%;height:46px;min-height:0;padding:0 40px 0 14px;line-height:1.25;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:3px}
@@ -80,8 +79,7 @@ main{padding:34px 0 80px;min-width:0;max-width:100%;overflow-wrap:anywhere;scrol
 .front.reading{max-width:940px}
 
 /* ---------- home ---------- */
-.front h1{font-family:var(--serif);font-size:clamp(38px,6vw,58px);line-height:1.12;margin:6px 0 4px;letter-spacing:-.015em;text-wrap:balance}
-.front .alt-title{font-family:var(--sans);font-size:20px;color:var(--muted);margin:0 0 22px}
+.front h1{font-family:var(--serif);font-size:clamp(38px,6vw,58px);line-height:1.12;margin:6px 0 18px;letter-spacing:-.015em;text-wrap:balance}
 .front .lede{font-size:17px;line-height:1.75;max-width:62ch;margin:0 0 8px}
 .front .stats{color:var(--muted);font-size:14px;margin:0 0 34px}
 .front .stats b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -107,7 +105,6 @@ section.block>.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
 .index-group h3{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--green-deep);border-bottom:1px solid var(--line);padding-bottom:5px}
 .index-group ul{list-style:none;margin:0;padding:0}
 .index-group a{display:block;padding:3px 0;color:var(--ink);font-size:15px}
-.index-group a .alt{color:var(--faint);font-size:13px;margin-left:7px}
 
 /* ---------- lists (search / category / index) ---------- */
 .listhead h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,42px);margin:0 0 6px;line-height:1.2;text-wrap:balance}
@@ -117,7 +114,6 @@ section.block>.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
 .entrylist a{display:block;padding:15px 4px;color:var(--ink)}
 .entrylist a:hover{background:var(--green-soft);text-decoration:none}
 .entrylist .hw{font-family:var(--serif);font-size:20px;font-weight:700}
-.entrylist .alt{color:var(--muted);font-family:var(--serif);margin-left:9px}
 .entrylist .cat{float:right;color:var(--faint);font-size:13px;margin-top:5px}
 .entrylist .def{display:block;color:var(--muted);font-size:15px;margin-top:3px;max-width:68ch}
 .empty{border:1px dashed var(--line-strong);padding:34px 24px;text-align:center;color:var(--muted)}
@@ -127,7 +123,6 @@ section.block>.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
 .crumb{font-size:14px;color:var(--muted);margin:0 0 18px}
 .crumb a{color:var(--muted)}
 .article h1{font-family:var(--serif);font-size:clamp(40px,6.5vw,62px);line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}
-.article .alt-head{font-family:var(--sans);font-size:23px;color:var(--muted);margin:8px 0 0}
 .article .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .article .meta b{color:var(--ink);font-weight:600}
 .article .def{font-size:19px;line-height:1.8;margin:26px 0 0;max-width:64ch}
@@ -138,7 +133,6 @@ section.block>.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
 .seealso a{display:flex;justify-content:space-between;gap:16px;padding:11px 4px;color:var(--ink)}
 .seealso a:hover{background:var(--green-soft);text-decoration:none}
 .seealso .hw{font-family:var(--serif);font-weight:700;font-size:17px}
-.seealso .alt{color:var(--faint);font-size:14px}
 .prevnext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:52px;border-top:2px solid var(--ink);padding-top:20px}
 .prevnext a{display:block;color:var(--ink);padding:6px 0}
 .prevnext a:hover{text-decoration:none}
@@ -186,7 +180,6 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .brand{gap:8px;min-height:40px;min-width:0;flex:0 1 auto}
   .brand .t1{white-space:nowrap;font-size:16px}
   .mark{width:24px;height:24px}
-  .brand .t2{display:none}
   .tools{flex:none;margin-left:auto;gap:6px}
   .seg button{height:40px;min-height:0;padding:0 9px;font-size:13px}
   .iconbtn{width:40px;height:40px}
@@ -202,7 +195,6 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .letters a{flex:none;width:40px;min-width:40px;height:40px;min-height:0;font-size:14px;padding:0}
   main{padding:24px 0 64px;scroll-margin-top:128px}
   .front h1{font-size:30px;line-height:1.18}
-  .front .alt-title{font-size:18px;margin-bottom:16px}
   .front .lede{font-size:16px;line-height:1.6}
   .front .stats{margin-bottom:26px}
   section.block{margin-top:34px}
@@ -224,7 +216,6 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .crumb{margin-bottom:14px}
   .crumb a{display:inline-block;padding:6px 2px}
   .article h1{font-size:34px}
-  .article .alt-head{font-size:20px}
   .article .def{font-size:18px;line-height:1.78;margin-top:22px}
   .article h2{font-size:20px;margin-top:32px}
   .article .tip{font-size:16.5px}
@@ -242,7 +233,6 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .letters a{width:40px;min-width:40px;height:40px;min-height:0;font-size:14px;padding:0}
   main{padding-top:20px}
   .front h1{font-size:28px}
-  .front .alt-title{font-size:16px;margin-bottom:12px}
   .front .lede{font-size:16px;line-height:1.6}
   .front .stats{font-size:13.5px;margin-bottom:22px}
   .featured{padding:16px}.featured h3{font-size:22px}.featured p{font-size:15.5px}
@@ -250,7 +240,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .toc .name{font-size:16px}.toc a{min-height:52px;padding:10px 4px}
   .index-group a{font-size:15px;padding:7px 0}
   .listhead h1{font-size:26px}.entrylist .hw{font-size:18px}.entrylist .def{font-size:14.5px}
-  .article h1{font-size:30px}.article .alt-head{font-size:18px}
+  .article h1{font-size:30px}
   .article .def{font-size:17px;line-height:1.75}.article .tip{font-size:16px}
   .article h2{font-size:19px}
 }
@@ -276,11 +266,11 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   <div class="mast">
     <a class="brand" href="#" id="brand" aria-label="체스 백과사전 홈">
       <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="1" width="16" height="16" fill="currentColor"/><rect x="17" y="17" width="16" height="16" fill="currentColor"/></svg>
-      <span><span class="t1" id="brandTitle">체스 백과사전</span><br><span class="t2" id="brandSub">Chess Encyclopedia</span></span>
+      <span class="t1" id="brandTitle">체스 백과사전</span>
     </a>
     <div class="searchbox">
       <label for="q" id="searchLabel">항목 검색</label>
-      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, fork, 루세나">
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 루세나">
       <span class="kbd" aria-hidden="true">/</span>
     </div>
     <div class="tools">
@@ -304,7 +294,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 let lang=["ko","en"].includes(localStorage.getItem("chess-enc-lang"))?localStorage.getItem("chess-enc-lang"):(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").startsWith("ko")?"ko":"en");
 let theme=["dark","light"].includes(localStorage.getItem("chess-enc-theme"))?localStorage.getItem("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 const UI={
- ko:{title:"체스 백과사전",sub:"Chess Encyclopedia",search:"항목 검색",ph:"용어 검색… 예: 포크, fork, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
+ ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 루세나",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
    toc:"목차",index:"색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 각 항목은 주소로 바로 공유할 수 있습니다.",
    lede:"모르는 체스 용어가 나왔을 때 찾아보는 사전입니다. 오프닝 이름이 궁금하거나 엔드게임 원칙을 확인하고 싶을 때 펼쳐 보세요.",
    entries:"개 항목",cats:"개 분류",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",indexH:"전체 색인",indexSub:"분류별로 모은 전체 항목입니다.",
@@ -312,8 +302,8 @@ const UI={
    cat:"분류",diff:"난이도",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"규칙과 특수한 수"},
-   footL:"체스 백과사전 — 한국어·영어 체스 사전",footR:"항목 정의는 직접 작성했습니다."},
- en:{title:"Chess Encyclopedia",sub:"체스 백과사전",search:"Search entries",ph:"Search… e.g. fork, 포크, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
+   footL:"체스 백과사전",footR:"항목 정의는 직접 작성했습니다."},
+ en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search… e.g. fork, Lucena",skip:"Skip to content",theme:"Toggle dark mode",
    toc:"Contents",index:"Index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Every entry has a shareable address.",
    lede:"A dictionary of chess terms and ideas. Look up an unfamiliar word, an opening's name, or an endgame principle.",
    entries:"entries",cats:"categories",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",indexH:"Full index",indexSub:"Every entry, grouped by category.",
@@ -321,12 +311,12 @@ const UI={
    cat:"Category",diff:"Level",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
    catDesc:{terms:"The basic concepts used to talk about chess",tactics:"Calculation that wins material or mates",mates:"Mating shapes worth memorising",openings:"Names for the fight from move one",endgames:"Principles when few pieces remain",strategy:"Pawn structures and piece placement",rules:"The laws and special moves"},
-   footL:"Chess Encyclopedia — a Korean–English chess dictionary",footR:"Definitions written for this site."}
+   footL:"Chess Encyclopedia",footR:"Definitions written for this site."}
 };
 const catKeys=Object.keys(DATA.cats);
 const byId={}; DATA.entries.forEach(e=>byId[e.id]=e);
 const catName=c=>DATA.cats[c][lang==="ko"?0:1];
-const hw=e=>lang==="ko"?e.ko:e.en, altHw=e=>lang==="ko"?e.en:e.ko;
+const hw=e=>lang==="ko"?e.ko:e.en;
 const def=e=>lang==="ko"?e.kd:e.ed, tip=e=>lang==="ko"?e.kt:e.et;
 const sorted=list=>[...list].sort((a,b)=>hw(a).localeCompare(hw(b),lang==="ko"?"ko":"en"));
 function koInitial(s){const c=s.charCodeAt(0);if(c<0xAC00||c>0xD7A3)return s[0].toUpperCase();return "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"[Math.floor((c-0xAC00)/588)];}
@@ -336,12 +326,12 @@ function applyChrome(){
   const u=UI[lang];
   document.documentElement.lang=lang;
   document.documentElement.dataset.theme=theme;
-  $("brandTitle").textContent=u.title; $("brandSub").textContent=u.sub;
+  $("brandTitle").textContent=u.title;
   $("searchLabel").textContent=u.search; $("q").placeholder=u.ph;
   $("skip").textContent=u.skip; $("themeBtn").setAttribute("aria-label",u.theme);
   $("btn-ko").setAttribute("aria-pressed",lang==="ko"); $("btn-en").setAttribute("aria-pressed",lang==="en");
   $("footL").textContent=u.footL; $("footR").textContent=u.footR;
-  document.title=u.title+" · "+u.sub;
+  document.title=u.title;
 }
 function renderSidebar(route){
   const u=UI[lang];
@@ -357,7 +347,7 @@ function renderSidebar(route){
      <p class="note">${esc(u.note)}</p>`;
 }
 function entryRow(e,showCat){
-  return `<li><a href="#${e.id}"><span class="hw">${esc(hw(e))}</span><span class="alt">${esc(altHw(e))}</span>${showCat?`<span class="cat">${esc(catName(e.cat))}</span>`:""}<span class="def">${esc(def(e))}</span></a></li>`;
+  return `<li><a href="#${e.id}"><span class="hw">${esc(hw(e))}</span>${showCat?`<span class="cat">${esc(catName(e.cat))}</span>`:""}<span class="def">${esc(def(e))}</span></a></li>`;
 }
 function renderHome(){
   const u=UI[lang];
@@ -365,17 +355,17 @@ function renderHome(){
   const day=Math.floor(Date.now()/86400000);
   const feat=DATA.entries[day%DATA.entries.length];
   $("main").innerHTML=`<div class="front reading">
-    <h1>${esc(u.title)}</h1><p class="alt-title">${esc(u.sub)}</p>
+    <h1>${esc(u.title)}</h1>
     <p class="lede">${esc(u.lede)}</p>
     <p class="stats"><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)} · <b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</p>
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
-      <h3><a href="#${feat.id}">${esc(hw(feat))}</a></h3><p class="falt">${esc(altHw(feat))} — ${esc(catName(feat.cat))}</p>
+      <h3><a href="#${feat.id}">${esc(hw(feat))}</a></h3><p class="falt">${esc(catName(feat.cat))}</p>
       <p>${esc(def(feat))}</p></div>
     <section class="block"><h2>${esc(u.tocH)}</h2><p class="sub">${esc(u.tocSub)}</p>
       <table class="toc"><tbody>${catKeys.map((c,i)=>`<tr><td><a href="#cat/${c}"><span class="no">${i+1}</span><span class="name">${esc(catName(c))}</span><span class="desc">${esc(u.catDesc[c]||"")}</span><span class="cnt">${counts[c]}</span></a></td></tr>`).join("")}</tbody></table>
     </section>
     <section class="block"><h2>${esc(u.indexH)}</h2><p class="sub">${esc(u.indexSub)}</p>
-      <div class="index-cols">${catKeys.map(c=>`<div class="index-group"><h3>${esc(catName(c))}</h3><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${e.id}">${esc(hw(e))}<span class="alt">${esc(altHw(e))}</span></a></li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="index-cols">${catKeys.map(c=>`<div class="index-group"><h3>${esc(catName(c))}</h3><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${e.id}">${esc(hw(e))}</a></li>`).join("")}</ul></div>`).join("")}</div>
     </section></div>`;
 }
 function renderList(title,meta,list,showCat){
@@ -392,11 +382,11 @@ function renderArticle(e){
   const rel=(e.rel||[]).map(r=>byId[r]).filter(Boolean);
   $("main").innerHTML=`<article class="article reading">
     <p class="crumb"><a href="#">${esc(u.home)}</a> / <a href="#cat/${e.cat}">${esc(catName(e.cat))}</a></p>
-    <h1>${esc(hw(e))}</h1><p class="alt-head">${esc(altHw(e))}</p>
+    <h1>${esc(hw(e))}</h1>
     <div class="meta"><span>${esc(u.cat)} <b>${esc(catName(e.cat))}</b></span><span>${esc(u.diff)} <b>${esc(u.diffs[e.diff]||e.diff)}</b></span></div>
     <p class="def">${esc(def(e))}</p>
     <h2>${esc(u.tip)}</h2><p class="tip">${esc(tip(e))}</p>
-    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span class="hw">${esc(hw(r))}</span><span class="alt">${esc(altHw(r))}</span></a></li>`).join("")}</ul>`:""}
+    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span class="hw">${esc(hw(r))}</span></a></li>`).join("")}</ul>`:""}
     <nav class="prevnext" aria-label="${esc(u.prev)} / ${esc(u.next)}">
       <span>${prev?`<a href="#${prev.id}"><span class="dir">← ${esc(u.prev)}</span><span class="hw">${esc(hw(prev))}</span></a>`:""}</span>
       <span class="next">${next?`<a href="#${next.id}"><span class="dir">${esc(u.next)} →</span><span class="hw">${esc(hw(next))}</span></a>`:""}</span>
