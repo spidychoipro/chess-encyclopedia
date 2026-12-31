@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx4qc6Q/xTewDoph8qqsJeoHiZfqzyOsUCQqpqY7eV4='; style-src 'sha256-APkaYs4UoE/FxUOdqmNcxKM2QlYuwlU8gf7JvFBoMKw='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx4qc6Q/xTewDoph8qqsJeoHiZfqzyOsUCQqpqY7eV4='; style-src 'sha256-ws+mupUzz77lgS4hH/GP0UCe8+8wW7FqXDN01bXfiV4='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -589,7 +589,6 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .front.reading,.listhead.reading{max-width:1000px}
   .article.reading{max-width:1000px}
   .article .meta{max-width:1000px}
-  .article .diagram{float:right;width:392px;max-width:42%;margin:30px 0 26px 40px}
   .article h2{clear:none}
   .article .seealso{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
   .article .prevnext{clear:both}
@@ -635,7 +634,6 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
 @media(min-width:1280px){
   .article.reading{max-width:960px}
   .article .meta{max-width:960px}
-  .article .diagram{float:right;width:352px;max-width:352px;margin:34px 0 24px 48px}
 }
 
 /* ===== v36 PC layout redesign (min-width:1024 only; mobile untouched) =====
@@ -689,20 +687,11 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
   .article .seealso{grid-template-columns:repeat(3,minmax(0,1fr))}
   .index-cols{columns:3}
 }
-@media(min-width:1400px){
-  .article:has(>.diagram){display:grid;grid-template-columns:minmax(0,1fr) 372px;column-gap:52px;align-items:start}
-  .article:has(>.diagram)>*{grid-column:1/-1;min-width:0}
-  .article:has(>.diagram)>.sense{grid-column:1;max-width:none}
-  .article:has(>.diagram)>h2:first-of-type{grid-column:1}
-  .article:has(>.diagram)>.tip{grid-column:1;max-width:none}
-  .article:has(>.diagram)>.diagram{grid-column:2;grid-row:span 3;width:372px;max-width:372px;margin:28px 0 0}
-}
 @media(min-width:1600px){
   .mast,.layout,.foot{max-width:1520px}
   .mast{grid-template-columns:248px minmax(0,1fr) auto;gap:56px}
   .layout{grid-template-columns:248px minmax(0,1fr);gap:56px}
   .article .sense,.article .def,.article .tip,.article .nick{max-width:880px}
-  .article:has(>.diagram)>.sense,.article:has(>.diagram)>.tip{max-width:none}
   .index-cols{columns:4}
 }
 
@@ -742,7 +731,9 @@ html[data-theme="dark"]{--faint:#8d9a82}
   .index-group a{padding:6px}
 }
 
-/* ===== v40 PC simplification (ui_design_review; min-width:1024 only) =====
+/* ===== v41 PC board position (legacy float/grid rules deleted;
+   v40 override alone lost to cache/deploy lag in the fork screenshot)
+   ===== v40 PC simplification (ui_design_review; min-width:1024 only) =====
    Screenshot (fork, wide PC): vertical lines framing main, board exiled
    to the far right by the >=1400px editorial grid, definition stranded
    narrow on the left, huge dead gaps. Score before: 1/4 on PC article.
@@ -758,15 +749,15 @@ main:focus{outline:none}
   .layout{grid-template-columns:240px minmax(0,1fr);gap:48px}
   aside{border-right:0}
   main:has(>.article)>.crumb{max-width:760px;margin-inline:auto}
-  .article.reading{max-width:760px;margin-inline:auto}
+  .article.reading{display:block;max-width:760px;margin-inline:auto}
   .article:has(>.diagram){display:block}
-  .article:has(>.diagram)>*{grid-column:auto;grid-row:auto}
+  .article:has(>.diagram)>*{grid-column:auto;grid-row:auto;float:none}
   .article h1{font-size:clamp(40px,4vw,52px);line-height:1.15}
   .article .meta{max-width:none;border:0}
   .article .sense,.article .def,.article .tip,.article .nick{max-width:none}
   .article .def{font-size:19px;line-height:1.8}
   .article h2{border-bottom:0;margin-top:40px}
-  .article .diagram,.article:has(>.diagram)>.diagram{float:none;clear:both;width:360px;max-width:360px;margin:28px 0 8px}
+  .article .diagram,.article:has(>.diagram)>.diagram{position:static;float:none;clear:both;width:360px;max-width:min(360px,100%);margin:28px auto 8px 0}
   .article .seealso{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .article .prevnext{clear:both}
 }
