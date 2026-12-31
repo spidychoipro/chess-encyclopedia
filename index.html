@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMSkRdlTy+qO1OGxSzrrkPsFrT7yqXcZe32hIu9BAAI='; style-src 'sha256-gjZ9zlPqMefK7seikjaQi/vv70UeU0PULaxYUXOumcE='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AmoDXdSzY6h7mchBa1EpNDLysywtk858zWFy55HXF4c='; style-src 'sha256-HOgTQ4kvbQ+PUMR7NCrU5EUMDWLt8gWgkNUonnL0A44='; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <title>체스 백과사전</title>
@@ -537,6 +537,26 @@ html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
 @media(max-width:380px){
   .index-group ul{columns:1}
 }
+
+/* ===== v25 article readability + nicknames =====
+   Screenshot: definition rendered 18px/1.85 on mobile (v9 override),
+   sense number "1." wrapped its dot to the next line. */
+.article .def{font-size:19px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+.article .tip{font-size:16.5px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+.article .sense{gap:10px}
+.article .sense .no{flex:none;white-space:nowrap;font-size:19px;line-height:1.75}
+.article .nick{margin:14px 0 0;font-size:14.5px;color:var(--muted);line-height:1.6}
+.article .nick b{color:var(--green-deep);font-weight:700;margin-right:8px}
+@media(max-width:767px){
+  .article h1{font-size:30px;line-height:1.18}
+  .article .meta{margin-top:12px;font-size:13px;gap:6px 14px}
+  .article .sense{margin-top:20px;gap:8px}
+  .article .sense .no{font-size:17px;line-height:1.7}
+  .article .def{font-size:17px;line-height:1.7;letter-spacing:-.01em}
+  .article h2{font-size:19px;margin-top:30px}
+  .article .tip{font-size:16px;line-height:1.7}
+  .article .nick{font-size:14px;margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -581,7 +601,7 @@ const UI={
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",blocked:"검색할 수 없는 단어입니다.",blockedSub:"체스 용어로 다시 검색해 보세요.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
-   cat:"분류",diff:"난이도",eco:"ECO 코드",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
+   cat:"분류",nick:"별명",diff:"난이도",eco:"ECO 코드",tip:"실전에서",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수"},
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
@@ -590,13 +610,35 @@ const UI={
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",blocked:"This word can't be searched.",blockedSub:"Try a chess term instead.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
-   cat:"Category",diff:"Level",eco:"ECO",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
+   cat:"Category",nick:"Also known as",diff:"Level",eco:"ECO",tip:"In practice",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
    catDesc:{terms:"The basic concepts used to talk about chess",tactics:"Calculation that wins material or mates",mates:"Mating shapes worth memorising",openings:"Names for the fight from move one",endgames:"Principles when few pieces remain",strategy:"Pawn structures and piece placement",rules:"Rules and special moves under the FIDE Laws"},
    footL:"Chess Encyclopedia",footR:"Rules follow the FIDE Laws of Chess (2023).",fide:"FIDE Laws of Chess (official)"}
 };
 const catKeys=Object.keys(DATA.cats);
 const byId=Object.create(null); DATA.entries.forEach(e=>byId[e.id]=e);
+
+const NICK={
+ "scholars-mate":{ko:"뉴비 킬러, 네 수 메이트",en:"four-move checkmate, schoolboy's mate"},
+ "fools-mate":{ko:"두 수 메이트",en:"two-move checkmate"},
+ "windmill":{ko:"시소",en:"seesaw"},
+ "blind-pigs":{ko:"일곱째 줄의 돼지",en:"pigs on the seventh"},
+ "harry":{ko:"해리 폰",en:"Harry the h-pawn"},
+ "bongcloud":{ko:"봉클라우드 어택",en:"Bongcloud Attack"},
+ "greek-gift":{ko:"그리스 선물 희생",en:"Greek gift sacrifice"},
+ "chess960":{ko:"피셔랜덤",en:"Fischer Random"},
+ "bughouse":{ko:"탠덤 체스",en:"tandem chess, exchange chess"},
+ "kriegspiel":{ko:"블라인드 체스",en:"blind chess"},
+ "correspondence-chess":{ko:"우편 체스",en:"postal chess"},
+ "bullet":{ko:"1분 체스",en:"one-minute chess"},
+ "zwischenzug":{ko:"중간 수",en:"intermezzo"},
+ "lucena":{ko:"브리지 만들기",en:"building a bridge"},
+ "smothered-mate":{ko:"질식 메이트",en:"smothered checkmate"},
+ "back-rank-mate":{ko:"백랭크 메이트",en:"back-rank checkmate"},
+ "alekhines-gun":{ko:"알레힌의 대포",en:"Alekhine's gun battery"},
+ "king-hunt":{ko:"킹 사냥",en:"king chase"}
+};
+for(const id in NICK){const e=byId[id];if(e)e.kw=(e.kw||"")+" "+NICK[id].ko+" "+NICK[id].en;}
 const ECO_RAW=`A00|Amar Opening|Nh3
 A00|Amar Opening: Paris Gambit|Nh3 d5 g3 e5 f4
 A00|Amar Opening: Paris Gambit, Gent Gambit|Nh3 d5 g3 e5 f4 Bxh3 Bxh3 exf4 O-O fxg3 hxg3
@@ -4558,6 +4600,7 @@ function renderArticle(e){
     <p class="crumb"><a href="#">${esc(u.home)}</a> / <a href="#cat/${e.cat}">${esc(catName(e.cat))}</a></p>
     <h1>${esc(hw(e))}</h1>
     <div class="meta"><span><b>${esc(catName(e.cat))}</b></span><span>${esc(u.diff)} <b>${esc(u.diffs[e.diff]||e.diff)}</b></span>${e.eco?`<span><b>${esc(ecoLabel(e))}</b></span>`:""}<span class="push"><button type="button" class="savebtn" id="saveBtn" aria-pressed="${store.get("chess-enc-saved").includes(e.id)}">${store.get("chess-enc-saved").includes(e.id)?"★ "+esc(u.savedBtn):"☆ "+esc(u.save)}</button></span></div>
+    ${NICK[e.id]?`<p class="nick"><b>${esc(u.nick)}</b>${esc(NICK[e.id][lang])}</p>`:""}
     <div class="sense"><span class="no">1.</span><p class="def">${esc(def(e))}</p></div>
     <h2>${esc(u.tip)}</h2><p class="tip">${esc(tip(e))}</p>
     ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span><span class="hw">${esc(hw(r))}</span><span class="rdef">${esc(def(r))}</span></span></a></li>`).join("")}</ul>`:""}
