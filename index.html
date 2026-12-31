@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NDYcLVjmdl/gr7JPLF7Nv5V6IzzXs0rjp4X9Rd6ultE='; style-src 'sha256-/YLnWoK6eg9Ug2Zk41lWmO0xrNWuumZUXbpi3oUjSXE='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NDYcLVjmdl/gr7JPLF7Nv5V6IzzXs0rjp4X9Rd6ultE='; style-src 'sha256-Wc94sGEfVXvLIpVLjqsocKjW0o1z0RXJtBwg2DM9lzI='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -573,6 +573,43 @@ html[data-theme="dark"] .sq.l{background:#e6e4c8}html[data-theme="dark"] .sq.d{b
 .sq.l .coord{color:#769656}.sq.d .coord{color:#eeeed2}
 .diagram figcaption{color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:10px;max-width:54ch}
 @media(max-width:767px){.diagram{margin-top:22px;max-width:min(100%,340px)}.diagram figcaption{font-size:14px}}
+
+/* ===== v32 PC designer pass (min-width:1024 only; mobile untouched) =====
+   Evaluation (frontend-design + web-design-guidelines):
+   structure 8/10, visual 6.5/10, PC completeness 6/10, a11y 8/10.
+   Findings: article/list capped at 70ch so right half of PC main column
+   sat empty (fork screenshot); diagram stacked under text; masthead
+   search floated unrelated to sidebar/main grid; category lists one
+   narrow column; see-also single column; coords strip spanned full
+   width instead of the main column it labels. */
+@media(min-width:1024px){
+  .mast{display:grid;grid-template-columns:224px minmax(0,1fr) auto;gap:40px;align-items:center}
+  .searchbox{margin-left:0;max-width:560px;width:100%}
+  .coords{padding-left:calc(20px + 224px + 40px)}
+  main{padding-top:38px}
+  aside{scrollbar-width:thin}
+  .front.reading,.listhead.reading{max-width:1000px}
+  .article.reading{max-width:1000px}
+  .article .meta{max-width:1000px}
+  .article .diagram{float:right;width:392px;max-width:42%;margin:30px 0 26px 40px}
+  .article h2{clear:none}
+  .article .seealso{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .article .prevnext{clear:both}
+  .entrylist:not(.search){display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .entrylist:not(.search) .def{max-width:none}
+  .entrylist.search .def{max-width:78ch}
+  .toc .desc{max-width:64ch}
+  .featured{padding:36px 40px}
+  .index-cols{column-gap:44px}
+}
+@media(min-width:1280px){
+  .mast{grid-template-columns:252px minmax(0,1fr) auto;gap:48px}
+  .coords{padding-left:calc(20px + 252px + 48px)}
+}
+@media(min-width:1600px){
+  .mast{grid-template-columns:264px minmax(0,1fr) auto;gap:56px}
+  .coords{padding-left:calc(20px + 264px + 56px)}
+}
 </style>
 </head>
 <body>
