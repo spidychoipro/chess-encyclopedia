@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131512">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
@@ -336,6 +336,92 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .listhead h1{font-size:24px}
   .article h1{font-size:28px}
 }
+
+/* ===== design system v9: a dictionary built like a board =====
+   Tokens named for the subject: light square, dark square, ink, felt.
+   One memorable element: today's entry sits on a dark square with a
+   knight watermark. Everything else stays quiet. */
+:root{
+  --square-light:#eeeed2; --square-dark:#769656; --square-deep:#4a6b3a;
+  --paper:#f3f5ef; --panel:#fdfefb; --ink:#1a241c; --muted:#55604f; --faint:#85907c;
+  --line:#dde3d2; --line-strong:#b7c2a4;
+  --green:#4a6b3a; --green-deep:#33502a; --green-soft:#e6ecd9;
+  --gold:#8a6d1f; --focus:#33502a;
+}
+html[data-theme="dark"]{
+  --square-light:#3a4a38; --square-dark:#769656; --square-deep:#9dbb86;
+  --paper:#18211b; --panel:#202b22; --ink:#eef2e4; --muted:#b3bda6; --faint:#84917a;
+  --line:#2e3a2f; --line-strong:#4a5a48;
+  --green:#a9c48f; --green-deep:#cfe0b8; --green-soft:#27351f;
+  --gold:#d8bc72; --focus:#cfe0b8;
+}
+header{border-bottom:0;background:var(--paper)}
+.coords{display:flex;justify-content:space-between;max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 6px max(20px,env(safe-area-inset-left));color:var(--faint);font-size:11px;letter-spacing:.14em;border-bottom:1px solid var(--line)}
+.mark{width:38px;height:38px;display:grid;place-items:center;background:var(--square-dark);color:var(--square-light);font-size:26px;line-height:1;border-radius:4px}
+.brand .t1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.searchbox input{height:52px;border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--square-dark);font-size:16.5px;padding-left:16px;background:var(--panel)}
+.searchbox input:focus{outline:none;box-shadow:4px 4px 0 var(--square-dark),0 0 0 2px var(--paper),0 0 0 4px var(--focus)}
+.seg{border:0;background:var(--green-soft);border-radius:999px;padding:3px}
+.seg button{height:34px;border-radius:999px;background:transparent}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.iconbtn{border:0;background:var(--green-soft);border-radius:999px}
+aside{border-right:0}
+aside h2{letter-spacing:.02em;font-size:13.5px;color:var(--faint)}
+.navlist a{border-radius:6px}
+.letters a{border-radius:6px}
+.front h1{font-size:clamp(40px,6vw,60px);font-weight:800;letter-spacing:-.03em;margin:10px 0 14px}
+.front .lede{font-size:17.5px;color:var(--muted);max-width:56ch}
+.front .stats{color:var(--faint)}
+section.block{margin-top:52px}
+section.block>h2{border-bottom:0;font-size:26px;font-weight:800;letter-spacing:-.02em;padding-bottom:2px}
+section.block>.sub{margin-top:2px}
+.toc td{border-bottom:1px solid var(--line)}
+.toc .no{color:var(--square-dark);font-weight:800}
+.toc .name{font-size:18px}
+.featured{position:relative;overflow:hidden;border:0;border-radius:10px;background:var(--square-deep);color:var(--square-light);padding:30px 32px}
+html[data-theme="dark"] .featured{background:#2c4426;color:#eef2e4}
+.featured::after{content:"♞";position:absolute;right:6px;bottom:-46px;font-size:190px;line-height:1;opacity:.16;pointer-events:none}
+.featured .flabel{color:inherit;opacity:.75;letter-spacing:.02em;font-size:13.5px}
+.featured h3{font-size:36px;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+.featured h3 a{color:inherit}
+.featured .falt{color:inherit;opacity:.75}
+.featured p{position:relative;z-index:1;font-size:16.5px;line-height:1.75;max-width:58ch}
+.index-group h3{border-bottom:0;color:var(--ink);font-weight:800}
+.index-group a{color:var(--muted)}
+.index-group a:hover{color:var(--green-deep)}
+.recentrow a{border:0;background:var(--green-soft)}
+.listhead h1{font-weight:800;letter-spacing:-.025em}
+.entrylist{border-top:0}
+.entrylist .hw{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.entrylist li.exact{border-radius:8px;box-shadow:none}
+.article h1{font-size:clamp(44px,7vw,68px);font-weight:800;letter-spacing:-.03em}
+.article .meta{border:0;padding:0;margin-top:16px;color:var(--faint);font-size:13.5px}
+.article .sense{margin-top:30px}
+.article .sense .no{color:var(--square-dark);font-size:22px}
+.article .def{font-size:20px;line-height:1.85}
+.article h2{border-bottom:0;font-weight:800;letter-spacing:-.02em;margin-top:46px}
+.seealso .hw{font-weight:800}
+.prevnext{border-top:1px solid var(--line)}
+.savebtn{border:0;background:var(--green-soft)}
+@media(max-width:767px){
+  .coords{display:none}
+  .mast{gap:8px;padding-top:12px}
+  .mark{width:32px;height:32px;font-size:22px}
+  .brand .t1{font-size:17px}
+  .searchbox{margin-top:4px}
+  .searchbox input{height:56px;font-size:17px;border-radius:8px}
+  .navtoggle{color:var(--faint);font-size:13.5px;height:36px}
+  main{padding-top:18px}
+  .front h1{font-size:32px;margin-bottom:8px}
+  .front .lede{font-size:15.5px}
+  .featured{padding:22px 20px;border-radius:10px}
+  .featured h3{font-size:27px}
+  .featured p{font-size:15.5px}
+  .featured::after{font-size:130px;bottom:-34px}
+  section.block{margin-top:38px}
+  .article h1{font-size:38px}
+  .article .def{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -343,7 +429,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 <header>
   <div class="mast">
     <a class="brand" href="#" id="brand" aria-label="체스 백과사전 홈">
-      <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="1" width="16" height="16" fill="currentColor"/><rect x="17" y="17" width="16" height="16" fill="currentColor"/></svg>
+      <span class="mark" aria-hidden="true">♞</span>
       <span class="t1" id="brandTitle">체스 백과사전</span>
     </a>
     <div class="searchbox">
@@ -359,6 +445,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <button type="button" class="iconbtn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
     </div>
   </div>
+<div class="coords" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
 </header>
 <div class="layout">
   <aside id="sidebar" aria-label="목차"></aside>
