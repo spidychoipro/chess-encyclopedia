@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-ZJXHTdBKnqT9pecKmosAODQGtd4tnKNY7EBS6uHEtKU='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-KYhMyD1HCsdqStlVQaTiZ9HFte3esoEIhtZqA3+97wM='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <title>체스 백과사전</title>
+<script>/* Apply saved theme/font/lang before first paint (no light flash while the main script loads). Keep in sync with theme/fontSize/lang init + THEME_ICON below. */(function(){try{var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g("chess-enc-theme");if(["dark","light","dracula","sepia"].indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var f=g("chess-enc-font");if(["s","m","l","xl"].indexOf(f)<0)f="m";var l=g("chess-enc-lang");if(l!=="ko"&&l!=="en")l=(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").indexOf("ko")===0?"ko":"en");var d=document.documentElement;d.dataset.theme=t;d.dataset.font=f;d.lang=l;var ic={light:["#769656","#eeeed2","#f3f5ef"],dark:["#2c4426","#eef2e4","#18211b"],dracula:["#282a36","#ff79c6","#282a36"],sepia:["#b58863","#fbf6e9","#f4ecd8"]}[t];document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",ic[2])});var fav=document.getElementById("favicon");if(fav)fav.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='"+ic[0]+"'/><text x='32' y='48' font-size='44' text-anchor='middle' fill='"+ic[1]+"'>\u265e</text></svg>");}catch(e){}})();</script>
 <style>
-:root{
+:root,html[data-theme="light"]{
   --paper:#f7f8f6; --panel:#ffffff; --ink:#191c19; --muted:#5c625c; --faint:#8a908a;
   --line:#dde0da; --line-strong:#b9beb4;
   --green:#3d5c3a; --green-deep:#2b4230; --green-soft:#e7ede3;
@@ -27,9 +28,16 @@ html[data-theme="dark"]{
   --gold:#d3b26a; --focus:#9fd0ae;
   color-scheme:dark;
 }
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --paper:#131512; --panel:#1a1d1a; --ink:#e9ebe6; --muted:#a7aca4; --faint:#7d837b;
+  --line:#2c302c; --line-strong:#454b45;
+  --green:#a8c49a; --green-deep:#cfe0c4; --green-soft:#232b22;
+  --gold:#d3b26a; --focus:#9fd0ae;
+  color-scheme:dark;
+}}
 html[lang="ko"]{--serif:var(--sans)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:var(--paper);scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-tap-highlight-color:transparent;overflow-x:clip;overflow-wrap:break-word}
 a{color:var(--green);text-decoration:none}
