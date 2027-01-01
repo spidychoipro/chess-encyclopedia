@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-1s4OOpl9cdENoZ9GCR4OF66aCN5WXHV+EYmoAKJkmis='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-sTEtnD4+DyYJa6b4NNGEKd5HcmapmBfWMIMnWwjftT8='; style-src 'sha256-x2FQuohxm3Bw6p01xyIw2PRFywmmwENvZiWBgmq1Qvo='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -967,6 +967,31 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
   .iconbtn{width:40px;height:40px;font-size:16px}
   .searchbox{margin-top:2px}
 }
+
+/* ===== v68 settings panel cleanup + chess birthday strip =====
+   Screenshot (mobile, Dracula): the panel took most of the screen width,
+   theme/font choices were tall dark cards on a dark panel, and the selected
+   option had a thick double outline. Compact panel, quiet unselected
+   options, single outline + check mark for the selected one. */
+.settings{width:min(264px,calc(100vw - 24px));padding:12px;border-radius:16px;top:calc(100% + 8px)}
+.settings h2{font-size:11px;letter-spacing:.08em;margin:0 0 6px}
+.settings h2:not(:first-child){margin-top:12px}
+.theme-grid{gap:6px}
+.theme-opt{min-height:44px;padding:6px 10px;gap:8px;font-size:13.5px;border:1px solid var(--line);border-radius:10px;background:transparent}
+.theme-opt:hover{border-color:var(--line-strong)}
+.theme-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:none;background:var(--green-soft)}
+.theme-opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800;color:var(--green-deep)}
+.theme-opt .dot{width:20px;height:20px;font-size:12px}
+.font-row{gap:4px}
+.font-opt{min-height:48px;padding:4px 2px;border:1px solid var(--line);border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.font-opt:hover{border-color:var(--line-strong)}
+.font-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:none;background:var(--green-soft)}
+.font-opt small{font-size:10.5px;margin-top:0}
+.font-opt .fa13{font-size:12px}.font-opt .fa16{font-size:14px}.font-opt .fa19{font-size:16px}.font-opt .fa22{font-size:18px}
+.birthday{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--green-deep);border-radius:10px;background:var(--green-soft);font-size:calc(14px * var(--fs));line-height:1.45}
+.birthday .blabel{font-weight:800;color:var(--green-deep);white-space:nowrap}
+.birthday a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.birthday .bdate{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1027,7 +1052,7 @@ const UI={
  ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"설정",themeH:"테마",fontH:"글자 크기",themeNames:{light:"라이트",dark:"다크",dracula:"드라큘라",sepia:"세피아"},fontNames:{s:"작게",m:"보통",l:"크게",xl:"아주 크게"},
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
-   entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",random:"무작위 항목",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
+   entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",birthday:"오늘 생일인 체스 인물",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",random:"무작위 항목",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요. 한국어 이름은 실제 쓰이는 표기만 옮겼고, 굳어지지 않은 고유명은 원어를 유지했습니다.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",ecoHint:"오프닝은 ECO 코드나 수순으로도 찾을 수 있어요. 눌러서 바로 검색해 보세요:",copy:"복사",copied:"복사했어요",copyWhite:"백 기물 전체 복사",copyBlack:"흑 기물 전체 복사",copyAll:"전부 복사",symbolNames:["킹","퀸","룩","비숍","나이트","폰"],white:"백",black:"흑",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
    cat:"분류",nick:"별명",diff:"난이도",eco:"ECO 코드",tip:"실전에서",legacy:"왜 중요한가",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
@@ -1036,7 +1061,7 @@ const UI={
  en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Settings",themeH:"Theme",fontH:"Text size",themeNames:{light:"Light",dark:"Dark",dracula:"Dracula",sepia:"Sepia"},fontNames:{s:"Small",m:"Normal",l:"Large",xl:"Extra large"},
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
-   entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",random:"Random entry",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
+   entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",birthday:"Chess birthday today",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",random:"Random entry",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered. Korean names use only established Korean forms; proper names without one keep the original.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",ecoHint:"Openings can also be found by ECO code or moves. Tap to try:",copy:"Copy",copied:"Copied",copyWhite:"Copy all white pieces",copyBlack:"Copy all black pieces",copyAll:"Copy all",symbolNames:["King","Queen","Rook","Bishop","Knight","Pawn"],white:"White",black:"Black",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
    cat:"Category",nick:"Also known as",diff:"Level",eco:"ECO",tip:"In practice",legacy:"Why it matters",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
@@ -5111,6 +5136,33 @@ const TODAY_POOL=(
   "simple-delay uci puzzle-rush atomic-chess horde racing-kings three-check king-of-the-hill antichess fog-of-war "+
   "philidors-legacy soviet-school"
 ).split(" ");
+
+/* Birth dates of the person entries (33), cross-checked 2027-01-01 against
+   FIDE/Wikipedia/Britannica. Shown only on the matching local date, so the
+   home page stays uncluttered on other days. Lei Tingjie: FIDE/Wikidata
+   give 3 March; an older Candidates biography gives 13 March. */
+const BIRTHDAYS={
+ "wilhelm-steinitz":"1836-05-14","emanuel-lasker":"1868-12-24","jose-raul-capablanca":"1888-11-19",
+ "alexander-alekhine":"1892-10-31","max-euwe":"1901-05-20","mikhail-botvinnik":"1911-08-17",
+ "vasily-smyslov":"1921-03-24","mikhail-tal":"1936-11-09","tigran-petrosian":"1929-06-17",
+ "boris-spassky":"1937-01-30","bobby-fischer":"1943-03-09","anatoly-karpov":"1951-05-23",
+ "garry-kasparov":"1963-04-13","vladimir-kramnik":"1975-06-25","viswanathan-anand":"1969-12-11",
+ "magnus-carlsen":"1990-11-30","ding-liren":"1992-10-24","gukesh-dommaraju":"2006-05-29",
+ "javokhir-sindarov":"2005-12-08","vera-menchik":"1906-02-16","nona-gaprindashvili":"1941-05-03",
+ "maia-chiburdanidze":"1961-01-17","susan-polgar":"1969-04-19","hou-yifan":"1994-02-27",
+ "ju-wenjun":"1991-01-31","judit-polgar":"1976-07-23","wesley-so":"1993-10-09",
+ "hikaru-nakamura":"1987-12-09","pranav-venkatesh":"2006-10-13","lei-tingjie":"1997-03-03",
+ "zhu-jiner":"2002-11-16","fabiano-caruana":"1992-07-30","alireza-firouzja":"2003-06-18"};
+function birthdayStrip(now){
+  const md=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const hits=Object.keys(BIRTHDAYS).filter(id=>BIRTHDAYS[id].slice(5)===md&&byId[id]);
+  if(!hits.length)return "";
+  const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const fmt=iso=>{const[y,m,d]=iso.split("-").map(Number);
+    return lang==="ko"?y+"년 "+m+"월 "+d+"일생":"born "+d+" "+months[m-1]+" "+y;};
+  return `<p class="birthday"><span class="blabel">♞ ${esc(UI[lang].birthday)}</span>`+
+    hits.map(id=>`<span><a href="#${esc(id)}">${esc(hw(byId[id]))}</a> <span class="bdate">(${esc(fmt(BIRTHDAYS[id]))})</span></span>`).join("")+"</p>";
+}
 function entryOfDay(now){
   // Seed by the viewer's local calendar date (not UTC, not random):
   // the same entry all day, changing at local midnight.
@@ -5146,6 +5198,7 @@ function renderHome(){
     ${(()=>{const rec=store.get("chess-enc-recent").slice(0,6),savAll=savedIds(),sav=savAll.slice(0,6);
       const row=(label,ids,extra)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${esc(id)}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${extra||""}</div>`:"";
       return row(u.recent,rec,`<button type="button" id="clearRecent">${esc(u.clear)}</button>`)+row(u.saved,sav,`<a href="#saved">${esc(u.savedAll)} (${savAll.length})</a>`);})()}
+    ${birthdayStrip(new Date())}
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
       <h2><a href="#${esc(feat.id)}">${esc(hw(feat))}</a></h2><p class="falt">${esc(catName(feat.cat))}${feat.eco?" · "+esc(ecoLabel(feat)):""}</p>
       <p class="fdef">${esc(def(feat))}</p></div>
