@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-J9zERD4s8Jt24AHcADhmDQuIgJWp6nOUtrPuzzZF/IQ='; style-src 'sha256-RYEw8A69AelXZQSm+AmQvo8XPJwjv0YzQn4iVT/FEIA='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-dE6FRbSYZIn6NVnxGB34O1xZHM3jCR/EVWGiczyQp7k='; style-src 'sha256-W3HaVXWYfnw2DXx6rk1JO10tpPWfaO/nHZHODOscpkE='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -817,6 +817,11 @@ main:focus{outline:none}
 .seq-badge{position:absolute;z-index:4;background:#18211b;color:#eeeed2;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;pointer-events:none;opacity:0;transform:translate(-50%,10%);white-space:nowrap}
 .sq.seq-check{box-shadow:inset 0 0 0 3px #c0392b,inset 0 0 0 7px rgba(192,57,43,.4)}
 @media (prefers-reduced-motion:reduce){.seq-piece,.seq-badge{display:none}}
+/* overlay positions as classes: CSP blocks inline style attributes */
+.fx0{left:0}.fx1{left:12.5%}.fx2{left:25%}.fx3{left:37.5%}.fx4{left:50%}.fx5{left:62.5%}.fx6{left:75%}.fx7{left:87.5%}
+.fy0{top:0}.fy1{top:12.5%}.fy2{top:25%}.fy3{top:37.5%}.fy4{top:50%}.fy5{top:62.5%}.fy6{top:75%}.fy7{top:87.5%}
+.bx0{left:10%}.bx1{left:18.75%}.bx2{left:31.25%}.bx3{left:43.75%}.bx4{left:56.25%}.bx5{left:68.75%}.bx6{left:81.25%}.bx7{left:90%}
+
 
 
 /* ===== v64 theme picker (light/dark/dracula/sepia) + text size =====
@@ -5273,9 +5278,9 @@ function seqOverlay(e){
   q.steps.forEach((st,i)=>{
     const fx="abcdefgh".indexOf(st[2][0])*12.5, fy=(8-(+st[2][1]))*12.5;
     const prom=st[8]?`<span class="prom ${st[1]==="w"?"pw":"pb"}">${glyph[st[8]]}</span>`:"";
-    out+=`<span class="seq-piece" data-i="${i}" style="left:${fx}%;top:${fy}%" aria-hidden="true"><span class="base ${st[1]==="w"?"pw":"pb"}">${glyph[st[0]]}</span>${prom}</span>`;
+    out+=`<span class="seq-piece fx${fx/12.5} fy${fy/12.5}" data-i="${i}" aria-hidden="true"><span class="base ${st[1]==="w"?"pw":"pb"}">${glyph[st[0]]}</span>${prom}</span>`;
     if(st[4]){const tx="abcdefgh".indexOf(st[3][0])*12.5+6.25, ty=(8-(+st[3][1]))*12.5;
-      out+=`<span class="seq-badge" data-i="${i}" style="left:${Math.min(90,Math.max(10,tx))}%;top:${ty}%" aria-hidden="true">${esc(st[4])}</span>`;}
+      out+=`<span class="seq-badge bx${"abcdefgh".indexOf(st[3][0])} fy${ty/12.5}" data-i="${i}" aria-hidden="true">${esc(st[4])}</span>`;}
   });
   return out;
 }
@@ -5379,7 +5384,7 @@ function boardHtml(e){
   }
   const cap=d[lang==="ko"?2:3];
   let overlay="";
-  if(anim){const fx="abcdefgh".indexOf(anim.from[0])*12.5;overlay=`<span class="anim-piece" style="left:${fx}%;top:0" aria-hidden="true"><span class="ap">${glyph.P}</span><span class="aq">${glyph[anim.piece]}</span></span><span class="anim-badge" style="left:${fx+6.25}%;top:12.5%" aria-hidden="true">${esc(anim.badge)}</span>`;}
+  if(anim){const fx="abcdefgh".indexOf(anim.from[0]);overlay=`<span class="anim-piece fx${fx} fy0" aria-hidden="true"><span class="ap">${glyph.P}</span><span class="aq">${glyph[anim.piece]}</span></span><span class="anim-badge bx${fx} fy1" aria-hidden="true">${esc(anim.badge)}</span>`;}
   return `<figure class="diagram"><div class="board"${SEQ[e.id]?` data-seq="${esc(e.id)}"`:""} role="img" aria-label="${esc(cap)}">${cells}${overlay}${seqOverlay(e)}</div><figcaption>${esc(cap)}</figcaption></figure>`;
 }
 function symbolCopyHtml(u){
