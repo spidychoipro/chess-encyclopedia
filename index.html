@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uX3+kjKg3Q3+YE0j2yv7ViIOAPrhjL5OkSFNz9lSxEo=' 'sha256-2rqFmEEsMhSF7qyc5cKNjgya9VNiwFu25iEqUdE8v4Q='; style-src 'sha256-eeU/R9YpkCkLpEA2auYIi8Pyw/nqafn0JaXyfPBnXI8='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uX3+kjKg3Q3+YE0j2yv7ViIOAPrhjL5OkSFNz9lSxEo=' 'sha256-YCVe5ve15EkWMMMoBe2HKRTKiFwsw2Kkp/VQlY4r0UE='; style-src 'sha256-JCYoHQAJPubVtygfFy+Fo7yl10qH6zezulh38TrXJo4='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23769656' stroke='%232b4230' stroke-width='4'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -801,21 +801,21 @@ main:focus{outline:none}
 .anim-piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;pointer-events:none;z-index:3;font-size:9.5cqw;line-height:1;animation:anim-move 4.2s ease-in-out infinite}
 .anim-piece .ap{position:absolute;color:#fff;text-shadow:0 0 2px #222,0 1px 3px rgba(0,0,0,.75);animation:anim-pawn 4.2s ease-in-out infinite}
 .anim-piece .aq{position:absolute;color:#fff;text-shadow:0 0 2px #222,0 1px 3px rgba(0,0,0,.75);opacity:0;animation:anim-promoted 4.2s ease-in-out infinite}
-.anim-badge{position:absolute;z-index:4;background:#18211b;color:#eeeed2;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;pointer-events:none;opacity:0;animation:anim-badge 4.2s ease-in-out infinite;transform:translate(-50%,10%)}
 .sq.anim-check{animation:anim-check 4.2s ease-in-out infinite}
 @keyframes anim-move{0%,18%{transform:translate(0,100%)}42%,88%{transform:translate(0,0)}96%,100%{transform:translate(0,100%);opacity:0}}
 @keyframes anim-pawn{0%,40%{opacity:1;transform:scale(1)}50%,90%{opacity:0;transform:scale(.6)}96%,100%{opacity:0}}
 @keyframes anim-promoted{0%,42%{opacity:0;transform:scale(.5) rotate(-8deg)}54%{opacity:1;transform:scale(1.25) rotate(0)}62%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
-@keyframes anim-badge{0%,50%{opacity:0}60%,88%{opacity:1}96%,100%{opacity:0}}
 @keyframes anim-check{0%,52%{box-shadow:none}62%,88%{box-shadow:inset 0 0 0 3px #c0392b,inset 0 0 0 7px rgba(192,57,43,.4)}96%,100%{box-shadow:none}}
-@media (prefers-reduced-motion:reduce){.anim-piece,.anim-piece .ap,.anim-piece .aq,.anim-badge,.sq.anim-check{animation:none}.anim-piece{transform:translate(0,0)}.anim-piece .ap{opacity:0}.anim-piece .aq{opacity:1}.anim-badge{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anim-piece,.anim-piece .ap,.anim-piece .aq,.sq.anim-check{animation:none}.anim-piece{transform:translate(0,0)}.anim-piece .ap{opacity:0}.anim-piece .aq{opacity:1}}
 /* sequence-animated diagrams (WAAPI; static diagram stays if reduced motion) */
 .seq-piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;pointer-events:none;z-index:3;font-size:9.5cqw;line-height:1;opacity:0}
 .seq-piece .pw{color:#fff;text-shadow:0 0 2px #222,0 1px 3px rgba(0,0,0,.75)}
 .seq-piece .pb{color:#161616;text-shadow:0 0 2px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.4)}
 .seq-piece .prom{position:absolute;opacity:0}
-.seq-badge{position:absolute;z-index:4;background:#18211b;color:#eeeed2;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;pointer-events:none;opacity:0;transform:translate(-50%,-115%);white-space:nowrap}
-.seq-badge.below{transform:translate(-50%,10%)}
+/* move label: only on multi-step sequences, where move order needs naming;
+   small, translucent, lifted clear of the destination piece */
+.seq-badge{position:absolute;z-index:4;background:rgba(24,33,27,.88);color:#eeeed2;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:999px;pointer-events:none;opacity:0;transform:translate(-50%,-165%);white-space:nowrap}
+.seq-badge.below{transform:translate(-50%,45%)}
 .sq.seq-check{box-shadow:inset 0 0 0 3px #c0392b,inset 0 0 0 7px rgba(192,57,43,.4)}
 @media (prefers-reduced-motion:reduce){.seq-piece,.seq-badge{display:none}}
 /* overlay positions as classes: CSP blocks inline style attributes */
@@ -859,8 +859,8 @@ html[data-theme="sepia"] .sq.l{background:#f0d9b5}
 html[data-theme="sepia"] .sq.d{background:#b58863}
 html[data-theme="sepia"] .sq.l .coord{color:#8a6544}
 html[data-theme="sepia"] .sq.d .coord{color:#fbf6e9}
-html[data-theme="dracula"] .anim-badge,html[data-theme="dracula"] .seq-badge{background:#44475a;color:#f8f8f2}
-html[data-theme="sepia"] .anim-badge,html[data-theme="sepia"] .seq-badge{background:#3b2f23;color:#f4ecd8}
+html[data-theme="dracula"] .seq-badge{background:rgba(68,71,90,.92);color:#f8f8f2}
+html[data-theme="sepia"] .seq-badge{background:rgba(59,47,35,.9);color:#f4ecd8}
 /* settings popover */
 .tools{position:relative}
 .settings{position:absolute;right:0;top:calc(100% + 10px);z-index:40;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:16px;text-align:left}
@@ -5280,7 +5280,7 @@ function seqOverlay(e){
     const fx="abcdefgh".indexOf(st[2][0])*12.5, fy=(8-(+st[2][1]))*12.5;
     const prom=st[8]?`<span class="prom ${st[1]==="w"?"pw":"pb"}">${glyph[st[8]]}</span>`:"";
     out+=`<span class="seq-piece fx${fx/12.5} fy${fy/12.5}" data-i="${i}" aria-hidden="true"><span class="base ${st[1]==="w"?"pw":"pb"}">${glyph[st[0]]}</span>${prom}</span>`;
-    if(st[4]){const tx="abcdefgh".indexOf(st[3][0])*12.5+6.25, ty=(8-(+st[3][1]))*12.5;
+    if(st[4]&&q.steps.length>1){const tx="abcdefgh".indexOf(st[3][0])*12.5+6.25, ty=(8-(+st[3][1]))*12.5;
       out+=`<span class="seq-badge${ty===0?" below":""} bx${"abcdefgh".indexOf(st[3][0])} fy${ty/12.5}" data-i="${i}" aria-hidden="true">${esc(st[4])}</span>`;}
   });
   return out;
@@ -5380,7 +5380,7 @@ function initSeq(){
     ],{duration:cycle,iterations:Infinity});
   });
 }
-const ANIM={"promotion":{from:"e7",to:"e8",piece:"Q",badge:"e8=Q+"},"underpromotion":{from:"g7",to:"g8",piece:"N",badge:"g8=N#",check:"h6"}};
+const ANIM={"promotion":{from:"e7",to:"e8",piece:"Q"},"underpromotion":{from:"g7",to:"g8",piece:"N",check:"h6"}};
 function boardHtml(e){
   const d=DIAGRAMS[e.id]; if(!d)return "";
   const anim=ANIM[e.id];
@@ -5402,7 +5402,7 @@ function boardHtml(e){
   }
   const cap=d[lang==="ko"?2:3];
   let overlay="";
-  if(anim){const fx="abcdefgh".indexOf(anim.from[0]);overlay=`<span class="anim-piece fx${fx} fy0" aria-hidden="true"><span class="ap">${glyph.P}</span><span class="aq">${glyph[anim.piece]}</span></span><span class="anim-badge bx${fx} fy1" aria-hidden="true">${esc(anim.badge)}</span>`;}
+  if(anim){const fx="abcdefgh".indexOf(anim.from[0]);overlay=`<span class="anim-piece fx${fx} fy0" aria-hidden="true"><span class="ap">${glyph.P}</span><span class="aq">${glyph[anim.piece]}</span></span>`;}
   return `<figure class="diagram"><div class="board"${SEQ[e.id]?` data-seq="${esc(e.id)}"`:""} role="img" aria-label="${esc(cap)}">${cells}${overlay}${seqOverlay(e)}</div><figcaption>${esc(cap)}</figcaption></figure>`;
 }
 function symbolCopyHtml(u){
