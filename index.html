@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z+YbPcCjIKgNhV62YDleBDeVcaACQJB6AVZhxY8r4PA='; style-src 'sha256-oPnnXLXyel6GAf3he5I7A6MjfGuK2n1z+0LjGhufAdQ='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-in/3LDLruHXNRNXKNaziMUAWKXOtQggxOXG/5KFq46g='; style-src 'sha256-4fxVAXvgIIX9lgTW6dvVKylfWtkKjcdWrAZAs/K4faI='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <title>체스 백과사전</title>
 <style>
 :root{
@@ -804,6 +804,106 @@ main:focus{outline:none}
 .sq.seq-check{box-shadow:inset 0 0 0 3px #c0392b,inset 0 0 0 7px rgba(192,57,43,.4)}
 @media (prefers-reduced-motion:reduce){.seq-piece,.seq-badge{display:none}}
 
+
+/* ===== v64 theme picker (light/dark/dracula/sepia) + text size =====
+   Theme choice and text size persist in localStorage; the favicon and
+   theme-color follow the chosen theme (see applyChrome). */
+:root{--fs:1}
+html[data-font="s"]{--fs:.9}
+html[data-font="l"]{--fs:1.13}
+html[data-font="xl"]{--fs:1.27}
+html[data-theme="dracula"]{
+  --square-light:#f8f8f2; --square-dark:#bd93f9; --square-deep:#44475a;
+  --paper:#282a36; --panel:#343746; --ink:#f8f8f2; --muted:#c9cbe0; --faint:#a8acc7;
+  --line:#44475a; --line-strong:#6272a4;
+  --green:#bd93f9; --green-deep:#ff79c6; --green-soft:#383b4d;
+  --gold:#f1fa8c; --focus:#8be9fd;
+  color-scheme:dark;
+}
+html[data-theme="sepia"]{
+  --square-light:#f0d9b5; --square-dark:#b58863; --square-deep:#8a6544;
+  --paper:#f4ecd8; --panel:#fbf6e9; --ink:#3b2f23; --muted:#65543f; --faint:#77664e;
+  --line:#e0d3b8; --line-strong:#c2ab84;
+  --green:#7a5c2e; --green-deep:#5d451f; --green-soft:#f2ead6;
+  --gold:#8a6214; --focus:#7a5c2e;
+  color-scheme:light;
+}
+html[data-theme="dracula"] .featured{background:#44475a;color:#f8f8f2}
+html[data-theme="dracula"] .seg button[aria-pressed="true"],
+html[data-theme="dracula"] .letters a[aria-current="page"]{background:var(--green-dark,#bd93f9);background:#bd93f9;color:#282a36}
+html[data-theme="dracula"] .sq.l{background:#e6e6fa}
+html[data-theme="dracula"] .sq.d{background:#6272a4}
+html[data-theme="dracula"] .sq.l .coord{color:#6272a4}
+html[data-theme="dracula"] .sq.d .coord{color:#f8f8f2}
+html[data-theme="sepia"] .sq.l{background:#f0d9b5}
+html[data-theme="sepia"] .sq.d{background:#b58863}
+html[data-theme="sepia"] .sq.l .coord{color:#8a6544}
+html[data-theme="sepia"] .sq.d .coord{color:#fbf6e9}
+html[data-theme="dracula"] .anim-badge,html[data-theme="dracula"] .seq-badge{background:#44475a;color:#f8f8f2}
+html[data-theme="sepia"] .anim-badge,html[data-theme="sepia"] .seq-badge{background:#3b2f23;color:#f4ecd8}
+/* settings popover */
+.tools{position:relative}
+.settings{position:absolute;right:0;top:calc(100% + 10px);z-index:40;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:16px;text-align:left}
+.settings[hidden]{display:none}
+.settings h2{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.settings h2:not(:first-child){margin-top:18px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-opt{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;text-align:left}
+.theme-opt:hover{border-color:var(--green)}
+.theme-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:inset 0 0 0 1px var(--green-deep);background:var(--green-soft)}
+.theme-opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:13px;line-height:1}
+.font-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.font-opt{min-height:44px;padding:6px 2px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--muted);font-weight:700;line-height:1.2}
+.font-opt small{display:block;font-size:11px;font-weight:600;margin-top:2px}
+.font-opt:hover{border-color:var(--green);color:var(--ink)}
+.font-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:inset 0 0 0 1px var(--green-deep);background:var(--green-soft);color:var(--ink)}
+/* text-size scaling: reading text and lists scale, chrome stays usable */
+body{font-size:calc(16px * var(--fs))}
+.front .lede{font-size:calc(17.5px * var(--fs))}
+.front .stats{font-size:calc(14px * var(--fs))}
+.toc .name{font-size:calc(18px * var(--fs))}
+.toc .desc{font-size:calc(14px * var(--fs))}
+.featured p,.featured .fdef{font-size:calc(16.5px * var(--fs))}
+.entrylist .hw{font-size:calc(21px * var(--fs))}
+.entrylist .def{font-size:calc(15px * var(--fs))}
+.entrylist li.exact .hw{font-size:calc(23px * var(--fs))}
+.entrylist li.exact .def{font-size:calc(16px * var(--fs))}
+.article .def{font-size:calc(19px * var(--fs))}
+.article .sense .no{font-size:calc(19px * var(--fs))}
+.article .tip{font-size:calc(16.5px * var(--fs))}
+.article .nick{font-size:calc(14.5px * var(--fs))}
+.article .meta{font-size:calc(13.5px * var(--fs))}
+.seealso .hw{font-size:calc(17px * var(--fs))}
+.seealso .rdef{font-size:calc(14.5px * var(--fs))}
+.prevnext .hw{font-size:calc(19px * var(--fs))}
+.navlist a{font-size:calc(15px * var(--fs))}
+.index-group a{font-size:calc(15px * var(--fs))}
+aside .note{font-size:calc(13px * var(--fs))}
+.suggest .shw{font-size:calc(16px * var(--fs))}
+.suggest .sdef{font-size:calc(13.5px * var(--fs))}
+.recentrow a{font-size:calc(14px * var(--fs))}
+.crumb{font-size:calc(14px * var(--fs))}
+.listhead .meta{font-size:calc(15px * var(--fs))}
+.searchhint{font-size:calc(13px * var(--fs))}
+.diagram figcaption{font-size:calc(14.5px * var(--fs))}
+.person-photo figcaption{font-size:calc(13.5px * var(--fs))}
+.foot{font-size:calc(13.5px * var(--fs))}
+.searchbox input{font-size:max(16px,calc(16.5px * var(--fs)))}
+@media(max-width:767px){
+  .front .lede{font-size:calc(15.5px * var(--fs))}
+  .featured p,.featured .fdef{font-size:calc(15.5px * var(--fs))}
+  .article .def{font-size:calc(17px * var(--fs))}
+  .article .sense .no{font-size:calc(17px * var(--fs))}
+  .article .tip{font-size:calc(16px * var(--fs))}
+  .diagram figcaption{font-size:calc(14px * var(--fs))}
+  .settings{right:-4px}
+}
+
+.theme-opt .dot[data-dot="light"]{background:#769656;color:#eeeed2}
+.theme-opt .dot[data-dot="dark"]{background:#2c4426;color:#eef2e4}
+.theme-opt .dot[data-dot="dracula"]{background:#282a36;color:#ff79c6}
+.theme-opt .dot[data-dot="sepia"]{background:#b58863;color:#fbf6e9}
+.font-opt .fa13{font-size:13px}.font-opt .fa16{font-size:16px}.font-opt .fa19{font-size:19px}.font-opt .fa22{font-size:22px}
 </style>
 </head>
 <body>
@@ -824,7 +924,23 @@ main:focus{outline:none}
         <button type="button" id="btn-ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-en" aria-pressed="false">English</button>
       </div>
-      <button type="button" class="iconbtn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="설정" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPanel">◐</button>
+      <div class="settings" id="settingsPanel" hidden>
+        <h2 id="themeLabel">테마</h2>
+        <div class="theme-grid" role="group" aria-labelledby="themeLabel">
+          <button type="button" class="theme-opt" data-theme-choice="light" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="light">♞</span><span data-theme-name="light">라이트</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="dark" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="dark">♞</span><span data-theme-name="dark">다크</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="dracula" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="dracula">♞</span><span data-theme-name="dracula">드라큘라</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="sepia" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="sepia">♞</span><span data-theme-name="sepia">세피아</span></button>
+        </div>
+        <h2 id="fontLabel">글자 크기</h2>
+        <div class="font-row" role="group" aria-labelledby="fontLabel">
+          <button type="button" class="font-opt" data-font-choice="s" aria-pressed="false"><span class="fa13">A</span><small data-font-name="s">작게</small></button>
+          <button type="button" class="font-opt" data-font-choice="m" aria-pressed="false"><span class="fa16">A</span><small data-font-name="m">보통</small></button>
+          <button type="button" class="font-opt" data-font-choice="l" aria-pressed="false"><span class="fa19">A</span><small data-font-name="l">크게</small></button>
+          <button type="button" class="font-opt" data-font-choice="xl" aria-pressed="false"><span class="fa22">A</span><small data-font-name="xl">아주 크게</small></button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -841,9 +957,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let lang=["ko","en"].includes(lsGet("chess-enc-lang"))?lsGet("chess-enc-lang"):(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").startsWith("ko")?"ko":"en");
-let theme=["dark","light"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let theme=["dark","light","dracula","sepia"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let fontSize=["s","m","l","xl"].includes(lsGet("chess-enc-font"))?lsGet("chess-enc-font"):"m";
+const THEME_ICON={light:["#769656","#eeeed2","#f3f5ef"],dark:["#2c4426","#eef2e4","#18211b"],dracula:["#282a36","#ff79c6","#282a36"],sepia:["#b58863","#fbf6e9","#f4ecd8"]};
 const UI={
- ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"다크 모드 전환",
+ ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"설정",themeH:"테마",fontH:"글자 크기",themeNames:{light:"라이트",dark:"다크",dracula:"드라큘라",sepia:"세피아"},fontNames:{s:"작게",m:"보통",l:"크게",xl:"아주 크게"},
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
@@ -852,7 +970,7 @@ const UI={
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수",people:"세계 챔피언과 체스 역사의 큰 사건"},
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
- en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Toggle dark mode",
+ en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Settings",themeH:"Theme",fontH:"Text size",themeNames:{light:"Light",dark:"Dark",dracula:"Dracula",sepia:"Sepia"},fontNames:{s:"Small",m:"Normal",l:"Large",xl:"Extra large"},
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
@@ -4789,6 +4907,16 @@ function applyChrome(){
   const u=UI[lang];
   document.documentElement.lang=lang;
   document.documentElement.dataset.theme=theme;
+  document.documentElement.dataset.font=fontSize;
+  {const ic=THEME_ICON[theme]||THEME_ICON.light;
+   const svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='"+ic[0]+"'/><text x='32' y='48' font-size='44' text-anchor='middle' fill='"+ic[1]+"'>\u265E</text></svg>";
+   const fav=$("favicon"); if(fav)fav.href="data:image/svg+xml,"+encodeURIComponent(svg);
+   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",ic[2]));}
+  $("themeLabel").textContent=u.themeH; $("fontLabel").textContent=u.fontH;
+  document.querySelectorAll("[data-theme-choice]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeChoice===theme));
+  document.querySelectorAll("[data-theme-name]").forEach(el=>el.textContent=u.themeNames[el.dataset.themeName]);
+  document.querySelectorAll("[data-font-choice]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fontChoice===fontSize));
+  document.querySelectorAll("[data-font-name]").forEach(el=>el.textContent=u.fontNames[el.dataset.fontName]);
   $("brandTitle").textContent=u.title;
   $("searchLabel").textContent=u.search; $("q").placeholder=u.ph;
   $("skip").textContent=u.skip; $("themeBtn").setAttribute("aria-label",u.theme); $("brand").setAttribute("aria-label",u.title+" "+u.home); $("sidebar").setAttribute("aria-label",u.toc||u.index);
@@ -5592,7 +5720,21 @@ $("q").addEventListener("keydown",ev=>{
 });
 $("btn-ko").onclick=()=>{lang="ko";lsSet("chess-enc-lang",lang);route();};
 $("btn-en").onclick=()=>{lang="en";lsSet("chess-enc-lang",lang);route();};
-$("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";lsSet("chess-enc-theme",theme);applyChrome();};
+const settingsPanel=$("settingsPanel");
+function setSettingsOpen(open){settingsPanel.hidden=!open;$("themeBtn").setAttribute("aria-expanded",open);}
+$("themeBtn").onclick=ev=>{ev.stopPropagation();setSettingsOpen(settingsPanel.hidden);};
+settingsPanel.addEventListener("click",ev=>{
+  const tb=ev.target.closest("[data-theme-choice]");
+  if(tb){theme=tb.dataset.themeChoice;lsSet("chess-enc-theme",theme);applyChrome();return;}
+  const fb=ev.target.closest("[data-font-choice]");
+  if(fb){fontSize=fb.dataset.fontChoice;lsSet("chess-enc-font",fontSize);applyChrome();}
+});
+document.addEventListener("click",ev=>{
+  if(!settingsPanel.hidden&&!ev.target.closest("#settingsPanel")&&!ev.target.closest("#themeBtn"))setSettingsOpen(false);
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"&&!settingsPanel.hidden){setSettingsOpen(false);$("themeBtn").focus();}
+});
 document.addEventListener("keydown",ev=>{
   if(ev.key==="/"&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&document.activeElement!==$("q")){ev.preventDefault();$("q").focus();}
   if(ev.key==="Escape"){if($("q").value){$("q").value="";if(location.hash.startsWith("#search/"))history.replaceState(null,"",preSearchHash||location.pathname+location.search);preSearchHash=null;route();}else if(location.hash){location.hash="";}}
