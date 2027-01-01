@@ -40,3 +40,4 @@ python3 -m http.server 8000
 - 인물 사진은 Wikimedia Commons의 자유 라이선스(CC0·CC BY·CC BY-SA·퍼블릭 도메인) 이미지를 사용하며, 각 사진 아래에 촬영자·라이선스·원본 링크를 표시합니다.
 - 한국어 오프닝 이름은 한국어 위키백과 체스 문서와 국내 체스 커뮤니티에서 실제로 쓰이는 표기만 옮겼습니다. 한국어 표기가 굳어지지 않은 고유명은 원어를 유지합니다.
 - 규칙 설명은 [FIDE 체스 규정](https://handbook.fide.com/chapter/E012023)을 따릅니다.
+- 보드 기물은 Colin M. L. Burnett의 cburnett SVG 세트(Lichess·위키백과 기본 세트, GPLv2+·BSD·GFDL 중 선택 가능)를 파일 안에 넣어 사용합니다.

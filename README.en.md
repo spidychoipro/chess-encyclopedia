@@ -40,3 +40,4 @@ The Content Security Policy allows only the SHA-256 hashes of the inline script 
 - Person photos are freely licensed Wikimedia Commons images (CC0, CC BY, CC BY-SA, public domain), credited under each photo with author, license, and source link.
 - Korean opening names use only forms actually used in Korean Wikipedia chess articles and Korean chess communities; proper names without an established Korean form keep the original.
 - Rule explanations follow the [FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023).
+- Board pieces are Colin M. L. Burnett's cburnett SVG set (the Lichess/Wikipedia default set, multi-licensed GPLv2+ / BSD / GFDL), inlined in the file.
