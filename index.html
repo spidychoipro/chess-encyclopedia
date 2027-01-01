@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uX3+kjKg3Q3+YE0j2yv7ViIOAPrhjL5OkSFNz9lSxEo=' 'sha256-CDhS7alLG3QNKuFsV13fpaeaRQTQuzZuDo2XBGr2npQ='; style-src 'sha256-sES0gdiYn4m9GgHQLrN2hxzZolX2pcZfu8Y47YJDQ48='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xPtJxdLhuCPDvdxza8BAD1ZhEZVDnmN3tnGwj01PbhQ=' 'sha256-LIarTcBKWUA8qeuahyqLmelB+wtQy37nh0taHviUbo8='; style-src 'sha256-BFT6uXUV/E/VoA/+4voEQI9EoFAcBbHYIbU3ST5slcc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23769656' stroke='%232b4230' stroke-width='4'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <title>체스 백과사전</title>
-<script>/* Apply saved theme/font/lang before first paint (no light flash while the main script loads). Keep in sync with theme/fontSize/lang init + THEME_ICON below. */(function(){try{var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g("chess-enc-theme");if(["dark","light","dracula","sepia"].indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var f=g("chess-enc-font");if(["s","m","l","xl"].indexOf(f)<0)f="m";var l=g("chess-enc-lang");if(l!=="ko"&&l!=="en")l=(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").indexOf("ko")===0?"ko":"en");var d=document.documentElement;d.dataset.theme=t;d.dataset.font=f;d.lang=l;var ic={light:["#769656","#eeeed2","#f3f5ef","#2b4230"],dark:["#2c4426","#eef2e4","#18211b","#769656"],dracula:["#44475a","#ff79c6","#282a36","#bd93f9"],sepia:["#b58863","#fbf6e9","#f4ecd8","#8a6544"]}[t];document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",ic[2])});var fav=document.getElementById("favicon");if(fav)fav.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='"+ic[0]+"' stroke='"+ic[3]+"' stroke-width='4'/><text x='32' y='48' font-size='44' text-anchor='middle' fill='"+ic[1]+"'>\u265e</text></svg>");}catch(e){}})();</script>
+<script>/* Apply saved theme/font/lang before first paint (no light flash while the main script loads). Keep in sync with theme/fontSize/lang init + THEME_ICON below. */(function(){try{var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g("chess-enc-theme");if(["dark","light","dracula","sepia","contrast","ocean","burgundy"].indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var f=g("chess-enc-font");if(["s","m","l","xl"].indexOf(f)<0)f="m";var l=g("chess-enc-lang");if(l!=="ko"&&l!=="en")l=(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").indexOf("ko")===0?"ko":"en");var d=document.documentElement;d.dataset.theme=t;d.dataset.font=f;d.lang=l;var ic={light:["#769656","#eeeed2","#f3f5ef","#2b4230"],dark:["#2c4426","#eef2e4","#18211b","#769656"],dracula:["#44475a","#ff79c6","#282a36","#bd93f9"],sepia:["#b58863","#fbf6e9","#f4ecd8","#8a6544"],contrast:["#111111","#ffffff","#ffffff","#005fcc"],ocean:["#12344a","#39c2d7","#0b2536","#2e7d96"],burgundy:["#3d1b24","#e58aa5","#2a1218","#8a4a5e"]}[t];document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",ic[2])});var fav=document.getElementById("favicon");if(fav)fav.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='"+ic[0]+"' stroke='"+ic[3]+"' stroke-width='4'/><text x='32' y='48' font-size='44' text-anchor='middle' fill='"+ic[1]+"'>\u265e</text></svg>");}catch(e){}})();</script>
 <style>
 :root,html[data-theme="light"]{
   --paper:#f7f8f6; --panel:#ffffff; --ink:#191c19; --muted:#5c625c; --faint:#8a908a;
@@ -844,6 +844,44 @@ html[data-theme="sepia"]{
   --gold:#8a6214; --focus:#7a5c2e;
   color-scheme:light;
 }
+html[data-theme="contrast"]{
+  --square-light:#eeeeee; --square-dark:#6b6b6b; --square-deep:#111111;
+  --paper:#ffffff; --panel:#f2f2f2; --ink:#111111; --muted:#333333; --faint:#444444;
+  --line:#c9c9c9; --line-strong:#6b6b6b;
+  --green:#005fcc; --green-deep:#004a9e; --green-soft:#e8f1fc;
+  --gold:#7a4d00; --focus:#005fcc;
+  color-scheme:light;
+}
+html[data-theme="ocean"]{
+  --square-light:#dceef2; --square-dark:#2e7d96; --square-deep:#12344a;
+  --paper:#0b2536; --panel:#12344a; --ink:#eaf6fb; --muted:#b8d4e2; --faint:#9fc3d4;
+  --line:#1e435c; --line-strong:#2e7d96;
+  --green:#39c2d7; --green-deep:#7fdcf0; --green-soft:#12344a;
+  --gold:#ffd166; --focus:#39c2d7;
+  color-scheme:dark;
+}
+html[data-theme="burgundy"]{
+  --square-light:#f0dde2; --square-dark:#8a4a5e; --square-deep:#3d1b24;
+  --paper:#2a1218; --panel:#3d1b24; --ink:#f7e8ec; --muted:#dfbcc6; --faint:#cfa3b1;
+  --line:#542733; --line-strong:#8a4a5e;
+  --green:#e58aa5; --green-deep:#f2b3c6; --green-soft:#3d1b24;
+  --gold:#f2c879; --focus:#e58aa5;
+  color-scheme:dark;
+}
+html[data-theme="contrast"] .featured{background:#111111;color:#ffffff}
+html[data-theme="ocean"] .featured{background:#12344a;color:#eaf6fb}
+html[data-theme="burgundy"] .featured{background:#3d1b24;color:#f7e8ec}
+html[data-theme="ocean"] .seg button[aria-pressed="true"],html[data-theme="ocean"] .letters a[aria-current="page"]{background:#39c2d7;color:#0b2536}
+html[data-theme="burgundy"] .seg button[aria-pressed="true"],html[data-theme="burgundy"] .letters a[aria-current="page"]{background:#e58aa5;color:#2a1218}
+html[data-theme="contrast"] .sq.l{background:#eeeeee}html[data-theme="contrast"] .sq.d{background:#6b6b6b}
+html[data-theme="contrast"] .sq.l .coord{color:#444444}html[data-theme="contrast"] .sq.d .coord{color:#ffffff}
+html[data-theme="ocean"] .sq.l{background:#dceef2}html[data-theme="ocean"] .sq.d{background:#2e7d96}
+html[data-theme="ocean"] .sq.l .coord{color:#1e5a6e}html[data-theme="ocean"] .sq.d .coord{color:#eaf6fb}
+html[data-theme="burgundy"] .sq.l{background:#f0dde2}html[data-theme="burgundy"] .sq.d{background:#8a4a5e}
+html[data-theme="burgundy"] .sq.l .coord{color:#8a4a5e}html[data-theme="burgundy"] .sq.d .coord{color:#f7e8ec}
+html[data-theme="contrast"] .seq-badge{background:rgba(17,17,17,.92);color:#ffffff}
+html[data-theme="ocean"] .seq-badge{background:rgba(11,37,54,.92);color:#eaf6fb}
+html[data-theme="burgundy"] .seq-badge{background:rgba(42,18,24,.92);color:#f7e8ec}
 html[data-theme="dracula"] .featured{background:#44475a;color:#f8f8f2}
 html[data-theme="dracula"] .seg button[aria-pressed="true"],
 html[data-theme="dracula"] .letters a[aria-current="page"]{background:var(--green-dark,#bd93f9);background:#bd93f9;color:#282a36}
@@ -919,6 +957,9 @@ aside .note{font-size:calc(13px * var(--fs))}
 .theme-opt .dot[data-dot="dark"]{background:#2c4426;color:#eef2e4}
 .theme-opt .dot[data-dot="dracula"]{background:#282a36;color:#ff79c6}
 .theme-opt .dot[data-dot="sepia"]{background:#b58863;color:#fbf6e9}
+.theme-opt .dot[data-dot="contrast"]{background:#ffffff;color:#111111}
+.theme-opt .dot[data-dot="ocean"]{background:#0b2536;color:#39c2d7}
+.theme-opt .dot[data-dot="burgundy"]{background:#2a1218;color:#e58aa5}
 .font-opt .fa13{font-size:13px}.font-opt .fa16{font-size:16px}.font-opt .fa19{font-size:19px}.font-opt .fa22{font-size:22px}
 
 /* ===== v65 UI review (mobile/PC separately) + random entry =====
@@ -1034,6 +1075,9 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
           <button type="button" class="theme-opt" data-theme-choice="dark" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="dark">♞</span><span data-theme-name="dark">다크</span></button>
           <button type="button" class="theme-opt" data-theme-choice="dracula" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="dracula">♞</span><span data-theme-name="dracula">드라큘라</span></button>
           <button type="button" class="theme-opt" data-theme-choice="sepia" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="sepia">♞</span><span data-theme-name="sepia">세피아</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="contrast" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="contrast">♞</span><span data-theme-name="contrast">고대비</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="ocean" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="ocean">♞</span><span data-theme-name="ocean">바다</span></button>
+          <button type="button" class="theme-opt" data-theme-choice="burgundy" aria-pressed="false"><span class="dot" aria-hidden="true" data-dot="burgundy">♞</span><span data-theme-name="burgundy">버건디</span></button>
         </div>
         <h2 id="fontLabel">글자 크기</h2>
         <div class="font-row" role="group" aria-labelledby="fontLabel">
@@ -1059,11 +1103,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let lang=["ko","en"].includes(lsGet("chess-enc-lang"))?lsGet("chess-enc-lang"):(((navigator.languages&&navigator.languages[0])||navigator.language||"ko").startsWith("ko")?"ko":"en");
-let theme=["dark","light","dracula","sepia"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let theme=["dark","light","dracula","sepia","contrast","ocean","burgundy"].includes(lsGet("chess-enc-theme"))?lsGet("chess-enc-theme"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 let fontSize=["s","m","l","xl"].includes(lsGet("chess-enc-font"))?lsGet("chess-enc-font"):"m";
-const THEME_ICON={light:["#769656","#eeeed2","#f3f5ef","#2b4230"],dark:["#2c4426","#eef2e4","#18211b","#769656"],dracula:["#44475a","#ff79c6","#282a36","#bd93f9"],sepia:["#b58863","#fbf6e9","#f4ecd8","#8a6544"]};
+const THEME_ICON={light:["#769656","#eeeed2","#f3f5ef","#2b4230"],dark:["#2c4426","#eef2e4","#18211b","#769656"],dracula:["#44475a","#ff79c6","#282a36","#bd93f9"],sepia:["#b58863","#fbf6e9","#f4ecd8","#8a6544"],contrast:["#111111","#ffffff","#ffffff","#005fcc"],ocean:["#12344a","#39c2d7","#0b2536","#2e7d96"],burgundy:["#3d1b24","#e58aa5","#2a1218","#8a4a5e"]};
 const UI={
- ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"설정",themeH:"테마",fontH:"글자 크기",themeNames:{light:"라이트",dark:"다크",dracula:"드라큘라",sepia:"세피아"},fontNames:{s:"작게",m:"보통",l:"크게",xl:"아주 크게"},
+ ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"설정",themeH:"테마",fontH:"글자 크기",themeNames:{light:"라이트",dark:"다크",dracula:"드라큘라",sepia:"세피아",contrast:"고대비",ocean:"바다",burgundy:"버건디"},fontNames:{s:"작게",m:"보통",l:"크게",xl:"아주 크게"},
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",birthday:"오늘 생일인 체스 인물",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",random:"무작위 항목",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
@@ -1072,7 +1116,7 @@ const UI={
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수",people:"세계 챔피언과 체스 역사의 큰 사건"},
    footL:"체스 백과사전",footR:"규칙은 FIDE 체스 규정(2023)을 따릅니다.",fide:"FIDE 규정 원문"},
- en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Settings",themeH:"Theme",fontH:"Text size",themeNames:{light:"Light",dark:"Dark",dracula:"Dracula",sepia:"Sepia"},fontNames:{s:"Small",m:"Normal",l:"Large",xl:"Extra large"},
+ en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Settings",themeH:"Theme",fontH:"Text size",themeNames:{light:"Light",dark:"Dark",dracula:"Dracula",sepia:"Sepia",contrast:"High contrast",ocean:"Ocean",burgundy:"Burgundy"},fontNames:{s:"Small",m:"Normal",l:"Large",xl:"Extra large"},
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",birthday:"Chess birthday today",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",random:"Random entry",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
