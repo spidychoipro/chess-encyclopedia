@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-dE6FRbSYZIn6NVnxGB34O1xZHM3jCR/EVWGiczyQp7k='; style-src 'sha256-W3HaVXWYfnw2DXx6rk1JO10tpPWfaO/nHZHODOscpkE='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-LGccZ5u1RLsrl+9fhGVhGzlBOmorbYa5zR4nxhK7p3g='; style-src 'sha256-JpztYc6oZwKkPzQj1q9k1S7lsxY93JrMgP5HNtHmTsc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -984,11 +984,11 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
    theme/font choices were tall dark cards on a dark panel, and the selected
    option had a thick double outline. Compact panel, quiet unselected
    options, single outline + check mark for the selected one. */
-.settings{width:min(264px,calc(100vw - 24px));padding:12px;border-radius:16px;top:calc(100% + 8px)}
+.settings{width:min(288px,calc(100vw - 24px));padding:12px;border-radius:16px;top:calc(100% + 8px)}
 .settings h2{font-size:11px;letter-spacing:.08em;margin:0 0 6px}
 .settings h2:not(:first-child){margin-top:12px}
 .theme-grid{gap:6px}
-.theme-opt{min-height:44px;padding:6px 10px;gap:8px;font-size:13.5px;border:1px solid var(--line);border-radius:10px;background:transparent}
+.theme-opt{min-height:44px;padding:6px 8px;gap:7px;font-size:13.5px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;background:transparent}
 .theme-opt:hover{border-color:var(--line-strong)}
 .theme-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:none;background:var(--green-soft)}
 .theme-opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800;color:var(--green-deep)}
@@ -997,7 +997,7 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
 .font-opt{min-height:48px;padding:4px 2px;border:1px solid var(--line);border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .font-opt:hover{border-color:var(--line-strong)}
 .font-opt[aria-pressed="true"]{border-color:var(--green-deep);box-shadow:none;background:var(--green-soft)}
-.font-opt small{font-size:10.5px;margin-top:0}
+.font-opt small{font-size:10.5px;margin-top:0;white-space:nowrap}
 .font-opt .fa13{font-size:12px}.font-opt .fa16{font-size:14px}.font-opt .fa19{font-size:16px}.font-opt .fa22{font-size:18px}
 .birthday{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--green-deep);border-radius:10px;background:var(--green-soft);font-size:calc(14px * var(--fs));line-height:1.45}
 .birthday .blabel{font-weight:800;color:var(--green-deep);white-space:nowrap}
@@ -5245,13 +5245,13 @@ function photoHtml(e){
   return `<figure class="person-photo"><img src="${esc(p[0])}" alt="${esc(hw(e))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>${label}: ${esc(p[1])} · ${esc(p[2])} · <a href="${esc(p[3])}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`;
 }
 /* Sequence animations for diagrams whose concept is the movement itself.
-   Step: [piece,color,from,to,badge,atSeconds,dieAt?,appearAt?,promoteTo?]
+   Step: [piece,color,from,to,badge,atSeconds,dieAt?,appearAt?,promoteTo?,hop?] (knights always hop)
    cap: [square,fadeAtSeconds] for a captured piece not on the target square
    (en passant). check: [[square,atSeconds],...] red ring timing.
    Static diagram is untouched; initSeq() hides movers only while animating,
    so prefers-reduced-motion / no-WAAPI readers keep the static position. */
 const SEQ={
-"castling":{steps:[["K","w","e1","g1","O-O",0],["R","w","h1","f1","",0]]},
+"castling":{steps:[["K","w","e1","g1","",0],["R","w","h1","f1","O-O",1.1,null,null,null,1]]},
 "en-passant":{steps:[["P","b","d7","d5","...d5",0,1.95],["P","w","e5","d6","exd6 e.p.",1.1]],cap:[["d5",1.95]]},
 "discovered-attack":{steps:[["N","w","d4","e6","Ne6",0]]},
 "discovered-check":{steps:[["N","w","e5","g6","Ng6+",0]],check:[["e8",0.85]]},
@@ -5265,7 +5265,7 @@ const SEQ={
 "greek-gift":{steps:[["B","w","d3","h7","Bxh7+",0,1.95],["K","b","g8","h7","Kxh7",1.1,3.3],["N","w","f3","g5","Ng5+",2.2],["K","b","h7","g8","Kg8",3.3,null,3.3],["Q","w","d1","h5","Qh5",4.4]],check:[["g8",0.85],["h7",3.05]]},
 "trapped-piece":{steps:[["B","b","h8","g7","Bxg7",0,1.95],["R","w","g1","g7","Rxg7",1.1]]},
 "ladder-mate":{steps:[["R","w","a6","a7","Ra7+",0],["K","b","h7","h8","Kh8",1.1],["R","w","b1","b8","Rb8#",2.2]],check:[["h7",0.85],["h8",3.05]]},
-"rule-of-square":{steps:[["P","w","a5","a6","a6",0,2.2],["K","b","f5","e6","Ke6",0,2.2],["P","w","a6","a7","a7",1.1,3.3,1.1],["K","b","e6","d7","Kd7",1.1,3.3,1.1],["P","w","a7","a8","a8=Q",2.2,null,2.2,"Q"]]},
+"rule-of-square":{steps:[["P","w","a5","a6","a6",0,1.1],["K","b","f5","e6","Ke6",0,1.1],["P","w","a6","a7","a7",1.1,2.2,1.1],["K","b","e6","d7","Kd7",1.1,null,1.1],["P","w","a7","a8","a8=Q",2.2,null,2.2,"Q"]]},
 "zugzwang":{steps:[["K","b","d5","c6","...Kc6",0],["K","w","e3","e4","Kxe4",1.1]]},
 "shouldering":{steps:[["K","w","e4","e5","Ke5",0]]},
 "fianchetto":{steps:[["P","w","g2","g3","g3",0],["B","w","f1","g2","Bg2",1.1]]},
@@ -5306,7 +5306,7 @@ function initSeq(){
   hideNow.forEach(s=>{if(pieceAt[s])pieceAt[s].style.visibility="hidden";});
   Object.entries(fadeAt).forEach(([s,t])=>{
     const el=pieceAt[s]; if(!el||hideNow.has(s))return;
-    el.animate([{opacity:1,offset:0},{opacity:1,offset:t*1000/cycle},{opacity:0,offset:Math.min(1,(t+0.25)*1000/cycle)},{opacity:0,offset:0.96},{opacity:1,offset:1}],{duration:cycle,iterations:Infinity});
+    el.animate([{opacity:1,offset:0},{opacity:1,offset:t*1000/cycle},{opacity:0,offset:Math.min(0.95,(t+0.02)*1000/cycle)},{opacity:0,offset:0.96},{opacity:1,offset:1}],{duration:cycle,iterations:Infinity});
   });
   q.steps.forEach((st,i)=>{
     const el=board.querySelector(`.seq-piece[data-i="${i}"]`); if(!el)return;
@@ -5314,6 +5314,7 @@ function initSeq(){
     const dx=(tx-fx)*100, dy=(ty-fy)*100, at=st[5], appear=st[7]==null?0:st[7];
     const die=st[6]==null?null:st[6];
     const shake=st[2]===st[3];
+    const hop=st[9]||st[0]==="N";
     const frames=shake?[
       {transform:"translate(0,0)",opacity:0,offset:0},
       {transform:"translate(0,0)",opacity:1,offset:0.08},
@@ -5324,19 +5325,20 @@ function initSeq(){
       {transform:"translate(0,0)",opacity:1,offset:0.9},
       {transform:"translate(0,0)",opacity:0,offset:1}
     ]:[
-      {transform:"translate(0,0)",opacity:appear?0:1,offset:0},
+      {transform:"translate(0,0)",opacity:appear?0:1,offset:0,easing:"ease-in-out"},
       ...(appear?[{transform:"translate(0,0)",opacity:0,offset:appear*1000/cycle},
-                  {transform:"translate(0,0)",opacity:1,offset:Math.min(0.99,(appear+0.15)*1000/cycle)}]:[]),
-      ...(at>appear?[{transform:"translate(0,0)",opacity:1,offset:at*1000/cycle}]:[]),
+                  {transform:"translate(0,0)",opacity:1,offset:Math.min(0.99,(appear+0.02)*1000/cycle),easing:"ease-in-out"}]:[]),
+      ...(at>appear?[{transform:"translate(0,0)",opacity:1,offset:at*1000/cycle,easing:"ease-in-out"}]:[]),
+      ...(hop?[{transform:`translate(${dx/2}%,${dy/2-38}%) scale(1.12)`,opacity:1,offset:(at+MOVE/2)*1000/cycle,easing:"ease-in-out"}]:[]),
       {transform:`translate(${dx}%,${dy}%)`,opacity:1,offset:(at+MOVE)*1000/cycle},
       ...(die==null?[{transform:`translate(${dx}%,${dy}%)`,opacity:1,offset:0.92},
                      {transform:`translate(${dx}%,${dy}%)`,opacity:0,offset:0.98},
                      {transform:"translate(0,0)",opacity:0,offset:1}]
                    :[{transform:`translate(${dx}%,${dy}%)`,opacity:1,offset:die*1000/cycle},
-                     {transform:`translate(${dx}%,${dy}%)`,opacity:0,offset:Math.min(0.99,(die+0.25)*1000/cycle)},
+                     {transform:`translate(${dx}%,${dy}%)`,opacity:0,offset:Math.min(0.99,(die+0.02)*1000/cycle)},
                      {transform:"translate(0,0)",opacity:0,offset:1}])
     ];
-    el.animate(frames,{duration:cycle,iterations:Infinity,easing:"ease-in-out"});
+    el.animate(frames,{duration:cycle,iterations:Infinity});
     const prom=el.querySelector(".prom"), base=el.querySelector(".base");
     if(prom&&base){const t=(at+MOVE)*1000/cycle;
       prom.animate([{opacity:0,offset:0},{opacity:0,offset:t},{opacity:1,offset:Math.min(0.99,t+0.06)},{opacity:1,offset:0.92},{opacity:0,offset:0.98},{opacity:0,offset:1}],{duration:cycle,iterations:Infinity});
