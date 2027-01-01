@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-sTEtnD4+DyYJa6b4NNGEKd5HcmapmBfWMIMnWwjftT8='; style-src 'sha256-x2FQuohxm3Bw6p01xyIw2PRFywmmwENvZiWBgmq1Qvo='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-J9zERD4s8Jt24AHcADhmDQuIgJWp6nOUtrPuzzZF/IQ='; style-src 'sha256-RYEw8A69AelXZQSm+AmQvo8XPJwjv0YzQn4iVT/FEIA='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -160,6 +160,12 @@ section.block>.sub{color:var(--muted);font-size:14px;margin:8px 0 16px}
 .searchhint{color:var(--faint);font-size:13px;margin:-14px 0 18px}
 @media(max-width:1023px){body.searching aside{display:none}body.searching main{padding-top:20px}}
 .empty{border:1px dashed var(--line-strong);padding:34px 24px;text-align:center;color:var(--muted)}
+.didyoumean{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.didyoumean .dlabel{font-size:13px;font-weight:700;color:var(--muted)}
+.didyoumean a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line-strong);border-radius:999px;padding:5px 14px;color:var(--ink);font-size:14px;background:var(--panel)}
+.didyoumean a:hover{background:var(--green-soft);text-decoration:none}
+.settings-label{display:none}
+@media(min-width:1024px){#themeBtn{width:auto;padding:0 14px;gap:6px;display:inline-flex;align-items:center}.settings-label{display:inline;font-size:14px;font-weight:600}}
 .empty b{color:var(--ink)}
 .empty .glyph{display:block;font-size:46px;line-height:1.2;color:var(--green-deep);margin-bottom:8px}
 
@@ -1004,7 +1010,7 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
     </a>
     <div class="searchbox">
       <label for="q" id="searchLabel">항목 검색</label>
-      <input id="q" name="q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 캐슬링, 그랜드마스터" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <input id="q" name="q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="용어 검색… 예: 포크, 캐슬링" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
       <span class="kbd" aria-hidden="true">/</span><p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p><div class="suggest" id="suggest" role="listbox" hidden></div>
     </div>
     <div class="tools">
@@ -1012,7 +1018,7 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
         <button type="button" id="btn-ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-en" aria-pressed="false">English</button>
       </div>
-      <button type="button" class="iconbtn" id="themeBtn" aria-label="설정" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPanel">◐</button>
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="설정" title="설정" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPanel"><span aria-hidden="true">⚙</span><span class="settings-label" id="themeBtnLabel">설정</span></button>
       <div class="settings" id="settingsPanel" hidden>
         <h2 id="themeLabel">테마</h2>
         <div class="theme-grid" role="group" aria-labelledby="themeLabel">
@@ -1053,7 +1059,7 @@ const UI={
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
    entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",birthday:"오늘 생일인 체스 인물",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",random:"무작위 항목",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
-   results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요. 한국어 이름은 실제 쓰이는 표기만 옮겼고, 굳어지지 않은 고유명은 원어를 유지했습니다.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",ecoHint:"오프닝은 ECO 코드나 수순으로도 찾을 수 있어요. 눌러서 바로 검색해 보세요:",copy:"복사",copied:"복사했어요",copyWhite:"백 기물 전체 복사",copyBlack:"흑 기물 전체 복사",copyAll:"전부 복사",symbolNames:["킹","퀸","룩","비숍","나이트","폰"],white:"백",black:"흑",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
+   results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요. 한국어 이름은 실제 쓰이는 표기만 옮겼고, 굳어지지 않은 고유명은 원어를 유지했습니다.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",ecoHint:"오프닝은 ECO 코드나 수순으로도 찾을 수 있어요. 눌러서 바로 검색해 보세요:",copy:"복사",copied:"복사했어요",copyWhite:"백 기물 전체 복사",copyBlack:"흑 기물 전체 복사",copyAll:"전부 복사",symbolNames:["킹","퀸","룩","비숍","나이트","폰"],white:"백",black:"흑",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",didYouMean:"혹시 이 항목인가요?",
    cat:"분류",nick:"별명",diff:"난이도",eco:"ECO 코드",tip:"실전에서",legacy:"왜 중요한가",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
    catDesc:{terms:"체스를 말할 때 쓰는 기본 개념",tactics:"기물을 따내거나 메이트로 잇는 수읽기",mates:"외워 두면 바로 써먹는 메이트 모양",openings:"첫 수부터 이어지는 정석의 이름",endgames:"기물이 줄었을 때의 원칙과 기술",strategy:"폰 구조와 기물 배치의 원칙",rules:"FIDE 규정을 따르는 규칙과 특수한 수",people:"세계 챔피언과 체스 역사의 큰 사건"},
@@ -1062,7 +1068,7 @@ const UI={
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
    entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",birthday:"Chess birthday today",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",random:"Random entry",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
-   results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered. Korean names use only established Korean forms; proper names without one keep the original.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",ecoHint:"Openings can also be found by ECO code or moves. Tap to try:",copy:"Copy",copied:"Copied",copyWhite:"Copy all white pieces",copyBlack:"Copy all black pieces",copyAll:"Copy all",symbolNames:["King","Queen","Rook","Bishop","Knight","Pawn"],white:"White",black:"Black",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
+   results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered. Korean names use only established Korean forms; proper names without one keep the original.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",ecoHint:"Openings can also be found by ECO code or moves. Tap to try:",copy:"Copy",copied:"Copied",copyWhite:"Copy all white pieces",copyBlack:"Copy all black pieces",copyAll:"Copy all",symbolNames:["King","Queen","Rook","Bishop","Knight","Pawn"],white:"White",black:"Black",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",didYouMean:"Did you mean?",
    cat:"Category",nick:"Also known as",diff:"Level",eco:"ECO",tip:"In practice",legacy:"Why it matters",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
    catDesc:{terms:"The basic concepts used to talk about chess",tactics:"Calculation that wins material or mates",mates:"Mating shapes worth memorising",openings:"Names for the fight from move one",endgames:"Principles when few pieces remain",strategy:"Pawn structures and piece placement",rules:"Rules and special moves under the FIDE Laws",people:"World champions and landmark events in chess history"},
@@ -5007,7 +5013,7 @@ function applyChrome(){
   document.querySelectorAll("[data-font-name]").forEach(el=>el.textContent=u.fontNames[el.dataset.fontName]);
   $("brandTitle").textContent=u.title;
   $("searchLabel").textContent=u.search; $("q").placeholder=u.ph;
-  $("skip").textContent=u.skip; $("themeBtn").setAttribute("aria-label",u.theme); $("brand").setAttribute("aria-label",u.title+" "+u.home); $("sidebar").setAttribute("aria-label",u.toc||u.index);
+  $("skip").textContent=u.skip; $("themeBtn").setAttribute("aria-label",u.theme); $("themeBtn").title=u.theme; $("themeBtnLabel").textContent=u.theme; $("brand").setAttribute("aria-label",u.title+" "+u.home); $("sidebar").setAttribute("aria-label",u.toc||u.index);
   $("btn-ko").setAttribute("aria-pressed",lang==="ko"); $("btn-en").setAttribute("aria-pressed",lang==="en");
   $("footL").textContent=u.footL; $("footR").textContent=u.footR; $("fideLink").textContent=u.fide;
   document.title=u.title;
@@ -5607,13 +5613,36 @@ const EGG_LINES=[
   {ko:"프로모션하면 나올지도 몰라요. 아니, 안 나와요.",en:"Maybe it appears after promotion. No, it doesn't."},
   {ko:"나이트가 L자로 뛰어다니며 찾았는데 없어요.",en:"The knight hopped in every L-shape. Nothing."}
 ];
+function editDist(a,b,cap){
+  if(Math.abs(a.length-b.length)>cap)return cap+1;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const cur=[i];let best=i;
+    for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<best)best=cur[j];}
+    if(best>cap)return cap+1;prev=cur;}
+  return prev[b.length];
+}
+function didYouMean(q){
+  // Typo recovery for first-time visitors who heard a term by ear:
+  // nearest headwords by edit distance over norm() (Hangul decomposes
+  // to jamo, so one wrong syllable is a small distance).
+  const n=norm(q); if(n.length<3||/^\d+$/.test(n)||/^[ㄱ-ㅎ]+$/.test(q.trim()))return [];
+  const cap=n.length<=6?2:3, scored=[];
+  for(const e of DATA.entries){
+    let d=Math.min(editDist(n,norm(e.ko),cap),editDist(n,norm(e.en),cap));
+    if(d<=cap)scored.push([d,Math.abs(norm(e[lang]).length-n.length),e]);
+  }
+  scored.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  return scored.slice(0,3).map(x=>x[2]);
+}
 function emptyHtml(q){
   const u=UI[lang];
   const egg=EGGS[norm(q)]||EGGS[filterNorm(q)];
   if(egg)return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(egg[lang])}</b><br>${esc(u.eggSub)}</div>`;
   let h=0;for(const c of norm(q))h=(h*31+c.codePointAt(0))>>>0;
   const line=EGG_LINES[h%EGG_LINES.length];
-  return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(line[lang])}</b><br>${esc(u.noResultSub)}</div>`;
+  const near=didYouMean(q);
+  const chips=near.length?`<div class="didyoumean"><span class="dlabel">${esc(u.didYouMean)}</span>${near.map(e=>`<a href="#${esc(e.id)}">${esc(e[lang])}</a>`).join("")}</div>`:"";
+  return `<div class="empty"><span class="glyph" aria-hidden="true">♞</span><b>${esc(line[lang])}</b><br>${esc(u.noResultSub)}${chips}</div>`;
 }
 function searchInner(q,suggest){
   const needle=String(q).slice(0,100).trim().toLowerCase(); if(!needle)return null; if(isBlocked(needle))return []; if(!norm(needle)&&!/^[ㄱ-ㅎ\s]+$/.test(needle))return [];
