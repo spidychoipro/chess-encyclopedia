@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pokPOVlj5qhMcKgG1bon1Knthz3PEsxhDD5DQEayxC8='; style-src 'sha256-ha7F0WgKLkVmIaj9BV0xYB5Xt2j6kQ0jsF2MyN3/SYc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-unmzkPAb1ON2gnlO7o9iRBUzXaBEfX7Lh+po87nLg9I='; style-src 'sha256-ha7F0WgKLkVmIaj9BV0xYB5Xt2j6kQ0jsF2MyN3/SYc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -4796,12 +4796,115 @@ function entryRow(e,showCat,opts){
   opts=opts||{};
   return `<li${opts.exact?' class="exact"':""}><a href="#${e.id}"><span class="hw">${markHw(e,opts.q)}</span>${opts.exact?`<span class="exact-badge">${esc(UI[lang].exact)}</span>`:""}${e.eco?`<span class="eco">${esc(ecoLabel(e))}</span>`:""}${showCat?`<span class="cat">${esc(catName(e.cat))}</span>`:""}<span class="def">${esc(def(e))}</span></a></li>`;
 }
+// Entry-of-the-day rotation pool: a FROZEN snapshot of entry ids (2027-01-01).
+// The pick must never change during a day, so it is chosen from this fixed
+// list -- not from DATA.entries. Adding, removing (other entries), or
+// reordering entries in DATA therefore cannot change today's pick, and the
+// entry count is irrelevant. Do NOT append to or reorder this list to add
+// new entries to the rotation: that would change the pick on the day it is
+// edited, which is exactly the bug this snapshot fixes. New entries are
+// simply not in the rotation until a deliberate pool rebuild.
+const TODAY_POOL=(
+  "check checkmate stalemate tempo initiative development material exchange sacrifice zwischenzug fork pin skewer "+
+  "discovered-attack discovered-check deflection decoy overloading removing-defender back-rank-tactic "+
+  "trapped-piece back-rank-mate smothered-mate fools-mate anastasias-mate arabian-mate boden-mate ladder-mate "+
+  "reti scholars-mate italian-game ruy-lopez sicilian-defense french-defense caro-kann queens-gambit "+
+  "london-system kings-indian lucena philidor opposition rook-mate queen-mate zugzwang passed-pawn promotion "+
+  "pawn-chain isolated-pawn outpost weak-square open-file bishop-pair bad-bishop castling en-passant "+
+  "fifty-move-rule threefold-repetition perpetual-check touch-move draw-offer king-safety center "+
+  "opening-principles flank-opening hypermodern gambit fianchetto rook-endgame draw counterplay dead-position "+
+  "illegal-move eco-code grandmaster international-master fide-master candidate-master norm elo-rating "+
+  "time-control bullet blitz rapid classical increment flagging resignation simul blindfold correspondence-chess "+
+  "chess960 engine notation algebraic-notation pgn fen arbiter swiss-system round-robin tiebreak novelty "+
+  "transposition opening-book interference clearance king-hunt pawn-break rook-lift battery pawn-majority "+
+  "minority-attack hanging-pawns backward-pawn doubled-pawn pawn-storm fortress triangulation vancura "+
+  "woman-grandmaster woman-international-master woman-fide-master woman-candidate-master arena-titles "+
+  "national-master super-grandmaster second preparation repertoire theory book-move main-line sideline king queen "+
+  "rook bishop knight pawn file rank diagonal kingside queenside light-dark-square exchange-sacrifice "+
+  "positional-sacrifice sham-sacrifice desperado windmill x-ray double-attack double-check hanging-piece "+
+  "mate-in-one mate-patterns compensation activity mobility coordination harmony space-advantage prophylaxis "+
+  "overprotection blockade carlsbad-structure iqp pawn-islands rook-seventh semi-open-file holes color-complex "+
+  "good-bishop knight-vs-bishop opposite-color-bishops attack defense shouldering corresponding-squares "+
+  "key-square rule-of-square distant-passed-pawn outside-passed-pawn protected-passed-pawn connected-passed-pawns "+
+  "pawn-race queening underpromotion rook-pawn bishop-pawn central-pawn flank-pawn calculation candidate-move "+
+  "blunder mistake inaccuracy brilliancy accuracy centipawn evaluation tablebase syzygy nnue analysis-board study "+
+  "puzzle-rating tactics-trainer opening-explorer database knockout double-round-robin buchholz sonneborn-berger "+
+  "armageddon bidding match candidates world-championship olympiad grand-swiss world-cup k-factor "+
+  "provisional-rating rating-floor fide-id federation fair-play abort berserk arena-tournament ladder league club "+
+  "coach absolute-pin active adjournment adjudication adjust advanced-pawn advantage alekhines-gun amateur "+
+  "analysis annotation announced-mate antipositional anti-sicilian artificial-castling attraction automaton "+
+  "back-rank bare-king bind blind-pigs blitzkrieg blocked-position board book-draw book-win break breakthrough "+
+  "bronstein-delay bughouse building-bridge bust bye caissa can-opener capped-piece capture castling-into-it "+
+  "category center-file centralization cheapo chess-blindness chessboard chess-clock chessmen chess-problem "+
+  "chess-variant chop-wood clock-move closed-file closed-position closed-tournament coffeehouse collinear-move "+
+  "colorbound colors-reversed combination computer-move connected-pawns connected-rooks consolidation "+
+  "consultation-game control-center conversion cook counterattack countergambit country-move cover cramped "+
+  "critical-position cross-check crosstable crush dead-draw descriptive-notation dirty-flag doubled-rooks "+
+  "double-fianchetto draw-agreement drawish dynamism edge eighth-rank endgame en-prise epaulette-mate equalize "+
+  "exchange-variation exhibition expanded-center exposed-king family-fork fast-chess fide figurine-notation "+
+  "fingerfehler first-board first-move-advantage fischer-delay fivefold-repetition flag-fall flank flight-square "+
+  "forced-mate forced-move forced-win forcing-move forfeit french-bishop game-score grandmaster-draw greek-gift "+
+  "harry hauptturnier horwitz-bishops human-move hutton-pairing illegal-position imbalance indian-bishop "+
+  "indian-defense insufficient-material international-arbiter interpose interzonal kibitz kick king-pawn-opening "+
+  "king-walk knight-pawn knights-tour kotov-syndrome kriegspiel laws-of-chess lightning-chess light-square-bishop "+
+  "dark-square-bishop line line-piece long-diagonal long-fianchetto loose-piece loss luft major-piece minor-piece "+
+  "maroczy-bind master mating-attack mating-net middlegame miniature minor-exchange mobile-pawn-center move-order "+
+  "mysterious-rook-move octopus odds occupation open-position double-king-pawn-opening opening opening-system "+
+  "open-lines open-tournament opposite-castling optimal-play overextended over-the-board pairing passive "+
+  "pattern-recognition patzer pawn-and-move pawn-center pawn-roller pawn-structure performance-rating "+
+  "philidor-sacrifice piece playable play-by-hand ply poisoned-pawn position positional-play post-mortem premove "+
+  "prepared-variation two-weaknesses priyome problem-like protection pruning push quad put-the-question "+
+  "quiet-move recapture refutation relative-pin remis reply reserve-tempo resign-on-time romantic-chess "+
+  "royal-fork royal-piece san score-sheet sealed-move semi-closed-game semi-open-game seventy-five-move-rule "+
+  "sharp simplification skittles sofia-rules solid sound spite-check squeeze staircase-maneuver staunton-set "+
+  "strategy strong-square sudden-death swindle symmetry tabia tactics takeback tarrasch-rule technique tension "+
+  "threat time-pressure tournament tournament-director trap trebuchet tripled-pawns troitsky-line unclear "+
+  "undermining unpinning variation waiting-move weakness wing winning-position woodpusher wrong-bishop "+
+  "wrong-rook-pawn zonal-tournament zwischenschach mouse-slip tilt smurf hyperbullet daily-chess game-review "+
+  "only-move best-move engine-line depth brilliant-move dovetail-mate hook-mate kill-box-mate blackburne-mate "+
+  "damiano-mate greco-mate lolli-mate morphy-mate opera-mate pillsbury-mate swallows-tail-mate vukovic-mate "+
+  "balestra-mate corner-mate triangle-mate max-lange-mate reti-mate pawn-endgame queen-endgame bishop-endgame "+
+  "knight-endgame bishop-knight-mate two-bishops-mate saavedra reti-maneuver white-player black-player bad-move "+
+  "friendly-game domination draw-death drawing-line drawing-weapon silent-move shot passar-battaglia gardez "+
+  "sitzfleisch stem-game strategic-crush strongpoint support-point thematic theme-tournament text-move valve "+
+  "vacating-sacrifice vanished-center frontier-line frame perfect-play materialism demonstration-board chess-set "+
+  "square move win clock-time direct-title rating-list glicko puzzle-storm puzzle-streak puzzle-racer ultrabullet "+
+  "botez-gambit bongcloud losing-move playing-strength long-think draw-claim appeal round acceleration "+
+  "berger-table zero-tolerance anti-cheating coordinates defensive-move great-move missed-win distant-opposition "+
+  "diagonal-opposition outflanking checking-distance legals-mate pawn-sacrifice multipv transposition-table "+
+  "quiescence-search alpha-beta-pruning iterative-deepening principal-variation nodes-per-second "+
+  "aspiration-window null-move-pruning nodes rating-deviation glicko-2 time-management disconnect lag "+
+  "move-generation visualization wilhelm-steinitz emanuel-lasker jose-raul-capablanca alexander-alekhine max-euwe "+
+  "mikhail-botvinnik vasily-smyslov mikhail-tal tigran-petrosian boris-spassky bobby-fischer anatoly-karpov "+
+  "garry-kasparov vladimir-kramnik viswanathan-anand magnus-carlsen ding-liren gukesh-dommaraju javokhir-sindarov "+
+  "world-champion vera-menchik nona-gaprindashvili maia-chiburdanidze susan-polgar hou-yifan ju-wenjun "+
+  "judit-polgar womens-world-champion fischer-random-world-champion wesley-so hikaru-nakamura "+
+  "world-rapid-champion pranav-venkatesh lei-tingjie world-blitz-champion zhu-jiner immortal-game evergreen-game "+
+  "opera-game game-of-the-century fischer-spassky-1972 kasparov-karpov-matches deep-blue-1997 alphazero-2017 "+
+  "london-1851 cheating sandbagging boosting match-fixing unicode-chess-symbols fried-liver-attack open-game "+
+  "closed-game trade time-scramble english-opening nimzo-indian slav-defense grunfeld-defense "+
+  "scandinavian-defense kings-gambit catalan-opening dutch-defense scotch-game pirc-defense eval-bar "+
+  "excellent-move miss checks-captures-threats counting-attackers blunder-check endgame-principles candidate-pawn "+
+  "same-color-bishops pawn-shield regrouping tactical-motif queen-sacrifice gambit-accepted-declined early-queen "+
+  "game-result board-setup chess-bot puzzle win-probability crazyhouse hand-and-brain fabiano-caruana "+
+  "alireza-firouzja queens-pawn-opening situational-pin partial-pin pawn-lever caro-formation slav-formation "+
+  "boleslavsky-hole scheveningen-formation hedgehog benoni-formation mutual-zugzwang endgame-study legal-move "+
+  "simple-delay uci puzzle-rush atomic-chess horde racing-kings three-check king-of-the-hill antichess fog-of-war "+
+  "philidors-legacy soviet-school"
+).split(" ");
 function entryOfDay(now){
   // Seed by the viewer's local calendar date (not UTC, not random):
   // the same entry all day, changing at local midnight.
   const key=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
   let h=2166136261;
   for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619);}
+  const start=(h>>>0)%TODAY_POOL.length;
+  // Walk forward only if a pooled id no longer exists (renamed/removed);
+  // with the pool intact this returns TODAY_POOL[start] exactly.
+  for(let n=0;n<TODAY_POOL.length;n++){
+    const e=byId[TODAY_POOL[(start+n)%TODAY_POOL.length]];
+    if(e)return e;
+  }
   return DATA.entries[(h>>>0)%DATA.entries.length];
 }
 let midnightTimer=null;
