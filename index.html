@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-in/3LDLruHXNRNXKNaziMUAWKXOtQggxOXG/5KFq46g='; style-src 'sha256-4fxVAXvgIIX9lgTW6dvVKylfWtkKjcdWrAZAs/K4faI='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-ZJXHTdBKnqT9pecKmosAODQGtd4tnKNY7EBS6uHEtKU='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -904,6 +904,34 @@ aside .note{font-size:calc(13px * var(--fs))}
 .theme-opt .dot[data-dot="dracula"]{background:#282a36;color:#ff79c6}
 .theme-opt .dot[data-dot="sepia"]{background:#b58863;color:#fbf6e9}
 .font-opt .fa13{font-size:13px}.font-opt .fa16{font-size:16px}.font-opt .fa19{font-size:19px}.font-opt .fa22{font-size:22px}
+
+/* ===== v65 UI review (mobile/PC separately) + random entry =====
+   Mobile before 3/4, PC before 3/4 (code audit; device unverified).
+   Mobile: header seg/icon targets were 40px and brand 32px tall,
+   ECO hint pills ~26px, unsave 40px (WCAG 2.5.8 / platform 44px).
+   Sepia featured card text was 3.8:1; toc/sense numbers used
+   --square-dark at 2.7-3.1:1 in light/sepia (WCAG 1.4.3).
+   Featured card overlay blocked selecting its definition text.
+   PC: index-group summary collapsed on click but showed default
+   cursor (Nielsen #4 consistency); settings popover could overflow
+   short landscape viewports. */
+.randombtn{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line-strong);border-radius:999px;background:var(--green-soft);color:var(--green-deep);padding:2px 14px;margin:0 2px;font-size:14px;font-weight:700;vertical-align:middle}
+.randombtn:hover{background:var(--line);text-decoration:none}
+html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
+.toc .no,.article .sense .no{color:var(--green-deep)}
+.featured p,.featured .falt{position:relative;z-index:2}
+.settings{max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:767px){
+  .seg button{height:44px}
+  .iconbtn{width:44px;height:44px}
+  .brand{min-height:44px}
+  .ecohint button,.randombtn{min-height:44px}
+  .unsavebtn{min-height:44px}
+}
+@media(min-width:1024px){
+  .index-group summary{cursor:pointer}
+  .randombtn:hover{background:var(--line)}
+}
 </style>
 </head>
 <body>
@@ -964,7 +992,7 @@ const UI={
  ko:{title:"체스 백과사전",search:"항목 검색",ph:"용어 검색… 예: 포크, 캐슬링",skip:"본문으로 건너뛰기",theme:"설정",themeH:"테마",fontH:"글자 크기",themeNames:{light:"라이트",dark:"다크",dracula:"드라큘라",sepia:"세피아"},fontNames:{s:"작게",m:"보통",l:"크게",xl:"아주 크게"},
    toc:"목차",index:"색인",browse:"분류·색인",home:"표지",all:"전체 항목",note:"검색은 한국어와 영어 모두 됩니다. 오프닝은 ECO 코드(예: B90)나 수순으로도 찾을 수 있어요.",
    lede:"모르는 체스 용어를 바로 찾아보는 사전입니다. 타이틀·레이팅부터 오프닝과 엔드게임 원칙까지 확인하세요.",
-   entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
+   entries:"개 항목",cats:"개 분류",ecoOpenings:"개 ECO 오프닝 검색 가능",tocH:"목차",tocSub:"분류를 골라 항목을 훑어보세요.",today:"오늘의 항목",recent:"최근 찾아본 항목",saved:"저장한 항목",savedAll:"전체 보기",random:"무작위 항목",savedOrder:"최근 저장한 순서",savedEmpty:"아직 저장한 항목이 없어요.",savedEmptySub:"항목 페이지에서 ☆ 저장을 누르면 여기에 모입니다.",unsave:"저장 해제",clearSaved:"전부 지우기",clearSavedAsk:"저장한 항목을 전부 지울까요?",clear:"지우기",save:"저장",savedBtn:"저장됨",indexH:"전체 색인",indexSub:"분류별 전체 항목입니다.",
    results:"검색 결과",exact:"정확히 일치",stubNote:"아직 자세한 설명이 없는 항목입니다. ECO 코드와 수순만 등록되어 있어요. 한국어 이름은 실제 쓰이는 표기만 옮겼고, 굳어지지 않은 고유명은 원어를 유지했습니다.",moves:"수순",sameCode:"같은 코드의 다른 수순",ecoSearchNote:"ECO에 등록된 오프닝은 이름·코드·수순으로 검색할 수 있어요.",ecoHint:"오프닝은 ECO 코드나 수순으로도 찾을 수 있어요. 눌러서 바로 검색해 보세요:",copy:"복사",copied:"복사했어요",copyWhite:"백 기물 전체 복사",copyBlack:"흑 기물 전체 복사",copyAll:"전부 복사",symbolNames:["킹","퀸","룩","비숍","나이트","폰"],white:"백",black:"흑",moreResults:"개 중 앞부분만 보여줍니다. 더 구체적으로 검색해 보세요.",enterHint:"Enter를 누르면 첫 항목이 열립니다.",noResult:"찾는 항목이 없습니다.",noResultSub:"다른 말로 검색해 보세요. 영어 이름으로도 찾을 수 있습니다.",egg:"그런 용어는 체스판에 없어요.",eggSub:"나이트도 처음 듣는대요. 다른 말로 검색해 보세요.",
    cat:"분류",nick:"별명",diff:"난이도",eco:"ECO 코드",tip:"실전에서",legacy:"왜 중요한가",seeAlso:"관련 항목",prev:"이전 항목",next:"다음 항목",
    diffs:{beginner:"입문",intermediate:"중급",advanced:"고급"},
@@ -973,7 +1001,7 @@ const UI={
  en:{title:"Chess Encyclopedia",search:"Search entries",ph:"Search terms… e.g. fork, castling",skip:"Skip to content",theme:"Settings",themeH:"Theme",fontH:"Text size",themeNames:{light:"Light",dark:"Dark",dracula:"Dracula",sepia:"Sepia"},fontNames:{s:"Small",m:"Normal",l:"Large",xl:"Extra large"},
    toc:"Contents",index:"Index",browse:"Categories & index",home:"Front page",all:"All entries",note:"Search works in Korean and English. Openings can also be found by ECO code (e.g. B90) or moves.",
    lede:"Look up chess terms instantly — from titles and ratings to openings and endgame principles.",
-   entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
+   entries:"entries",cats:"categories",ecoOpenings:"ECO openings searchable",tocH:"Contents",tocSub:"Browse the entries by category.",today:"Entry of the day",recent:"Recently looked up",saved:"Saved entries",savedAll:"View all",random:"Random entry",savedOrder:"Most recently saved first",savedEmpty:"No saved entries yet.",savedEmptySub:"Tap ☆ Save on an entry page and it will collect here.",unsave:"Remove",clearSaved:"Remove all",clearSavedAsk:"Remove all saved entries?",clear:"Clear",save:"Save",savedBtn:"Saved",indexH:"Full index",indexSub:"Every entry, grouped by category.",
    results:"Search results",exact:"Exact match",stubNote:"No detailed article yet. Only the ECO code and move sequence are registered. Korean names use only established Korean forms; proper names without one keep the original.",moves:"Moves",sameCode:"Other lines with this code",ecoSearchNote:"Every ECO-registered opening is searchable by name, code, or moves.",ecoHint:"Openings can also be found by ECO code or moves. Tap to try:",copy:"Copy",copied:"Copied",copyWhite:"Copy all white pieces",copyBlack:"Copy all black pieces",copyAll:"Copy all",symbolNames:["King","Queen","Rook","Bishop","Knight","Pawn"],white:"White",black:"Black",moreResults:"shown first. Search more specifically to narrow it down.",enterHint:"Press Enter to open the first result.",noResult:"No entry matches.",noResultSub:"Try another word. Korean names work too.",egg:"That term isn't on the chessboard.",eggSub:"Even the knight has never heard of it. Try another word.",
    cat:"Category",nick:"Also known as",diff:"Level",eco:"ECO",tip:"In practice",legacy:"Why it matters",seeAlso:"See also",prev:"Previous entry",next:"Next entry",
    diffs:{beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"},
@@ -4935,6 +4963,7 @@ function renderSidebar(route){
     `<button type="button" class="navtoggle" id="navToggle" aria-expanded="${navOpen}" aria-controls="navBody"><span>${esc(u.browse)}</span><span aria-hidden="true">${navOpen?"▴":"▾"}</span></button><div class="navbody" id="navBody"><h2>${esc(u.toc)}</h2><ul class="navlist">
        <li><a href="#" data-nav="home" ${route.view==="home"?'aria-current="page"':""}>${esc(u.home)}<span class="n">${DATA.entries.length}</span></a></li>
        <li><a href="#saved" ${route.view==="saved"?'aria-current="page"':""}>★ ${esc(u.saved)}<span class="n">${savedIds().length}</span></a></li>
+       <li><a href="#random">♞ ${esc(u.random)}</a></li>
        ${catKeys.map(c=>`<li><a href="#cat/${esc(c)}" ${activeCat===c?'aria-current="page"':""}>${esc(catName(c))}<span class="n">${counts[c]}</span></a></li>`).join("")}
      </ul>
      <h2>${esc(u.index)}</h2>
@@ -5078,7 +5107,7 @@ function renderHome(){
     <h1>${esc(u.title)}</h1>
     <p class="lede">${esc(u.lede)}</p>
     <p class="stats"><span><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)}</span><span aria-hidden="true">·</span><span><b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</span><span aria-hidden="true">·</span><span><b>${ECO_LIST.length.toLocaleString(lang==="ko"?"ko-KR":"en-US")}</b>${lang==="ko"?"":" "}${esc(u.ecoOpenings)}</span></p>
-    <p class="ecohint">${esc(u.ecoHint)} <button type="button" data-search="B90">B90</button><button type="button" data-search="C23">C23</button><button type="button" data-search="e4 c5">e4 c5</button></p>
+    <p class="ecohint">${esc(u.ecoHint)} <button type="button" data-search="B90">B90</button><button type="button" data-search="C23">C23</button><button type="button" data-search="e4 c5">e4 c5</button> <a class="randombtn" href="#random">♞ ${esc(u.random)}</a></p>
     ${(()=>{const rec=store.get("chess-enc-recent").slice(0,6),savAll=savedIds(),sav=savAll.slice(0,6);
       const row=(label,ids,extra)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${esc(id)}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${extra||""}</div>`:"";
       return row(u.recent,rec,`<button type="button" id="clearRecent">${esc(u.clear)}</button>`)+row(u.saved,sav,`<a href="#saved">${esc(u.savedAll)} (${savAll.length})</a>`);})()}
@@ -5625,12 +5654,22 @@ function search(q,suggest){
   return out;
 }
 function isExact(e,q){const n=norm(String(q).slice(0,100));return (e.eco&&e.eco.toLowerCase()===n)||norm(e.ko)===n||norm(e.en)===n||(PHRASE_NORMS[e.id]&&PHRASE_NORMS[e.id].has(n))||String(e.kw||"").toLowerCase().split(/\s+/).map(norm).includes(n);}
+function randomEntryId(excludeId){
+  // Random document: full articles only. ECO stubs (3,865) would swamp
+  // the 721 articles and most have no definition yet.
+  const pool=DATA.entries.filter(e=>e.id!==excludeId);
+  let n;
+  if(window.crypto&&crypto.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);n=a[0]%pool.length;}
+  else n=Math.floor(Math.random()*pool.length);
+  return pool[n].id;
+}
 function route(){
   const q=$("q").value;
   const hash=location.hash.slice(1).replace(/\/+$/,"");
   const hashLc=hash.toLowerCase();
   let r={view:"home"};
-  if(hashLc==="saved")r={view:"saved"};
+  if(hashLc==="random"){const id=randomEntryId();history.replaceState(null,"","#"+id);r={view:"article",arg:id};}
+  else if(hashLc==="saved")r={view:"saved"};
   else if(hashLc.startsWith("cat/")&&Object.prototype.hasOwnProperty.call(DATA.cats,hashLc.slice(4)))r={view:"cat",arg:hashLc.slice(4)};
   else if(hash.startsWith("index/")){let a="";try{a=decodeURIComponent(hash.slice(6));}catch(e){}if(a)r={view:"index",arg:a};}
   else if(byId[hash]||ecoById[hash])r={view:"article",arg:hash};
@@ -5703,6 +5742,7 @@ $("suggest").addEventListener("mousedown",ev=>{
 });
 document.addEventListener("click",ev=>{
   const a=ev.target.closest("a[href^='#']"); if(!a)return;
+  if(a.getAttribute("href")==="#random"){ev.preventDefault();goEntry(randomEntryId(location.hash.slice(1)));return;}
   const id=a.getAttribute("href").slice(1);
   if(id&&location.hash==="#"+id&&$("q").value){ev.preventDefault();goEntry(id);}
 });
