@@ -12,7 +12,7 @@ A dictionary-style website for looking up chess terms, tactics, mate patterns, o
 - 3,865 ECO openings searchable by name, ECO code (e.g. `B90`), or move sequence (e.g. `e4 c5`)
 - Search works in both Korean and English, including Korean initial-consonant (choseong) search and aliases/nicknames
 - Korean/English toggle and dark mode, contents/index sidebar, entry of the day, recently viewed entries and a full saved-entries view (`#saved`, stored only in your browser)
-- 70 board diagrams and 31 person photos
+- 70 board diagrams (21 animated move sequences where the movement is the concept) and 31 person photos
 - No trackers or external fonts; only person photos load from Wikimedia Commons
 
 ## Running locally
