@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-KYhMyD1HCsdqStlVQaTiZ9HFte3esoEIhtZqA3+97wM='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6SiBPZlNRUxhUbf/2G9Cv9lBTnDJJjvRLUgMbKwTULQ=' 'sha256-Ub9PGAmLcKkWf1NhANTh0KoTygGxrEp1u4ZMYMDORd4='; style-src 'sha256-1s4OOpl9cdENoZ9GCR4OF66aCN5WXHV+EYmoAKJkmis='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -939,6 +939,33 @@ html[data-theme="sepia"] .featured{background:#6f4f30;color:#f7ecd2}
 @media(min-width:1024px){
   .index-group summary{cursor:pointer}
   .randombtn:hover{background:var(--line)}
+}
+
+/* ===== v67 header/settings cleanup =====
+   Cause of the messy look: on mobile the language pill was 48px tall
+   (44px buttons + padding), the half-moon button 44px, the logo mark
+   26px, each with its own pill background. Unify brand + tools on one
+   height and one shared pill so the header reads as two groups:
+   brand | search | tools. Settings panel gets the same quieter style. */
+.tools{background:var(--green-soft);border-radius:999px;padding:4px;gap:2px}
+.seg{background:transparent;padding:0}
+.seg button{height:36px}
+.iconbtn{width:36px;height:36px;background:transparent}
+.iconbtn:hover{background:var(--line)}
+.settings{width:min(296px,calc(100vw - 32px));border-radius:14px;padding:14px}
+.settings h2{font-size:12px;letter-spacing:.06em;margin-bottom:8px}
+.settings h2:not(:first-child){margin-top:14px}
+.theme-opt,.font-opt{border-color:transparent}
+.theme-opt[aria-pressed="true"],.font-opt[aria-pressed="true"]{border-color:var(--green-deep)}
+@media(max-width:767px){
+  .mast{gap:8px 10px}
+  .brand{min-height:44px;gap:8px}
+  .mark{width:32px;height:32px;font-size:22px;border-radius:6px}
+  .brand .t1{font-size:16px;color:var(--ink)}
+  .tools{padding:2px}
+  .seg button{height:40px;padding:0 10px;font-size:13px}
+  .iconbtn{width:40px;height:40px;font-size:16px}
+  .searchbox{margin-top:2px}
 }
 </style>
 </head>
