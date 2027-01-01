@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18211b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pqkXQlcKRjnBIQ2WV0PqT88FfjkkLWbmSvuIGSBOFw8='; style-src 'sha256-ha7F0WgKLkVmIaj9BV0xYB5Xt2j6kQ0jsF2MyN3/SYc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1X49EzpUp8A8DGdmF0dZdpqx2+ikva60ZEt8/Mg2TQg='; style-src 'sha256-ha7F0WgKLkVmIaj9BV0xYB5Xt2j6kQ0jsF2MyN3/SYc='; img-src data: https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="한국어·영어 체스 백과사전. 용어, 전술, 메이트 패턴, 오프닝, 엔드게임, 전략, 규칙을 찾아보는 사전. A Korean–English chess encyclopedia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23769656'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23eeeed2'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -4780,7 +4780,7 @@ function renderSidebar(route){
   $("sidebar").innerHTML=
     `<button type="button" class="navtoggle" id="navToggle" aria-expanded="${navOpen}" aria-controls="navBody"><span>${esc(u.browse)}</span><span aria-hidden="true">${navOpen?"▴":"▾"}</span></button><div class="navbody" id="navBody"><h2>${esc(u.toc)}</h2><ul class="navlist">
        <li><a href="#" data-nav="home" ${route.view==="home"?'aria-current="page"':""}>${esc(u.home)}<span class="n">${DATA.entries.length}</span></a></li>
-       ${catKeys.map(c=>`<li><a href="#cat/${c}" ${activeCat===c?'aria-current="page"':""}>${esc(catName(c))}<span class="n">${counts[c]}</span></a></li>`).join("")}
+       ${catKeys.map(c=>`<li><a href="#cat/${esc(c)}" ${activeCat===c?'aria-current="page"':""}>${esc(catName(c))}<span class="n">${counts[c]}</span></a></li>`).join("")}
      </ul>
      <h2>${esc(u.index)}</h2>
      <nav class="letters" aria-label="${esc(u.index)}">${letters.map(l=>`<a href="#index/${encodeURIComponent(l)}" ${route.view==="index"&&route.arg===l?'aria-current="page"':""}>${esc(l)}</a>`).join("")}</nav>
@@ -4794,7 +4794,7 @@ function markHw(e,q){
 }
 function entryRow(e,showCat,opts){
   opts=opts||{};
-  return `<li${opts.exact?' class="exact"':""}><a href="#${e.id}"><span class="hw">${markHw(e,opts.q)}</span>${opts.exact?`<span class="exact-badge">${esc(UI[lang].exact)}</span>`:""}${e.eco?`<span class="eco">${esc(ecoLabel(e))}</span>`:""}${showCat?`<span class="cat">${esc(catName(e.cat))}</span>`:""}<span class="def">${esc(def(e))}</span></a></li>`;
+  return `<li${opts.exact?' class="exact"':""}><a href="#${esc(e.id)}"><span class="hw">${markHw(e,opts.q)}</span>${opts.exact?`<span class="exact-badge">${esc(UI[lang].exact)}</span>`:""}${e.eco?`<span class="eco">${esc(ecoLabel(e))}</span>`:""}${showCat?`<span class="cat">${esc(catName(e.cat))}</span>`:""}<span class="def">${esc(def(e))}</span></a></li>`;
 }
 // Entry-of-the-day rotation pool: a FROZEN snapshot of entry ids (2027-01-01).
 // The pick must never change during a day, so it is chosen from this fixed
@@ -4925,16 +4925,16 @@ function renderHome(){
     <p class="stats"><span><b>${DATA.entries.length}</b>${lang==="ko"?"":" "}${esc(u.entries)}</span><span aria-hidden="true">·</span><span><b>${catKeys.length}</b>${lang==="ko"?"":" "}${esc(u.cats)}</span><span aria-hidden="true">·</span><span><b>${ECO_LIST.length.toLocaleString(lang==="ko"?"ko-KR":"en-US")}</b>${lang==="ko"?"":" "}${esc(u.ecoOpenings)}</span></p>
     <p class="ecohint">${esc(u.ecoHint)} <button type="button" data-search="B90">B90</button><button type="button" data-search="C23">C23</button><button type="button" data-search="e4 c5">e4 c5</button></p>
     ${(()=>{const rec=store.get("chess-enc-recent").slice(0,6),sav=store.get("chess-enc-saved").slice(0,6);
-      const row=(label,ids,clear)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${id}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${clear?`<button type="button" id="clearRecent">${esc(u.clear)}</button>`:""}</div>`:"";
+      const row=(label,ids,clear)=>ids.length?`<div class="recentrow"><span class="rlabel">${esc(label)}</span>${ids.map(id=>`<a href="#${esc(id)}">${esc(hw(byId[id]||ecoById[id]))}</a>`).join("")}${clear?`<button type="button" id="clearRecent">${esc(u.clear)}</button>`:""}</div>`:"";
       return row(u.recent,rec,true)+row(u.saved,sav,false);})()}
     <div class="featured"><p class="flabel">${esc(u.today)}</p>
-      <h2><a href="#${feat.id}">${esc(hw(feat))}</a></h2><p class="falt">${esc(catName(feat.cat))}${feat.eco?" · "+esc(ecoLabel(feat)):""}</p>
+      <h2><a href="#${esc(feat.id)}">${esc(hw(feat))}</a></h2><p class="falt">${esc(catName(feat.cat))}${feat.eco?" · "+esc(ecoLabel(feat)):""}</p>
       <p class="fdef">${esc(def(feat))}</p></div>
     <section class="block"><h2>${esc(u.tocH)}</h2><p class="sub">${esc(u.tocSub)}</p>
-      <table class="toc"><tbody>${catKeys.map((c,i)=>`<tr><td><a href="#cat/${c}"><span class="no">${i+1}</span><span class="name">${esc(catName(c))}</span><span class="desc">${esc(u.catDesc[c]||"")}</span><span class="cnt">${counts[c]}</span></a></td></tr>`).join("")}</tbody></table>
+      <table class="toc"><tbody>${catKeys.map((c,i)=>`<tr><td><a href="#cat/${esc(c)}"><span class="no">${i+1}</span><span class="name">${esc(catName(c))}</span><span class="desc">${esc(u.catDesc[c]||"")}</span><span class="cnt">${counts[c]}</span></a></td></tr>`).join("")}</tbody></table>
     </section>
     <section class="block"><h2>${esc(u.indexH)}</h2><p class="sub">${esc(u.indexSub)}</p>
-      <div class="index-cols">${catKeys.map(c=>`<details class="index-group" open><summary><h3>${esc(catName(c))}<span class="icnt">${counts[c]}</span></h3></summary><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${e.id}">${esc(hw(e))}</a></li>`).join("")}</ul></details>`).join("")}</div>
+      <div class="index-cols">${catKeys.map(c=>`<details class="index-group" open><summary><h3>${esc(catName(c))}<span class="icnt">${counts[c]}</span></h3></summary><ul>${sorted(DATA.entries.filter(e=>e.cat===c)).map(e=>`<li><a href="#${esc(e.id)}">${esc(hw(e))}</a></li>`).join("")}</ul></details>`).join("")}</div>
     </section></div>`;
   if(matchMedia("(max-width:1023px)").matches)document.querySelectorAll(".index-group").forEach(g=>g.removeAttribute("open"));
 }
@@ -4997,7 +4997,7 @@ function renderArticle(e){
   const nextLabel=lang==="ko"?catName(e.cat)+"에서 다음":"Next in "+catName(e.cat);
   const rel=(e.rel||[]).map(r=>byId[r]).filter(Boolean);
   $("main").innerHTML=`<article class="article reading">
-    <p class="crumb"><a href="#">${esc(u.home)}</a> / <a href="#cat/${e.cat}">${esc(catName(e.cat))}</a></p>
+    <p class="crumb"><a href="#">${esc(u.home)}</a> / <a href="#cat/${esc(e.cat)}">${esc(catName(e.cat))}</a></p>
     <h1>${esc(hw(e))}</h1>
     <div class="meta"><span><b>${esc(catName(e.cat))}</b></span><span>${esc(u.diff)} <b>${esc(u.diffs[e.diff]||e.diff)}</b></span>${e.eco?`<span><b>${esc(ecoLabel(e))}</b></span>`:""}<span class="push"><button type="button" class="savebtn" id="saveBtn" aria-pressed="${store.get("chess-enc-saved").includes(e.id)}">${store.get("chess-enc-saved").includes(e.id)?"★ "+esc(u.savedBtn):"☆ "+esc(u.save)}</button></span></div>
     ${NICK[e.id]?`<p class="nick"><b>${esc(u.nick)}</b>${esc(NICK[e.id][lang])}</p>`:""}
@@ -5006,10 +5006,10 @@ function renderArticle(e){
     ${boardHtml(e)}
     ${e.id==="unicode-chess-symbols"?symbolCopyHtml(u):""}
     ${tip(e)?`<h2>${esc(LEGACY.has(e.id)?u.legacy:u.tip)}</h2><p class="tip">${esc(tip(e))}</p>`:""}
-    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${r.id}"><span><span class="hw">${esc(hw(r))}</span><span class="rdef">${esc(def(r))}</span></span></a></li>`).join("")}</ul>`:""}
+    ${rel.length?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso">${rel.map(r=>`<li><a href="#${esc(r.id)}"><span><span class="hw">${esc(hw(r))}</span><span class="rdef">${esc(def(r))}</span></span></a></li>`).join("")}</ul>`:""}
     <nav class="prevnext" aria-label="${esc(prevLabel)} / ${esc(nextLabel)}">
-      <span>${prev?`<a href="#${prev.id}"><span class="dir">← ${esc(prevLabel)}</span><span class="hw">${esc(hw(prev))}</span></a>`:""}</span>
-      <span class="next">${next?`<a href="#${next.id}"><span class="dir">${esc(nextLabel)} →</span><span class="hw">${esc(hw(next))}</span></a>`:""}</span>
+      <span>${prev?`<a href="#${esc(prev.id)}"><span class="dir">← ${esc(prevLabel)}</span><span class="hw">${esc(hw(prev))}</span></a>`:""}</span>
+      <span class="next">${next?`<a href="#${esc(next.id)}"><span class="dir">${esc(nextLabel)} →</span><span class="hw">${esc(hw(next))}</span></a>`:""}</span>
     </nav></article>`;
   document.title=hw(e)+" — "+u.title;
 }
@@ -5029,7 +5029,7 @@ function renderStub(e){
     <div class="meta"><span><b>${esc(catName("openings"))}</b></span><span><b>${esc(ecoLabel(e))}</b></span><span class="push"><button type="button" class="savebtn" id="saveBtn" aria-pressed="${store.get("chess-enc-saved").includes(e.id)}">${store.get("chess-enc-saved").includes(e.id)?"★ "+esc(u.savedBtn):"☆ "+esc(u.save)}</button></span></div>
     <h2>${esc(u.moves)}</h2><p class="def">${esc(e.pgn)}</p>
     ${exactRel?`<p class="def">1. ${esc(def(exactRel))}</p><h2>${esc(u.tip)}</h2><p class="tip">${esc(tip(exactRel))}</p>`:`<p class="tip">${esc(u.stubNote)}</p>`}
-    ${relId&&byId[relId]?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso"><li><a href="#${relId}"><span><span class="hw">${esc(hw(byId[relId]))}</span><span class="rdef">${esc(def(byId[relId]))}</span></span></a></li></ul>`:""}
+    ${relId&&byId[relId]?`<h2>${esc(u.seeAlso)}</h2><ul class="seealso"><li><a href="#${esc(relId)}"><span><span class="hw">${esc(hw(byId[relId]))}</span><span class="rdef">${esc(def(byId[relId]))}</span></span></a></li></ul>`:""}
     ${same.length?`<h2>${esc(u.sameCode)}</h2><ul class="entrylist">${same.map(x=>entryRow(x,false)).join("")}</ul>`:""}
     </article>`;
   document.title=hw(e)+" — "+u.title;
@@ -5038,6 +5038,11 @@ const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/
 function chosung(s){return [...s].map(ch=>{const c=ch.charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?"ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"[Math.floor((c-0xAC00)/588)]:ch;}).join("");}
 const PHRASE_NORMS=Object.create(null),PHRASE_CHO=Object.create(null),NICK_CHO=Object.create(null),KW_NORM=Object.create(null),KW_CHO=Object.create(null),KW_CHO_TOKENS=Object.create(null),DEF_LOWER=Object.create(null);
 const WORD_CACHE=new Map();
+const SEARCH_META=new Map();
+for(const e of DATA.entries.concat(ECO_LIST)){
+  const wds=t=>String(t).toLowerCase().split(/[^a-z0-9\u3131-\u318e\uac00-\ud7a3]+/).filter(Boolean).map(norm);
+  SEARCH_META.set(e.id,{nko:norm(e.ko),nen:norm(e.en),hw:wds(e.ko).concat(wds(e.en)),wen:wds(e.en),kwt:wds(e.kw||""),abbr:new Set(String(e.kw||"").split(/\s+/).filter(t=>/^[A-Z][A-Z0-9]*$/.test(t)&&t.length<=8).map(norm)),mvNorm:e.moves?e.moves.toLowerCase().replace(/\s/g,""):""});
+}
 for(const e of DATA.entries){
   PHRASE_NORMS[e.id]=new Set((PHRASES[e.id]||[]).map(p=>norm(p)));
   PHRASE_CHO[e.id]=(PHRASES[e.id]||[]).map(p=>chosung(p).replace(/\s+/g,""));
@@ -5234,9 +5239,9 @@ function searchInner(q,suggest){
   // initial-consonant suggestions must start a headword, a nickname, or a
   // single keyword token (ㅇㅌ for 외통수). Exact/prefix aliases
   // (GM, 외통) and move sequences still suggest.
-  const headScore=(ko,en)=>{
-    const hw=words(ko).concat(words(en));
-    if(norm(ko)===n||norm(en)===n)return -2;
+  const headScore=e=>{
+    const m=SEARCH_META.get(e.id),hw=m.hw;
+    if(m.nko===n||m.nen===n)return -2;
     if(numeric){
       // Whole-number match only: "20" must not open AlphaZero 2017 and
       // "19" must not open Deep Blue 1997 via a longer headword year.
@@ -5245,10 +5250,10 @@ function searchInner(q,suggest){
       if(hw.some(w=>nums(w).includes(n)))return 1.5;
       return -1;
     }
-    if(hw[0]===n||words(en)[0]===n)return 1;
-    if(norm(ko).startsWith(n)||norm(en).startsWith(n))return 1.25;
+    if(hw[0]===n||m.wen[0]===n)return 1;
+    if(m.nko.startsWith(n)||m.nen.startsWith(n))return 1.25;
     if(hw.some(w=>w.startsWith(n)))return 1.5;
-    if(isCho&&chosung(ko).replace(/\s+/g,"").startsWith(choNeedle))return 2;
+    if(isCho&&chosung(e.ko).replace(/\s+/g,"").startsWith(choNeedle))return 2;
     if(hw.some(w=>w.includes(n)))return 2.5;
     return -1;
   };
@@ -5256,8 +5261,8 @@ function searchInner(q,suggest){
   const moveLike=/^([a-h][1-8]|[kqrbn][a-h]?[1-8]?x?[a-h][1-8][+#]?|o-o(-o)?[+#]?|[a-h]x[a-h][1-8](=[qrbn])?[+#]?)+$/.test(moveQ)&&moveQ.length>=4;
   const scored=[];
   for(const e of DATA.entries){
-    const kwt=words(e.kw||"");
-    let score=headScore(e.ko,e.en);
+    const kwt=SEARCH_META.get(e.id).kwt;
+    let score=headScore(e);
     // Exact nickname/keyword phrase ranks its article first (just below an
     // exact headword, above an ECO stub with the same name).
     if(score!==-2&&!numeric&&PHRASE_NORMS[e.id].has(n))score=-1.95;
@@ -5280,7 +5285,7 @@ function searchInner(q,suggest){
       if(ecoScore>=0&&(score<0||ecoScore<score))score=ecoScore;
     }
     if(score===-1){
-      const kwAbbr=(e.kw||"").split(/\s+/).some(t=>norm(t)===n&&/^[A-Z][A-Z0-9]*$/.test(t)&&t.length<=8);
+      const kwAbbr=SEARCH_META.get(e.id).abbr.has(n);
       if(kwAbbr)score=0;
       else if(kwt.includes(n))score=3;
       // Pure numbers match whole registered tokens only (1851, 2700):
@@ -5292,18 +5297,18 @@ function searchInner(q,suggest){
     }
     if(score!==-1)scored.push({e,score});
   }
-  const full=scored.map(x=>({e:x.e,score:x.score,full:1}));
+  const full=scored.map(x=>({e:x.e,score:x.score,full:1,mlen:Math.min(SEARCH_META.get(x.e.id).nko.length,SEARCH_META.get(x.e.id).nen.length),mv:0}));
   for(const e of ECO_LIST){
-    let score=headScore(e.ko,e.en);
+    let score=headScore(e);
     if(e.eco.toLowerCase()===n&&score===-1)score=0;
-    else if(score===-1&&!numeric&&moveQ.length>=3&&e.moves.toLowerCase().replace(/\s/g,"").startsWith(moveQ))score=6.5;
-    else if(score===-1&&!numeric&&moveQ.length>=4&&e.moves.toLowerCase().replace(/\s/g,"").includes(moveQ))score=7;
-    if(score!==-1)full.push({e,score,full:0});
+    else if(score===-1&&!numeric&&moveQ.length>=3&&SEARCH_META.get(e.id).mvNorm.startsWith(moveQ))score=6.5;
+    else if(score===-1&&!numeric&&moveQ.length>=4&&SEARCH_META.get(e.id).mvNorm.includes(moveQ))score=7;
+    if(score!==-1)full.push({e,score,full:0,mlen:Math.min(SEARCH_META.get(e.id).nko.length,SEARCH_META.get(e.id).nen.length),mv:e.moves.split(" ").length});
   }
   // Full opening articles get a small tie-break bonus only; it is smaller
   // than the gap between ranking tiers so it can never lift a keyword or
   // definition hit above a headword hit.
-  full.sort((a,b)=>((a.score-(a.full&&a.e.cat==="openings"?0.1:0))-(b.score-(b.full&&b.e.cat==="openings"?0.1:0)))||Math.min(norm(a.e.ko).length,norm(a.e.en).length)-Math.min(norm(b.e.ko).length,norm(b.e.en).length)||(a.e.moves?a.e.moves.split(" ").length:0)-(b.e.moves?b.e.moves.split(" ").length:0)||(a.e.eco||"").localeCompare(b.e.eco||"")||hw(a.e).localeCompare(hw(b.e),lang==="ko"?"ko":"en"));
+  full.sort((a,b)=>((a.score-(a.full&&a.e.cat==="openings"?0.1:0))-(b.score-(b.full&&b.e.cat==="openings"?0.1:0)))||a.mlen-b.mlen||a.mv-b.mv||(a.e.eco||"").localeCompare(b.e.eco||"")||hw(a.e).localeCompare(hw(b.e),lang==="ko"?"ko":"en"));
   return full.map(x=>x.e);
 }
 
@@ -5322,8 +5327,8 @@ function search(q,suggest){
   }else{
     out=searchInner(needle,suggest);
     if(out&&!out.length){
-      const toks=needle.split(/\s+/).filter(t=>t.length>1);
-      if(toks.length>1){
+      const toks=[...new Set(needle.split(/\s+/).filter(t=>t.length>1))].slice(0,12);
+      if(toks.length>1||(toks.length===1&&toks[0]!==needle)){
         const seen=new Set(),merged=[];
         for(const t of toks)for(const e of (searchInner(t,suggest)||[]))if(!seen.has(e.id)){seen.add(e.id);merged.push(e);}
         out=merged;
@@ -5370,7 +5375,7 @@ function renderSuggest(){
   const box=$("suggest"),q=$("q").value.trim();
   suggestHits=q?(search(q,true)||[]).slice(0,6):[];
   if(!suggestHits.length||document.activeElement!==$("q")){box.hidden=true;$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant");suggestIdx=-1;return;}
-  box.innerHTML=suggestHits.map((e,i)=>`<a href="#${e.id}" role="option" id="sg-${i}" aria-selected="${i===suggestIdx}" data-i="${i}" class="${i===suggestIdx?"active":""}"><span class="shw">${markHw(e,q)}</span><span class="scat">${esc(catName(e.cat))}${e.eco?" · "+esc(ecoLabel(e)):""}</span><span class="sdef">${esc(def(e))}</span></a>`).join("");
+  box.innerHTML=suggestHits.map((e,i)=>`<a href="#${esc(e.id)}" role="option" id="sg-${i}" aria-selected="${i===suggestIdx}" data-i="${i}" class="${i===suggestIdx?"active":""}"><span class="shw">${markHw(e,q)}</span><span class="scat">${esc(catName(e.cat))}${e.eco?" · "+esc(ecoLabel(e)):""}</span><span class="sdef">${esc(def(e))}</span></a>`).join("");
   box.hidden=false;$("q").setAttribute("aria-expanded","true");if(suggestIdx>=0)$("q").setAttribute("aria-activedescendant","sg-"+suggestIdx);else $("q").removeAttribute("aria-activedescendant");
 }
 function hideSuggest(){$("suggest").hidden=true;$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant");suggestIdx=-1;}
